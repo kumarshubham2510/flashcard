@@ -1,276 +1,1769 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flashcards</title>
-<style>
-:root{color-scheme:light;--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#86868b;--line:#e5e5ea;--blue:#0071e3;--green:#34c759;--red:#ff3b30;--soft:rgba(120,120,128,.12)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:24px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-main{width:100%;max-width:520px;text-align:center}
-[hidden]{display:none!important}
-header{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
-.bar{height:4px;background:var(--soft);border-radius:4px;margin:12px 0 28px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:4px;transition:width .6s cubic-bezier(.22,1,.36,1)}
-.stage{perspective:1400px;height:420px}
-.slider{height:100%}
-.card{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.34,1.3,.5,1);cursor:pointer}
-.card.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 50px rgba(0,0,0,.09);display:flex;flex-direction:column;padding:28px 32px}
-.back{transform:rotateY(180deg)}
-.text{margin:auto;max-height:330px;width:100%;overflow:auto;overflow-wrap:anywhere}
-#word{font-size:clamp(32px,9vw,52px);font-weight:600;letter-spacing:-.03em}
-#meaning{font-size:clamp(19px,5.2vw,23px);line-height:1.4;letter-spacing:-.01em}
-#synonyms{margin-top:12px;color:var(--blue);font-size:16px;font-weight:500;line-height:1.5}
-#example{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:16px;font-style:italic;line-height:1.5}
-.hint{color:var(--mute);font-size:13px}
-.badge{position:absolute;top:20px;right:22px;width:12px;height:12px;border-radius:50%;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
-.badge.yes{background:var(--green);transform:scale(1)}
-.badge.no{background:var(--red);transform:scale(1)}
-button{font:inherit;border:0;cursor:pointer;color:var(--ink);background:var(--soft);transition:transform .2s cubic-bezier(.34,1.8,.5,1),opacity .2s,filter .2s}
-button:hover{filter:brightness(1.07)}
-button:active{transform:scale(.92)}
-button:disabled{opacity:.3;cursor:default;transform:none}
-button:focus-visible,.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:44px}
-.round{border-radius:50%;width:48px;height:48px;font-size:24px}
-.judge{width:68px;height:68px;font-size:26px}
-#wrong{color:var(--red)}#right{color:var(--green)}
-.text-btn{background:none;color:var(--blue);margin-top:22px;font-size:15px}
-.pill{border-radius:99px;padding:12px 24px;font-size:15px;font-weight:500}
-.primary{background:var(--blue);color:#fff}
-.ring{position:relative;width:200px;margin:0 auto 20px}
-.ring svg{transform:rotate(-90deg);display:block}
-.ring circle{fill:none;stroke-width:12;stroke:var(--soft)}
-.ring #arc{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)}
-#percent{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:600;letter-spacing:-.03em}
-h1{font-size:30px;letter-spacing:-.02em}
-#summary{color:var(--mute);margin:8px 0 20px}
-ul{list-style:none;text-align:left;background:var(--card);border-radius:18px;max-height:200px;overflow:auto;margin-bottom:20px}
-li{padding:12px 18px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;animation:rise .5s both}
-li:last-child{border:0}
-li span{display:block;color:var(--mute);font-size:14px}
-.actions{display:flex;gap:12px;justify-content:center}
-#results>*{animation:rise .6s cubic-bezier(.22,1,.36,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 25% 25%,rgba(10,132,255,.20),transparent 38%),radial-gradient(circle at 78% 35%,rgba(175,82,222,.16),transparent 38%),radial-gradient(circle at 50% 85%,rgba(255,159,10,.14),transparent 40%);animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(4%,-3%) scale(1.08)}}
-.stage{position:relative}
-.stage::before,.stage::after{content:"";position:absolute;inset:0;border-radius:28px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-.stage::before{transform:translateY(22px) scale(.88);opacity:.45}
-.stage::after{transform:translateY(11px) scale(.94);opacity:.75}
-.slider{position:relative;z-index:1;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.stamp{position:absolute;top:22px;z-index:2;padding:6px 14px;border-radius:99px;color:#fff;font-weight:600;font-size:15px;opacity:0;pointer-events:none}
-#knew{left:22px;background:var(--green)}
-#missed{right:48px;background:var(--red)}
-.round{background:rgba(255,255,255,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.judge:hover{transform:translateY(-3px)}
-.judge:active{transform:scale(.92)}
-.keys{margin-top:10px;color:var(--mute);font-size:12px}
-@media (hover:none){.keys{display:none}}
-</style>
-</head>
-<body>
-<main>
-  <section id="quiz">
-    <header><span id="counter"></span><span id="tally"></span></header>
-    <div class="bar"><i id="fill"></i></div>
-    <div class="stage"><div class="slider" id="slider">
-      <span class="stamp" id="knew">Got it</span><span class="stamp" id="missed">Missed</span>
-      <div class="card" id="card" tabindex="0">
-        <div class="face"><b class="badge"></b><div class="text" id="word"></div><p class="hint">Tap to reveal</p></div>
-        <div class="face back"><b class="badge"></b><div class="text"><p id="meaning"></p><p id="synonyms"></p><p id="example"></p></div><p class="hint">Tap to go back</p></div>
-      </div>
-    </div></div>
-    <div class="controls">
-      <button class="round" id="prev" aria-label="Previous">&#8249;</button>
-      <button class="round judge" id="wrong" aria-label="Incorrect">&#10005;</button>
-      <button class="round judge" id="right" aria-label="Correct">&#10003;</button>
-      <button class="round" id="next" aria-label="Next">&#8250;</button>
-    </div>
-    <button class="text-btn" id="finish">Finish</button>
-    <p class="keys">Space to flip · ← → to browse · C correct · X incorrect · or drag the card</p>
-  </section>
-  <section id="results" hidden>
-    <div class="ring">
-      <svg viewBox="0 0 120 120" width="200" height="200"><circle cx="60" cy="60" r="52"/><circle id="arc" cx="60" cy="60" r="52" pathLength="100"/></svg>
-      <div id="percent"></div>
-    </div>
-    <h1 id="title"></h1>
-    <p id="summary"></p>
-    <ul id="review"></ul>
-    <div class="actions">
-      <button class="pill primary" id="retry">Retry missed</button>
-      <button class="pill" id="restart">Restart</button>
-    </div>
-  </section>
-</main>
-<script>
-const ALL = [["Ephemeral", "Lasting for a very short time", "The beauty of the cherry blossoms is ephemeral, lasting barely a week.", "transient, transitory, evanescent"], ["Candid", "Truthful and straightforward", "She gave me candid feedback, even though it was hard to hear.", ""], ["Meticulous", "Very careful, attentive to detail", "He kept meticulous notes on every experiment.", "scrupulous, punctilious"], ["Benevolent", "Kind and well meaning", "A benevolent donor paid for the students' books.", "beneficent"], ["Lucid", "Clear and easy to understand", "Her lucid explanation made the theory easy to follow.", "pellucid, limpid"], ["disputatious", "Fond of arguing; likely to disagree a lot", "The disputatious neighbour argued over every small rule.", "contentious"], ["apologia", "A formal written or spoken defence of one's beliefs or actions", "His memoir is an apologia for the choices he made in office.", ""], ["polemic", "A strong verbal or written attack on a person, opinion or policy", "The essay was a fierce polemic against censorship.", "diatribe"], ["permissive", "Allowing great freedom; tolerant of behaviour others might forbid", "Permissive parents let the children stay up as late as they liked.", ""], ["avant-garde", "New, experimental and unconventional, especially in the arts", "The gallery is known for avant-garde art that baffles some visitors.", ""], ["discursive", "Rambling from one topic to another; digressive", "The lecture was so discursive that we lost track of the main point.", ""], ["querulous", "Habitually complaining in a whining or irritable way", "The querulous customer complained about everything from the chairs to the tea.", "petulant"], ["voluble", "Talking fluently and at great length", "Usually quiet, he became voluble when the talk turned to cricket.", "garrulous, loquacious"], ["sullen", "Silently gloomy, resentful or bad-tempered", "The boy sat in sullen silence after losing the game.", "morose, glum"], ["penury", "Extreme poverty", "The artist spent his final years in penury.", ""], ["truce", "A temporary agreement to stop fighting or arguing", "The siblings called a truce until dinner was over.", ""], ["surmise", "To guess or conclude without firm evidence", "From the dark windows, I could only surmise that they had left.", ""], ["persuasive", "Able to win someone over through reasoning or appeal", "Her persuasive argument convinced the team to change the plan.", "cogent"], ["compelling", "So strong or fascinating that it is hard to resist or ignore", "The film tells such a compelling story that no one looked away.", "arresting"], ["farces", "Comedies built on absurd, exaggerated situations; also ridiculous shams", "The playwright is famous for farces full of mistaken identities and slamming doors.", ""], ["impervious", "Not able to be penetrated or affected", "He seemed impervious to criticism and carried on as before.", ""], ["unblemished", "Without any flaw, mark or stain; spotless", "She retired with an unblemished record.", "immaculate, pristine"], ["caprice", "A sudden, unpredictable change of mind or mood; a whim", "The trip was cancelled on a caprice of the manager.", ""], ["somber", "Dark, gloomy or very serious", "The mood turned somber when the news arrived.", "lugubrious"], ["missionaries", "People sent to spread a religion, often in a foreign country", "The missionaries built a school next to their church.", ""], ["ethnographers", "Researchers who study and describe particular cultures through close observation", "Ethnographers lived in the village for a year to study its customs.", ""], ["anthropologists", "Scholars who study human beings, their societies, cultures and origins", "Anthropologists examined how the society's marriage traditions had changed.", ""], ["wearisome", "Causing tiredness or boredom; tedious", "Filling in the same form again and again is wearisome.", "tedious, irksome"], ["frenzy", "A state of wild, uncontrolled excitement or activity", "The announcement of the sale sent shoppers into a frenzy.", ""], ["egalitarian", "Believing that all people are equal and deserve equal rights and opportunities", "The company has an egalitarian culture where interns can question directors.", ""], ["cohesion", "The quality of sticking together and forming a united whole", "Regular practice improved the team's cohesion.", ""], ["facile", "Too simple or superficial; achieved with little effort or thought", "Blaming the problem on laziness is a facile explanation.", "glib"], ["supranational", "Having power or influence that goes beyond national boundaries", "The European Union is a supranational body with powers over member states.", ""], ["absolved", "Declared free from blame, guilt or obligation", "The inquiry absolved the pilot of any blame.", "exonerated, exculpated"], ["seditious", "Encouraging people to rebel against a government or authority", "The government banned the pamphlet as seditious.", ""], ["prolific", "Producing a great amount of work, offspring or results", "A prolific writer, she published three novels in two years.", "fecund"], ["genial", "Friendly, cheerful and warm", "Our genial host made every guest feel at home.", "cordial"], ["unflagging", "Tireless; never weakening (indefatigable)", "Thanks to her unflagging effort, the project finished on time.", "indefatigable"], ["libelous", "Damaging someone's reputation with a false written or published statement (slander is spoken)", "The newspaper apologised for printing a libelous claim about the mayor.", ""], ["ruinous", "Causing great harm, destruction or financial ruin", "The war proved ruinous for the country's economy.", ""], ["ineptitude", "Lack of skill or ability; incompetence", "The delay was caused by sheer ineptitude in the planning office.", ""], ["susceptible", "Easily influenced or harmed by something", "Tired people are more susceptible to colds.", ""]];
-const $ = id => document.getElementById(id);
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cards, marks, i, busy = false;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flashcards</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f5f7;
+        --card: #fff;
+        --ink: #1d1d1f;
+        --mute: #86868b;
+        --line: #e5e5ea;
+        --blue: #0071e3;
+        --green: #34c759;
+        --red: #ff3b30;
+        --soft: rgba(120, 120, 128, 0.12);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
+          "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      main {
+        width: 100%;
+        max-width: 520px;
+        text-align: center;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        color: var(--mute);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .bar {
+        height: 4px;
+        background: var(--soft);
+        border-radius: 4px;
+        margin: 12px 0 28px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--blue);
+        border-radius: 4px;
+        transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .stage {
+        perspective: 1400px;
+        height: 420px;
+      }
+      .slider {
+        height: 100%;
+      }
+      .card {
+        position: relative;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.5, 1);
+        cursor: pointer;
+      }
+      .card.flipped {
+        transform: rotateY(180deg);
+      }
+      .face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        background: var(--card);
+        border-radius: 28px;
+        box-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.04),
+          0 20px 50px rgba(0, 0, 0, 0.09);
+        display: flex;
+        flex-direction: column;
+        padding: 28px 32px;
+      }
+      .back {
+        transform: rotateY(180deg);
+      }
+      .text {
+        margin: auto;
+        max-height: 330px;
+        width: 100%;
+        overflow: auto;
+        overflow-wrap: anywhere;
+      }
+      #word {
+        white-space: pre-line;
+        font-size: clamp(32px, 9vw, 52px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      #meaning {
+        font-size: clamp(19px, 5.2vw, 23px);
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+      }
+      #synonyms {
+        margin-top: 12px;
+        color: var(--blue);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.5;
+      }
+      #example {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: var(--mute);
+        font-size: 16px;
+        font-style: italic;
+        line-height: 1.5;
+      }
+      .hint {
+        color: var(--mute);
+        font-size: 13px;
+      }
+      .badge {
+        position: absolute;
+        top: 20px;
+        right: 22px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        transform: scale(0);
+        transition: transform 0.35s cubic-bezier(0.34, 1.8, 0.5, 1);
+      }
+      .badge.yes {
+        background: var(--green);
+        transform: scale(1);
+      }
+      .badge.no {
+        background: var(--red);
+        transform: scale(1);
+      }
+      button {
+        font: inherit;
+        border: 0;
+        cursor: pointer;
+        color: var(--ink);
+        background: var(--soft);
+        transition:
+          transform 0.2s cubic-bezier(0.34, 1.8, 0.5, 1),
+          opacity 0.2s,
+          filter 0.2s;
+      }
+      button:hover {
+        filter: brightness(1.07);
+      }
+      button:active {
+        transform: scale(0.92);
+      }
+      button:disabled {
+        opacity: 0.3;
+        cursor: default;
+        transform: none;
+      }
+      button:focus-visible,
+      .card:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+      .controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+        margin-top: 44px;
+      }
+      .round {
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+      }
+      .judge {
+        width: 68px;
+        height: 68px;
+        font-size: 26px;
+      }
+      #wrong {
+        color: var(--red);
+      }
+      #right {
+        color: var(--green);
+      }
+      .text-btn {
+        background: none;
+        color: var(--blue);
+        margin-top: 22px;
+        font-size: 15px;
+      }
+      .pill {
+        border-radius: 99px;
+        padding: 12px 24px;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .primary {
+        background: var(--blue);
+        color: #fff;
+      }
+      .ring {
+        position: relative;
+        width: 200px;
+        margin: 0 auto 20px;
+      }
+      .ring svg {
+        transform: rotate(-90deg);
+        display: block;
+      }
+      .ring circle {
+        fill: none;
+        stroke-width: 12;
+        stroke: var(--soft);
+      }
+      .ring #arc {
+        stroke: var(--blue);
+        stroke-linecap: round;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #percent {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 44px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      h1 {
+        font-size: 30px;
+        letter-spacing: -0.02em;
+      }
+      #summary {
+        color: var(--mute);
+        margin: 8px 0 20px;
+      }
+      ul {
+        list-style: none;
+        text-align: left;
+        background: var(--card);
+        border-radius: 18px;
+        max-height: 200px;
+        overflow: auto;
+        margin-bottom: 20px;
+      }
+      li {
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere;
+        animation: rise 0.5s both;
+      }
+      li:last-child {
+        border: 0;
+      }
+      li span {
+        display: block;
+        color: var(--mute);
+        font-size: 14px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+      }
+      #results > * {
+        animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -20%;
+        z-index: -1;
+        background:
+          radial-gradient(
+            circle at 25% 25%,
+            rgba(10, 132, 255, 0.2),
+            transparent 38%
+          ),
+          radial-gradient(
+            circle at 78% 35%,
+            rgba(175, 82, 222, 0.16),
+            transparent 38%
+          ),
+          radial-gradient(
+            circle at 50% 85%,
+            rgba(255, 159, 10, 0.14),
+            transparent 40%
+          );
+        animation: drift 14s ease-in-out infinite alternate;
+      }
+      @keyframes drift {
+        to {
+          transform: translate(4%, -3%) scale(1.08);
+        }
+      }
+      .stage {
+        position: relative;
+      }
+      .stage::before,
+      .stage::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 28px;
+        background: #fff;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      }
+      .stage::before {
+        transform: translateY(22px) scale(0.88);
+        opacity: 0.45;
+      }
+      .stage::after {
+        transform: translateY(11px) scale(0.94);
+        opacity: 0.75;
+      }
+      .slider {
+        position: relative;
+        z-index: 1;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .stamp {
+        position: absolute;
+        top: 22px;
+        z-index: 2;
+        padding: 6px 14px;
+        border-radius: 99px;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        opacity: 0;
+        pointer-events: none;
+      }
+      #knew {
+        left: 22px;
+        background: var(--green);
+      }
+      #missed {
+        right: 48px;
+        background: var(--red);
+      }
+      .round {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      }
+      .judge:hover {
+        transform: translateY(-3px);
+      }
+      .judge:active {
+        transform: scale(0.92);
+      }
+      .keys {
+        margin-top: 10px;
+        color: var(--mute);
+        font-size: 12px;
+      }
+      @media (hover: none) {
+        .keys {
+          display: none;
+        }
+      }
+      #menu h1 {
+        margin-bottom: 6px;
+      }
+      #total {
+        color: var(--mute);
+        margin-bottom: 24px;
+      }
+      #groups {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .group {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: left;
+        font-size: 18px;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+        animation: rise 0.5s both;
+      }
+      .group span {
+        display: block;
+        color: var(--mute);
+        font-size: 13px;
+        font-weight: 400;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .group.all {
+        grid-column: 1/-1;
+        background: var(--blue);
+        color: #fff;
+        text-align: center;
+      }
+      .group.all span {
+        color: #fff;
+        opacity: 0.8;
+      }
+      .links {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="menu">
+        <h1>Flashcards</h1>
+        <p id="total"></p>
+        <div id="groups"></div>
+      </section>
+      <section id="quiz" hidden>
+        <header><span id="counter"></span><span id="tally"></span></header>
+        <div class="bar"><i id="fill"></i></div>
+        <div class="stage">
+          <div class="slider" id="slider">
+            <span class="stamp" id="knew">Got it</span
+            ><span class="stamp" id="missed">Missed</span>
+            <div class="card" id="card" tabindex="0">
+              <div class="face">
+                <b class="badge"></b>
+                <div class="text" id="word"></div>
+                <p class="hint">Tap to reveal</p>
+              </div>
+              <div class="face back">
+                <b class="badge"></b>
+                <div class="text">
+                  <p id="meaning"></p>
+                  <p id="synonyms"></p>
+                  <p id="example"></p>
+                </div>
+                <p class="hint">Tap to go back</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="round" id="prev" aria-label="Previous">&#8249;</button>
+          <button class="round judge" id="wrong" aria-label="Incorrect">
+            &#10005;
+          </button>
+          <button class="round judge" id="right" aria-label="Correct">
+            &#10003;
+          </button>
+          <button class="round" id="next" aria-label="Next">&#8250;</button>
+        </div>
+        <div class="links">
+          <button class="text-btn" id="home">All groups</button
+          ><button class="text-btn" id="finish">Finish</button>
+        </div>
+        <p class="keys">
+          Space to flip · ← → to browse · C correct · X incorrect · or drag the
+          card
+        </p>
+      </section>
+      <section id="results" hidden>
+        <div class="ring">
+          <svg viewBox="0 0 120 120" width="200" height="200">
+            <circle cx="60" cy="60" r="52" />
+            <circle id="arc" cx="60" cy="60" r="52" pathLength="100" />
+          </svg>
+          <div id="percent"></div>
+        </div>
+        <h1 id="title"></h1>
+        <p id="summary"></p>
+        <ul id="review"></ul>
+        <div class="actions">
+          <button class="pill primary" id="retry">Retry missed</button>
+          <button class="pill" id="restart">Restart</button>
+          <button class="pill" id="back">Groups</button>
+        </div>
+      </section>
+    </main>
+    <script>
+      const ALL = [
+        [
+          "Ephemeral",
+          "Lasting for a very short time",
+          "The beauty of the cherry blossoms is ephemeral, lasting barely a week.",
+          "transient, transitory, evanescent",
+        ],
+        [
+          "Candid",
+          "Truthful and straightforward",
+          "She gave me candid feedback, even though it was hard to hear.",
+          "",
+        ],
+        [
+          "Meticulous",
+          "Very careful, attentive to detail",
+          "He kept meticulous notes on every experiment.",
+          "scrupulous, punctilious",
+        ],
+        [
+          "Benevolent",
+          "Kind and well meaning",
+          "A benevolent donor paid for the students' books.",
+          "beneficent",
+        ],
+        [
+          "Lucid",
+          "Clear and easy to understand",
+          "Her lucid explanation made the theory easy to follow.",
+          "pellucid, limpid",
+        ],
+        [
+          "disputatious",
+          "Fond of arguing; likely to disagree a lot",
+          "The disputatious neighbour argued over every small rule.",
+          "contentious",
+        ],
+        [
+          "apologia",
+          "A formal written or spoken defence of one's beliefs or actions",
+          "His memoir is an apologia for the choices he made in office.",
+          "",
+        ],
+        [
+          "polemic",
+          "A strong verbal or written attack on a person, opinion or policy",
+          "The essay was a fierce polemic against censorship.",
+          "diatribe",
+        ],
+        [
+          "permissive",
+          "Allowing great freedom; tolerant of behaviour others might forbid",
+          "Permissive parents let the children stay up as late as they liked.",
+          "",
+        ],
+        [
+          "avant-garde",
+          "New, experimental and unconventional, especially in the arts",
+          "The gallery is known for avant-garde art that baffles some visitors.",
+          "",
+        ],
+        [
+          "discursive",
+          "Rambling from one topic to another; digressive",
+          "The lecture was so discursive that we lost track of the main point.",
+          "",
+        ],
+        [
+          "querulous",
+          "Habitually complaining in a whining or irritable way",
+          "The querulous customer complained about everything from the chairs to the tea.",
+          "petulant",
+        ],
+        [
+          "voluble",
+          "Talking fluently and at great length",
+          "Usually quiet, he became voluble when the talk turned to cricket.",
+          "garrulous, loquacious",
+        ],
+        [
+          "sullen",
+          "Silently gloomy, resentful or bad-tempered",
+          "The boy sat in sullen silence after losing the game.",
+          "morose, glum",
+        ],
+        [
+          "penury",
+          "Extreme poverty",
+          "The artist spent his final years in penury.",
+          "",
+        ],
+        [
+          "truce",
+          "A temporary agreement to stop fighting or arguing",
+          "The siblings called a truce until dinner was over.",
+          "",
+        ],
+        [
+          "surmise",
+          "To guess or conclude without firm evidence",
+          "From the dark windows, I could only surmise that they had left.",
+          "",
+        ],
+        [
+          "persuasive",
+          "Able to win someone over through reasoning or appeal",
+          "Her persuasive argument convinced the team to change the plan.",
+          "cogent",
+        ],
+        [
+          "compelling",
+          "So strong or fascinating that it is hard to resist or ignore",
+          "The film tells such a compelling story that no one looked away.",
+          "arresting",
+        ],
+        [
+          "farces",
+          "Comedies built on absurd, exaggerated situations; also ridiculous shams",
+          "The playwright is famous for farces full of mistaken identities and slamming doors.",
+          "",
+        ],
+        [
+          "impervious",
+          "Not able to be penetrated or affected",
+          "He seemed impervious to criticism and carried on as before.",
+          "",
+        ],
+        [
+          "unblemished",
+          "Without any flaw, mark or stain; spotless",
+          "She retired with an unblemished record.",
+          "immaculate, pristine",
+        ],
+        [
+          "caprice",
+          "A sudden, unpredictable change of mind or mood; a whim",
+          "The trip was cancelled on a caprice of the manager.",
+          "",
+        ],
+        [
+          "somber",
+          "Dark, gloomy or very serious",
+          "The mood turned somber when the news arrived.",
+          "lugubrious",
+        ],
+        [
+          "missionaries",
+          "People sent to spread a religion, often in a foreign country",
+          "The missionaries built a school next to their church.",
+          "",
+        ],
+        [
+          "ethnographers",
+          "Researchers who study and describe particular cultures through close observation",
+          "Ethnographers lived in the village for a year to study its customs.",
+          "",
+        ],
+        [
+          "anthropologists",
+          "Scholars who study human beings, their societies, cultures and origins",
+          "Anthropologists examined how the society's marriage traditions had changed.",
+          "",
+        ],
+        [
+          "wearisome",
+          "Causing tiredness or boredom; tedious",
+          "Filling in the same form again and again is wearisome.",
+          "tedious, irksome",
+        ],
+        [
+          "frenzy",
+          "A state of wild, uncontrolled excitement or activity",
+          "The announcement of the sale sent shoppers into a frenzy.",
+          "",
+        ],
+        [
+          "egalitarian",
+          "Believing that all people are equal and deserve equal rights and opportunities",
+          "The company has an egalitarian culture where interns can question directors.",
+          "",
+        ],
+        [
+          "cohesion",
+          "The quality of sticking together and forming a united whole",
+          "Regular practice improved the team's cohesion.",
+          "",
+        ],
+        [
+          "facile",
+          "Too simple or superficial; achieved with little effort or thought",
+          "Blaming the problem on laziness is a facile explanation.",
+          "glib",
+        ],
+        [
+          "supranational",
+          "Having power or influence that goes beyond national boundaries",
+          "The European Union is a supranational body with powers over member states.",
+          "",
+        ],
+        [
+          "absolved",
+          "Declared free from blame, guilt or obligation",
+          "The inquiry absolved the pilot of any blame.",
+          "exonerated, exculpated",
+        ],
+        [
+          "seditious",
+          "Encouraging people to rebel against a government or authority",
+          "The government banned the pamphlet as seditious.",
+          "",
+        ],
+        [
+          "prolific",
+          "Producing a great amount of work, offspring or results",
+          "A prolific writer, she published three novels in two years.",
+          "fecund",
+        ],
+        [
+          "genial",
+          "Friendly, cheerful and warm",
+          "Our genial host made every guest feel at home.",
+          "cordial",
+        ],
+        [
+          "unflagging",
+          "Tireless; never weakening (indefatigable)",
+          "Thanks to her unflagging effort, the project finished on time.",
+          "indefatigable",
+        ],
+        [
+          "libelous",
+          "Damaging someone's reputation with a false written or published statement (slander is spoken)",
+          "The newspaper apologised for printing a libelous claim about the mayor.",
+          "",
+        ],
+        [
+          "ruinous",
+          "Causing great harm, destruction or financial ruin",
+          "The war proved ruinous for the country's economy.",
+          "",
+        ],
+        [
+          "ineptitude",
+          "Lack of skill or ability; incompetence",
+          "The delay was caused by sheer ineptitude in the planning office.",
+          "",
+        ],
+        [
+          "susceptible",
+          "Easily influenced or harmed by something",
+          "Tired people are more susceptible to colds.",
+          "",
+        ],
+        [
+          "peddle",
+          "To sell goods, especially by going from place to place",
+          "Vendors peddle trinkets outside the station.",
+          "",
+        ],
+        [
+          "upend",
+          "To turn upside down; to disrupt completely",
+          "The new law could upend the entire industry.",
+          "",
+        ],
+        [
+          "steward",
+          "To manage or look after something responsibly",
+          "We must steward the forest for future generations.",
+          "",
+        ],
+        [
+          "husband",
+          "To use something carefully and economically",
+          "The hikers had to husband their water.",
+          "",
+        ],
+        [
+          "counterfactual",
+          'Relating to what has not happened or is not the case; a "what if"',
+          "Historians debate counterfactual questions such as what if the war had never begun.",
+          "",
+        ],
+        [
+          "trite",
+          "Overused and lacking freshness; clich\u00e9d",
+          "The speech was full of trite phrases about teamwork.",
+          "hackneyed",
+        ],
+        [
+          "seasoned",
+          "Experienced; skilled through long practice",
+          "A seasoned pilot stayed calm during the storm.",
+          "",
+        ],
+        [
+          "torpid",
+          "Inactive, sluggish or lacking energy",
+          "The heat left everyone torpid after lunch.",
+          "sluggish, lethargic",
+        ],
+        [
+          "lithe",
+          "Flexible, graceful and agile, especially of the body",
+          "The lithe dancer bent with ease.",
+          "",
+        ],
+        [
+          "paean",
+          "An enthusiastic expression of praise",
+          "The article was a paean to small-town life.",
+          "",
+        ],
+        [
+          "tribute",
+          "Something done or said to show admiration or respect",
+          "The concert was a tribute to the late singer.",
+          "",
+        ],
+        [
+          "flagging",
+          "Becoming weaker or tired; losing energy",
+          "A cup of tea revived her flagging spirits.",
+          "",
+        ],
+        [
+          "hale",
+          "Healthy, strong and physically fit",
+          "At eighty, he was still hale and walked every morning.",
+          "robust",
+        ],
+        [
+          "lissome",
+          "Flexible, graceful and agile",
+          "The lissome gymnast crossed the beam lightly.",
+          "",
+        ],
+        [
+          "paucity",
+          "A scarcity or insufficient amount",
+          "A paucity of data made the study inconclusive.",
+          "dearth",
+        ],
+        [
+          "anomaly",
+          "Something unusual that departs from what is normal",
+          "The warm day in January was an anomaly.",
+          "",
+        ],
+        [
+          "medley",
+          "A mixture or assortment of different things",
+          "The band played a medley of old songs.",
+          "hodgepodge",
+        ],
+        [
+          "m\u00e9lange",
+          "A varied mixture or combination",
+          "The city is a m\u00e9lange of cultures.",
+          "hodgepodge",
+        ],
+        [
+          "dearth",
+          "A lack or scarcity of something",
+          "A dearth of teachers forced classes to merge.",
+          "",
+        ],
+        [
+          "rarity",
+          "Something uncommon or seldom found",
+          "Snow is a rarity in this town.",
+          "",
+        ],
+        [
+          "bald",
+          "Plain, blunt and undisguised",
+          "He stated the bald truth: the money was gone.",
+          "",
+        ],
+        [
+          "priggish",
+          "Self-righteously concerned with proper behaviour and morality",
+          "His priggish remarks about their jokes annoyed everyone.",
+          "",
+        ],
+        [
+          "impious",
+          "Lacking respect for religion or sacred things",
+          "The villagers considered the joke impious.",
+          "irreverent",
+        ],
+        [
+          "pragmatic",
+          "Dealing with things practically rather than by theory",
+          "She took a pragmatic approach and fixed the worst bug first.",
+          "",
+        ],
+        [
+          "partisan",
+          "Strongly and often blindly supporting one side",
+          "The debate became bitterly partisan.",
+          "partial",
+        ],
+        [
+          "prejudiced",
+          "Holding an unfair opinion formed without reason or knowledge",
+          "A prejudiced judge cannot give a fair hearing.",
+          "partial",
+        ],
+        [
+          "puckish",
+          "Playfully mischievous",
+          "With a puckish grin, he hid her glasses.",
+          "",
+        ],
+        [
+          "wry",
+          "Dryly humorous, often with irony",
+          "She gave a wry smile when the rain began on her day off.",
+          "",
+        ],
+        [
+          "dated",
+          "Old-fashioned; out of date",
+          "The film's special effects now look dated.",
+          "",
+        ],
+        [
+          "puritanical",
+          "Very strict in morals, especially about pleasure",
+          "His puritanical father banned music at home.",
+          "",
+        ],
+        [
+          "exemplary",
+          "Serving as a model; deserving imitation",
+          "Her exemplary conduct earned an award.",
+          "paradigmatic",
+        ],
+        [
+          "insidious",
+          "Causing harm gradually and stealthily",
+          "Stress can have an insidious effect on health.",
+          "",
+        ],
+        [
+          "pessimistic",
+          "Tending to expect the worst",
+          "He was pessimistic about the team's chances.",
+          "",
+        ],
+        [
+          "flabbergasted",
+          "Extremely surprised; astonished",
+          "I was flabbergasted when I won the prize.",
+          "",
+        ],
+        [
+          "bedazzled",
+          "Greatly impressed or confused by brilliance",
+          "Tourists stood bedazzled by the lights.",
+          "",
+        ],
+        [
+          "aggravated",
+          "Made worse; also, annoyed",
+          "Running aggravated his knee injury.",
+          "exacerbated, exasperated",
+        ],
+        [
+          "dispose of",
+          "To get rid of",
+          "Please dispose of old batteries safely.",
+          "jettison",
+        ],
+        [
+          "disposed to",
+          "Inclined or willing to",
+          "She was disposed to believe his story.",
+          "inclined",
+        ],
+        [
+          "revivification",
+          "The act of bringing back to life or vigour",
+          "The festival led to the revivification of the old market.",
+          "",
+        ],
+        [
+          "rejuvenation",
+          "The act of making something young or fresh again",
+          "The park's rejuvenation brought families back.",
+          "",
+        ],
+        [
+          "mutation",
+          "A change in form or nature, especially in genes",
+          "A single mutation made the virus spread faster.",
+          "",
+        ],
+        [
+          "triage",
+          "Sorting people or tasks by urgency",
+          "Nurses perform triage in the emergency room.",
+          "",
+        ],
+        [
+          "sycophantically",
+          "In a flattering way meant to gain favour",
+          "He laughed sycophantically at every joke his boss made.",
+          "",
+        ],
+        [
+          "inadvertently",
+          "Unintentionally; by accident",
+          "I inadvertently deleted the file.",
+          "",
+        ],
+        [
+          "dismaying",
+          "Causing distress or disappointment",
+          "The results were dismaying for the whole team.",
+          "",
+        ],
+        [
+          "gauche",
+          "Lacking social grace; awkward or tactless",
+          "It would be gauche to ask about her salary.",
+          "",
+        ],
+        [
+          "uncouth",
+          "Lacking refinement or manners",
+          "His uncouth behaviour at dinner shocked the guests.",
+          "boorish",
+        ],
+        [
+          "moderate",
+          "To make or become less extreme or intense",
+          "He agreed to moderate his demands.",
+          "temper, mitigate",
+        ],
+        [
+          "abridge",
+          "To shorten something while keeping its essence",
+          "The editor had to abridge the novel.",
+          "",
+        ],
+        [
+          "denigrate",
+          "To unfairly criticise or belittle",
+          "Do not denigrate other people's efforts.",
+          "",
+        ],
+        [
+          "adulate",
+          "To praise or admire excessively",
+          "Fans adulate the young actor.",
+          "",
+        ],
+        [
+          "inconsequential",
+          "Not important; insignificant",
+          "The error was small and inconsequential.",
+          "trivial, trifling",
+        ],
+        [
+          "nuanced",
+          "Showing subtle differences or shades of meaning",
+          "She gave a nuanced answer to a difficult question.",
+          "",
+        ],
+        [
+          "notwithstanding",
+          "Despite; in spite of",
+          "Notwithstanding the rain, the match continued.",
+          "",
+        ],
+        [
+          "perils",
+          "Serious dangers or risks",
+          "The sailors faced the perils of the open sea.",
+          "",
+        ],
+        [
+          "blemish",
+          "A flaw or mark that spoils something",
+          "The scandal was a blemish on his career.",
+          "",
+        ],
+        [
+          "exaltation",
+          "A feeling of great joy; also, the act of raising in rank or praise",
+          "They felt exaltation on reaching the summit.",
+          "",
+        ],
+        [
+          "voyage",
+          "A long journey, especially by sea or in space",
+          "The voyage to the island took three weeks.",
+          "",
+        ],
+        [
+          "bane",
+          "A cause of great distress or harm",
+          "Mosquitoes are the bane of summer evenings.",
+          "",
+        ],
+        [
+          "abridged",
+          "Shortened by removing content",
+          "I read the abridged edition of the epic.",
+          "",
+        ],
+        [
+          "annotated",
+          "Provided with explanatory notes",
+          "The annotated edition explains every old term.",
+          "",
+        ],
+        [
+          "complementary",
+          "Completing or going well with each other",
+          "Their complementary skills made a strong team.",
+          "",
+        ],
+        [
+          "complimentary",
+          "Expressing praise; also, given free of charge",
+          "The hotel offered complimentary breakfast.",
+          "",
+        ],
+        [
+          "lascivious",
+          "Showing strong or offensive sexual desire; lustful",
+          "The lascivious remark drew a formal complaint.",
+          "",
+        ],
+        ["alien", "Unfamiliar and strange", "City life felt alien to him.", ""],
+        [
+          "preternatural",
+          "Beyond what is normal or natural",
+          "She stayed calm with preternatural ease.",
+          "",
+        ],
+        [
+          "indemnify",
+          "To compensate or protect against loss",
+          "The policy will indemnify the owner against fire damage.",
+          "",
+        ],
+        [
+          "anecdotal",
+          "Based on personal accounts rather than systematic evidence",
+          "The evidence for the remedy is only anecdotal.",
+          "",
+        ],
+        [
+          "actuarial",
+          "Relating to the statistics used to calculate insurance risks",
+          "Actuarial tables help set insurance premiums.",
+          "",
+        ],
+        [
+          "quotidian",
+          "Ordinary or everyday",
+          "He found poetry in quotidian chores.",
+          "mundane",
+        ],
+        [
+          "musings",
+          "Reflective thoughts",
+          "Her blog records her musings on books.",
+          "",
+        ],
+        [
+          "acerbic",
+          "Sharp, bitter or sarcastic",
+          "The critic is known for acerbic reviews.",
+          "caustic, mordant",
+        ],
+        [
+          "progeny",
+          "Children or descendants",
+          "The old man was surrounded by his progeny.",
+          "",
+        ],
+        [
+          "lackadaisical",
+          "Lacking enthusiasm or effort",
+          "His lackadaisical attitude worried the coach.",
+          "languid",
+        ],
+        [
+          "vicissitude",
+          "A change of circumstances, often an unwelcome one",
+          "Their friendship survived every vicissitude of life.",
+          "",
+        ],
+        [
+          "serendipity",
+          "Finding something good by chance",
+          "Meeting my mentor was pure serendipity.",
+          "",
+        ],
+        [
+          "akimbo",
+          "With hands on hips and elbows turned outward",
+          "She stood with arms akimbo, waiting for an explanation.",
+          "",
+        ],
+        [
+          "obtuse",
+          "Slow to understand or insensitive",
+          "He was too obtuse to notice her discomfort.",
+          "",
+        ],
+        [
+          "askance",
+          'With suspicion or disapproval (as in "look askance at")',
+          "They looked askance at the stranger's offer.",
+          "",
+        ],
+        [
+          "proponent",
+          "Someone who supports an idea",
+          "She is a proponent of free education.",
+          "advocate",
+        ],
+        [
+          "lackey",
+          "A servile follower",
+          "The minister was surrounded by lackeys.",
+          "",
+        ],
+        [
+          "improvident",
+          "Not planning for the future",
+          "His improvident spending left him with no savings.",
+          "",
+        ],
+        [
+          "dissolute",
+          "Morally unrestrained",
+          "He regretted his dissolute youth.",
+          "libertine",
+        ],
+        [
+          "impecunious",
+          "Having little or no money",
+          "The impecunious student lived on bread and tea.",
+          "penurious",
+        ],
+        [
+          "inimical",
+          "Hostile or harmful",
+          "The climate is inimical to most crops.",
+          "antagonistic",
+        ],
+        [
+          "pallid",
+          "Unnaturally pale; lacking colour or liveliness",
+          "His face looked pallid after the illness.",
+          "",
+        ],
+        [
+          "emblematic",
+          "Representative or symbolic",
+          "The dove is emblematic of peace.",
+          "",
+        ],
+        [
+          "grandiloquent",
+          "Pompous or elaborate in speech",
+          "The grandiloquent speech said very little.",
+          "bombastic",
+        ],
+        [
+          "posit",
+          "To put forward an idea as a basis for argument",
+          "Scientists posit that the lake was once a sea.",
+          "",
+        ],
+        [
+          "enshrine",
+          "To preserve or protect something as important",
+          "The rights are enshrined in the constitution.",
+          "",
+        ],
+        [
+          "panned",
+          "Criticised severely",
+          "Critics panned the film.",
+          "lambasted",
+        ],
+        [
+          "warily",
+          "Cautiously or suspiciously",
+          "The cat warily approached the bowl.",
+          "",
+        ],
+        [
+          "insouciance",
+          "Casual lack of concern",
+          "He faced the deadline with surprising insouciance.",
+          "",
+        ],
+        [
+          "insensibly",
+          "So gradually as not to be noticed; also, without feeling",
+          "Day passed insensibly into night.",
+          "",
+        ],
+        [
+          "listlessly",
+          "Without energy or enthusiasm",
+          "She listlessly turned the pages.",
+          "",
+        ],
+        [
+          "attentively",
+          "With careful attention",
+          "The class listened attentively.",
+          "",
+        ],
+        [
+          "homily",
+          "A moral or religious lecture",
+          "Dad delivered a homily on saving money.",
+          "",
+        ],
+        [
+          "coda",
+          "A concluding part",
+          "The dinner was a fitting coda to the trip.",
+          "",
+        ],
+        [
+          "catharsis",
+          "Release of strong emotions",
+          "Writing the letter gave her a sense of catharsis.",
+          "",
+        ],
+        [
+          "prologue",
+          "An introduction or opening part",
+          "The prologue sets the scene for the story.",
+          "",
+        ],
+        [
+          "mystify",
+          "To puzzle or bewilder completely",
+          "The magician's tricks mystify children.",
+          "",
+        ],
+        [
+          "transcendence",
+          "The state of going beyond ordinary limits",
+          "She found a sense of transcendence in music.",
+          "",
+        ],
+      ];
+      const CONFUSING = [
+        [
+          "Facile\nvs Lucid",
+          "Facile suggests superficial simplicity or a shallow solution; lucid means genuinely clear and easy to understand.",
+          "",
+          "",
+        ],
+        [
+          "Acerbic\nvs Wry",
+          "Acerbic describes bitter or sharply critical language; wry describes dry or ironic humour.",
+          "",
+          "",
+        ],
+        [
+          "Caprice\nvs Vicissitude",
+          "Caprice is an unpredictable whim or change of mind; vicissitude is a change in circumstances or fortune.",
+          "",
+          "",
+        ],
+        [
+          "Paean\nvs Eulogy",
+          "Paean is an enthusiastic expression of praise; eulogy is a speech or piece of writing praising someone, especially after death.",
+          "",
+          "",
+        ],
+        [
+          "Querulous\nvs Disputatious",
+          "Querulous describes someone habitually complaining; disputatious describes someone inclined to argue.",
+          "",
+          "",
+        ],
+        [
+          "Sullen\nvs Somber",
+          "Sullen suggests silent resentment or bad temper; somber describes a gloomy or serious mood.",
+          "",
+          "",
+        ],
+        [
+          "Trite\nvs Banal",
+          "Trite emphasizes overuse and clich\u00e9d expression; banal emphasizes being commonplace and lacking originality. They can overlap.",
+          "",
+          "",
+        ],
+        [
+          "Insidious\nvs Pernicious",
+          "Insidious emphasizes gradual and stealthy harm; pernicious emphasizes destructive or seriously harmful effects. They can overlap.",
+          "",
+          "",
+        ],
+        [
+          "Candid\nvs Blunt",
+          "Candid means honest and straightforward; blunt means direct and potentially tactless.",
+          "",
+          "",
+        ],
+        [
+          "Anecdotal\nvs Empirical",
+          "Anecdotal evidence relies on personal accounts; empirical evidence relies on observation or systematic investigation.",
+          "",
+          "",
+        ],
+        [
+          "Anomaly\nvs Rarity",
+          "An anomaly deviates from what is normal or expected; a rarity is simply something uncommon.",
+          "",
+          "",
+        ],
+        [
+          "Complementary\nvs Complimentary",
+          "Complementary means completing or enhancing one another; complimentary means expressing praise or provided free of charge.",
+          "",
+          "",
+        ],
+        [
+          "Libelous\nvs Slanderous",
+          "Libelous refers to defamatory written or published statements; slanderous refers to defamatory spoken statements.",
+          "",
+          "",
+        ],
+        [
+          "Revivification\nvs Rejuvenation",
+          "Revivification emphasizes restoring something to life or vitality; rejuvenation emphasizes making something fresh or youthful again.",
+          "",
+          "",
+        ],
+        [
+          "Discursive\nvs Voluble",
+          "Discursive describes speech or writing that wanders between topics; voluble describes someone who speaks fluently and readily.",
+          "",
+          "",
+        ],
+        [
+          "Pessimistic\nvs Fatalistic",
+          "Pessimistic means expecting negative outcomes; fatalistic means accepting events as predetermined or unavoidable.",
+          "",
+          "",
+        ],
+        [
+          "Priggish\nvs Puritanical",
+          "Priggish describes self-righteous concern with proper behaviour; puritanical describes excessive strictness about morality and pleasure.",
+          "",
+          "",
+        ],
+        [
+          "Preternatural\nvs Supernatural",
+          "Preternatural describes something beyond the ordinary course of nature; supernatural describes something attributed to forces beyond natural explanation. Their meanings can overlap.",
+          "",
+          "",
+        ],
+        [
+          "Abridged\nvs Annotated",
+          "Abridged means shortened by removing content; annotated means supplemented with explanatory notes.",
+          "",
+          "",
+        ],
+      ];
+      const $ = (id) => document.getElementById(id);
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let cards,
+        marks,
+        i,
+        busy = false;
+      const SIZE = 30;
+      let deck = ALL; // the group being studied
 
-function start(list) {
-  cards = [...list];
-  for (let k = cards.length - 1; k > 0; k--) {
-    const r = Math.floor(Math.random() * (k + 1));
-    [cards[k], cards[r]] = [cards[r], cards[k]];
-  }
-  marks = cards.map(() => null); i = 0; busy = false;
-  $('results').hidden = true; $('quiz').hidden = false;
-  render();
-}
+      function start(list) {
+        cards = [...list];
+        for (let k = cards.length - 1; k > 0; k--) {
+          const r = Math.floor(Math.random() * (k + 1));
+          [cards[k], cards[r]] = [cards[r], cards[k]];
+        }
+        marks = cards.map(() => null);
+        i = 0;
+        busy = false;
+        $("menu").hidden = true;
+        $("results").hidden = true;
+        $("quiz").hidden = false;
+        render();
+      }
 
-function render() {
-  settle();
-  const card = $('card');
-  card.style.transition = 'none';          // never show the next answer mid-flip
-  card.classList.remove('flipped');
-  card.offsetWidth;
-  card.style.transition = '';
-  $('word').textContent = cards[i][0];
-  $('meaning').textContent = cards[i][1];
-  $('synonyms').textContent = cards[i][3] ? `Synonyms: ${cards[i][3]}` : '';
-  $('synonyms').hidden = !cards[i][3];
-  $('example').textContent = cards[i][2];
-  $('example').hidden = !cards[i][2];
-  $('counter').textContent = `${i + 1} of ${cards.length}`;
-  const right = marks.filter(m => m === true).length;
-  const wrong = marks.filter(m => m === false).length;
-  $('tally').textContent = `✓ ${right}   ✕ ${wrong}`;
-  $('fill').style.width = `${100 * (right + wrong) / cards.length}%`;
-  badge();
-  $('prev').disabled = i === 0;
-  $('next').disabled = i === cards.length - 1;
-}
+      function render() {
+        settle();
+        const card = $("card");
+        card.style.transition = "none"; // never show the next answer mid-flip
+        card.classList.remove("flipped");
+        card.offsetWidth;
+        card.style.transition = "";
+        $("word").textContent = cards[i][0];
+        $("meaning").textContent = cards[i][1];
+        $("synonyms").textContent = cards[i][3]
+          ? `Synonyms: ${cards[i][3]}`
+          : "";
+        $("synonyms").hidden = !cards[i][3];
+        $("example").textContent = cards[i][2];
+        $("example").hidden = !cards[i][2];
+        $("counter").textContent = `${i + 1} of ${cards.length}`;
+        const right = marks.filter((m) => m === true).length;
+        const wrong = marks.filter((m) => m === false).length;
+        $("tally").textContent = `✓ ${right}   ✕ ${wrong}`;
+        $("fill").style.width = `${(100 * (right + wrong)) / cards.length}%`;
+        badge();
+        $("prev").disabled = i === 0;
+        $("next").disabled = i === cards.length - 1;
+      }
 
-function badge() {
-  const kind = marks[i] === null ? '' : marks[i] ? ' yes' : ' no';
-  document.querySelectorAll('.badge').forEach(b => b.className = 'badge' + kind);
-}
+      function badge() {
+        const kind = marks[i] === null ? "" : marks[i] ? " yes" : " no";
+        document
+          .querySelectorAll(".badge")
+          .forEach((b) => (b.className = "badge" + kind));
+      }
 
-// Slide the old card out, swap the content, spring the new one in.
-async function go(target, dir) {
-  const el = $('slider');
-  const time = calm ? 1 : 200;
-  busy = true;
-  const out = el.animate({transform: `translateX(${-70 * dir}px) rotate(${-4 * dir}deg)`, opacity: 0},
-                         {duration: time, easing: 'ease-in', fill: 'forwards'});
-  await out.finished;
-  i = target; render();
-  out.cancel();
-  await el.animate([{transform: `translateX(${70 * dir}px) scale(.96)`, opacity: 0}, {transform: 'none', opacity: 1}],
-                   {duration: calm ? 1 : 420, easing: 'cubic-bezier(.22,1,.36,1)'}).finished;
-  busy = false;
-}
+      // Slide the old card out, swap the content, spring the new one in.
+      async function go(target, dir) {
+        const el = $("slider");
+        const time = calm ? 1 : 200;
+        busy = true;
+        const out = el.animate(
+          {
+            transform: `translateX(${-70 * dir}px) rotate(${-4 * dir}deg)`,
+            opacity: 0,
+          },
+          { duration: time, easing: "ease-in", fill: "forwards" },
+        );
+        await out.finished;
+        i = target;
+        render();
+        out.cancel();
+        await el.animate(
+          [
+            { transform: `translateX(${70 * dir}px) scale(.96)`, opacity: 0 },
+            { transform: "none", opacity: 1 },
+          ],
+          { duration: calm ? 1 : 420, easing: "cubic-bezier(.22,1,.36,1)" },
+        ).finished;
+        busy = false;
+      }
 
-const active = () => !busy && !$('quiz').hidden;
-const flip = () => { if (active()) $('card').classList.toggle('flipped'); };
-function move(step) {
-  if (active() && cards[i + step]) go(i + step, step);
-}
+      const active = () => !busy && !$("quiz").hidden;
+      const flip = () => {
+        if (active()) $("card").classList.toggle("flipped");
+      };
+      function move(step) {
+        if (active() && cards[i + step]) go(i + step, step);
+      }
 
-async function mark(ok) {
-  if (!active()) return;
-  busy = true;
-  marks[i] = ok; badge();
-  await new Promise(done => setTimeout(done, 280));
-  const n = cards.length;
-  const order = [...Array(n).keys()].map(k => (i + 1 + k) % n);
-  const todo = order.find(k => marks[k] === null);
-  if (todo === undefined) { busy = false; results(); }
-  else go(todo, ok ? -1 : 1);
-}
+      async function mark(ok) {
+        if (!active()) return;
+        busy = true;
+        marks[i] = ok;
+        badge();
+        await new Promise((done) => setTimeout(done, 280));
+        const n = cards.length;
+        const order = [...Array(n).keys()].map((k) => (i + 1 + k) % n);
+        const todo = order.find((k) => marks[k] === null);
+        if (todo === undefined) {
+          busy = false;
+          results();
+        } else go(todo, ok ? -1 : 1);
+      }
 
-function results() {
-  $('quiz').hidden = true; $('results').hidden = false;
-  const n = cards.length;
-  const right = marks.filter(m => m === true).length;
-  const wrong = marks.filter(m => m === false).length;
-  const pct = Math.round(100 * right / n);
-  $('title').textContent = pct >= 80 ? 'Excellent' : pct >= 50 ? 'Good going' : 'Keep practising';
-  $('summary').textContent = `${right} correct · ${wrong} incorrect · ${n - right - wrong} skipped`;
+      function results() {
+        $("quiz").hidden = true;
+        $("results").hidden = false;
+        const n = cards.length;
+        const right = marks.filter((m) => m === true).length;
+        const wrong = marks.filter((m) => m === false).length;
+        const pct = Math.round((100 * right) / n);
+        $("title").textContent =
+          pct >= 80
+            ? "Excellent"
+            : pct >= 50
+              ? "Good going"
+              : "Keep practising";
+        $("summary").textContent =
+          `${right} correct · ${wrong} incorrect · ${n - right - wrong} skipped`;
 
-  const missed = cards.filter((_, k) => marks[k] !== true);
-  $('review').replaceChildren(...missed.map(([w, m], k) => {
-    const li = document.createElement('li'), meaning = document.createElement('span');
-    li.textContent = w; meaning.textContent = m; li.append(meaning);
-    li.style.animationDelay = `${.3 + Math.min(k, 8) * .07}s`;
-    return li;
-  }));
-  $('review').hidden = !missed.length;
-  $('retry').hidden = !missed.length;
-  $('retry').onclick = () => start(missed);
+        const missed = cards.filter((_, k) => marks[k] !== true);
+        $("review").replaceChildren(
+          ...missed.map(([w, m], k) => {
+            const li = document.createElement("li"),
+              meaning = document.createElement("span");
+            li.textContent = w.replace("\n", " ");
+            meaning.textContent = m;
+            li.append(meaning);
+            li.style.animationDelay = `${0.3 + Math.min(k, 8) * 0.07}s`;
+            return li;
+          }),
+        );
+        $("review").hidden = !missed.length;
+        $("retry").hidden = !missed.length;
+        $("retry").onclick = () => start(missed);
 
-  // Animate the ring and count the number up.
-  const arc = $('arc');
-  arc.style.transition = 'none'; arc.style.strokeDashoffset = 100;
-  arc.style.visibility = pct ? 'visible' : 'hidden';
-  arc.getBoundingClientRect();
-  arc.style.transition = ''; arc.style.strokeDashoffset = 100 - pct;
-  const t0 = performance.now();
-  (function tick(now) {
-    const p = calm ? 1 : Math.min(1, Math.max(0, (now - t0) / 1200));
-    $('percent').textContent = Math.round(pct * (1 - (1 - p) ** 3)) + '%';
-    if (p < 1) requestAnimationFrame(tick);
-  })(t0);
-}
+        // Animate the ring and count the number up.
+        const arc = $("arc");
+        arc.style.transition = "none";
+        arc.style.strokeDashoffset = 100;
+        arc.style.visibility = pct ? "visible" : "hidden";
+        arc.getBoundingClientRect();
+        arc.style.transition = "";
+        arc.style.strokeDashoffset = 100 - pct;
+        const t0 = performance.now();
+        (function tick(now) {
+          const p = calm ? 1 : Math.min(1, Math.max(0, (now - t0) / 1200));
+          $("percent").textContent = Math.round(pct * (1 - (1 - p) ** 3)) + "%";
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      }
 
-let from = null, dx = 0, dragged = false;
+      let from = null,
+        dx = 0,
+        dragged = false;
 
-function stamps(x) {
-  $('knew').style.opacity = Math.max(0, Math.min(1, x / 110));
-  $('missed').style.opacity = Math.max(0, Math.min(1, -x / 110));
-}
-// Put the card back in the centre.
-function settle() { $('slider').style.transform = ''; stamps(0); }
+      function stamps(x) {
+        $("knew").style.opacity = Math.max(0, Math.min(1, x / 110));
+        $("missed").style.opacity = Math.max(0, Math.min(1, -x / 110));
+      }
+      // Put the card back in the centre.
+      function settle() {
+        $("slider").style.transform = "";
+        stamps(0);
+      }
 
-$('slider').onpointerdown = e => {
-  if (!active() || e.button !== 0) return;
-  from = e.clientX; dx = 0; dragged = false;
-};
-addEventListener('pointermove', e => {
-  if (from === null) return;
-  dx = e.clientX - from;
-  if (Math.abs(dx) > 8) dragged = true;
-  if (!dragged) return;
-  $('slider').style.transform = `translateX(${dx}px) rotate(${dx / 25}deg)`;
-  stamps(dx);
-});
-function release(cancelled) {
-  if (from === null) return;
-  from = null;
-  if (!cancelled && active() && Math.abs(dx) > 110) { stamps(dx); mark(dx > 0); return; }
-  if (!dragged) return;
-  const el = $('slider'), start_at = el.style.transform;
-  settle();
-  el.animate([{transform: start_at}, {transform: 'none'}], {duration: 450, easing: 'cubic-bezier(.34,1.5,.5,1)'});
-}
-addEventListener('pointerup', () => release(false));
-addEventListener('pointercancel', () => release(true));
+      $("slider").onpointerdown = (e) => {
+        if (!active() || e.button !== 0) return;
+        from = e.clientX;
+        dx = 0;
+        dragged = false;
+      };
+      addEventListener("pointermove", (e) => {
+        if (from === null) return;
+        dx = e.clientX - from;
+        if (Math.abs(dx) > 8) dragged = true;
+        if (!dragged) return;
+        $("slider").style.transform =
+          `translateX(${dx}px) rotate(${dx / 25}deg)`;
+        stamps(dx);
+      });
+      function release(cancelled) {
+        if (from === null) return;
+        from = null;
+        if (!cancelled && active() && Math.abs(dx) > 110) {
+          stamps(dx);
+          mark(dx > 0);
+          return;
+        }
+        if (!dragged) return;
+        const el = $("slider"),
+          start_at = el.style.transform;
+        settle();
+        el.animate([{ transform: start_at }, { transform: "none" }], {
+          duration: 450,
+          easing: "cubic-bezier(.34,1.5,.5,1)",
+        });
+      }
+      addEventListener("pointerup", () => release(false));
+      addEventListener("pointercancel", () => release(true));
 
-$('card').onclick = () => { if (!dragged) flip(); dragged = false; };
-$('prev').onclick = () => move(-1);
-$('next').onclick = () => move(1);
-$('right').onclick = () => mark(true);
-$('wrong').onclick = () => mark(false);
-$('finish').onclick = () => { if (active()) results(); };
-$('restart').onclick = () => start(ALL);
+      $("card").onclick = () => {
+        if (!dragged) flip();
+        dragged = false;
+      };
+      $("prev").onclick = () => move(-1);
+      $("next").onclick = () => move(1);
+      $("right").onclick = () => mark(true);
+      $("wrong").onclick = () => mark(false);
+      $("finish").onclick = () => {
+        if (active()) results();
+      };
+      $("restart").onclick = () => start(deck);
 
-addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || $('quiz').hidden || from !== null) return;
-  const k = e.key.toLowerCase();
-  if (k === ' ' || (k === 'enter' && e.target === $('card'))) { e.preventDefault(); flip(); }
-  else if (k === 'arrowleft') move(-1);
-  else if (k === 'arrowright') move(1);
-  else if (k === 'c') mark(true);
-  else if (k === 'x') mark(false);
-});
+      // Groups follow the order of words.csv, so adding words never reshuffles earlier groups.
+      function tile(name, list, detail) {
+        const button = document.createElement("button"),
+          small = document.createElement("span");
+        button.className = "group";
+        button.textContent = name;
+        small.textContent = `${list.length} ${list === CONFUSING ? "pairs" : "words"}${detail}`;
+        button.append(small);
+        button.onclick = () => {
+          deck = list;
+          start(deck);
+        };
+        $("groups").append(button);
+        button.style.animationDelay = `${Math.min($("groups").children.length, 10) * 0.05}s`;
+        return button;
+      }
+      function menu() {
+        if (busy) return;
+        $("quiz").hidden = true;
+        $("results").hidden = true;
+        $("menu").hidden = false;
+        $("total").textContent = `${ALL.length} words · pick a group`;
+        $("groups").replaceChildren();
+        for (let k = 0; k < ALL.length; k += SIZE) {
+          const list = ALL.slice(k, k + SIZE);
+          tile(`Group ${k / SIZE + 1}`, list, ` · ${list[0][0]} …`);
+        }
+        if (CONFUSING.length)
+          tile("Confusing words", CONFUSING, " · similar, but different");
+        tile("All words", ALL, "").classList.add("all");
+      }
+      $("home").onclick = menu;
+      $("back").onclick = menu;
 
-start(ALL);
-</script>
-</body>
+      addEventListener("keydown", (e) => {
+        if (
+          e.ctrlKey ||
+          e.metaKey ||
+          e.altKey ||
+          $("quiz").hidden ||
+          from !== null
+        )
+          return;
+        const k = e.key.toLowerCase();
+        if (k === " " || (k === "enter" && e.target === $("card"))) {
+          e.preventDefault();
+          flip();
+        } else if (k === "arrowleft") move(-1);
+        else if (k === "arrowright") move(1);
+        else if (k === "c") mark(true);
+        else if (k === "x") mark(false);
+      });
+
+      menu();
+    </script>
+  </body>
 </html>

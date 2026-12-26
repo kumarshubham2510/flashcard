@@ -12,42 +12,58 @@ import webbrowser
 from pathlib import Path
 
 def load_cards(path):
-    """Return a list of (word, meaning, example) tuples. The example may be empty."""
+    """Return a list of (word, meaning, example, synonyms) tuples. The last two may be empty."""
     path = Path(path)
     suffix = path.suffix.lower()
 
     if suffix == ".json":
         data = json.loads(path.read_text(encoding="utf-8-sig"))
         if isinstance(data, dict):                  # {"word": "meaning"}
-            rows = [(word, meaning, None) for word, meaning in data.items()]
+            rows = [(word, meaning, None, None) for word, meaning in data.items()]
         elif isinstance(data, list):                # [{"word":..., "meaning":..., "example":...}]
             rows = []
             for item in data:
                 if not isinstance(item, dict):
                     raise ValueError("Each list item must be an object with 'word' and 'meaning'.")
                 item = {k.lower(): v for k, v in item.items()}
-                rows.append((item.get("word"), item.get("meaning"), item.get("example")))
+                rows.append((item.get("word"), item.get("meaning"), item.get("example"), item.get("synonyms")))
         else:
             raise ValueError("JSON must be an object or a list.")
     elif suffix == ".csv":
         with path.open(newline="", encoding="utf-8-sig") as f:
             lines = [r for r in csv.reader(f) if any(c.strip() for c in r)]
-        columns = [0, 1, 2]                         # word, meaning, example
+        columns = [0, 1, 2, 3]                      # word, meaning, example, synonyms
         if lines:
             header = [c.strip().lower() for c in lines[0]]
             if "word" in header and "meaning" in header:
                 columns = [header.index("word"), header.index("meaning"),
-                           header.index("example") if "example" in header else None]
+                           header.index("example") if "example" in header else None,
+                           header.index("synonyms") if "synonyms" in header else None]
                 lines = lines[1:]
         rows = [[r[i] if i is not None and i < len(r) else None for i in columns]
                 for r in lines]
     else:
         raise ValueError("Please choose a .csv or .json file.")
 
+    rows = [[w, m, e, ", ".join(y) if isinstance(y, list) else y] for w, m, e, y in rows]
     cards = [tuple(str(v or "").strip() for v in row) for row in rows]
     cards = [c for c in cards if c[0] and c[1]]
     if not cards:
         raise ValueError("No word/meaning pairs found in the file.")
+    return cards
+
+
+def load_confusing():
+    """Read confusing.csv (optional) into cards of the form 'Word / vs Other'."""
+    path = Path(__file__).resolve().with_name("confusing.csv")
+    if not path.exists():
+        return []
+    cards = []
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f):
+            other, sep, difference = (row.get("confusable_words") or "").partition(":")
+            if row.get("word") and sep:
+                cards.append((f"{row['word'].strip()}\nvs {other.strip()}", difference.strip(), "", ""))
     return cards
 
 
@@ -66,15 +82,16 @@ main{width:100%;max-width:520px;text-align:center}
 header{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
 .bar{height:4px;background:var(--soft);border-radius:4px;margin:12px 0 28px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:4px;transition:width .6s cubic-bezier(.22,1,.36,1)}
-.stage{perspective:1400px;height:380px}
+.stage{perspective:1400px;height:420px}
 .slider{height:100%}
 .card{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.34,1.3,.5,1);cursor:pointer}
 .card.flipped{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 50px rgba(0,0,0,.09);display:flex;flex-direction:column;padding:28px 32px}
 .back{transform:rotateY(180deg)}
-.text{margin:auto;max-height:290px;width:100%;overflow:auto;overflow-wrap:anywhere}
-#word{font-size:clamp(32px,9vw,52px);font-weight:600;letter-spacing:-.03em}
+.text{margin:auto;max-height:330px;width:100%;overflow:auto;overflow-wrap:anywhere}
+#word{white-space:pre-line;font-size:clamp(32px,9vw,52px);font-weight:600;letter-spacing:-.03em}
 #meaning{font-size:clamp(19px,5.2vw,23px);line-height:1.4;letter-spacing:-.01em}
+#synonyms{margin-top:12px;color:var(--blue);font-size:16px;font-weight:500;line-height:1.5}
 #example{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:16px;font-style:italic;line-height:1.5}
 .hint{color:var(--mute);font-size:13px}
 .badge{position:absolute;top:20px;right:22px;width:12px;height:12px;border-radius:50%;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
@@ -122,18 +139,31 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 .judge:active{transform:scale(.92)}
 .keys{margin-top:10px;color:var(--mute);font-size:12px}
 @media (hover:none){.keys{display:none}}
+#menu h1{margin-bottom:6px}
+#total{color:var(--mute);margin-bottom:24px}
+#groups{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.group{background:var(--card);border-radius:20px;padding:20px;text-align:left;font-size:18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.07);animation:rise .5s both}
+.group span{display:block;color:var(--mute);font-size:13px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.group.all{grid-column:1/-1;background:var(--blue);color:#fff;text-align:center}
+.group.all span{color:#fff;opacity:.8}
+.links{display:flex;justify-content:center;gap:24px}
 </style>
 </head>
 <body>
 <main>
-  <section id="quiz">
+  <section id="menu">
+    <h1>Flashcards</h1>
+    <p id="total"></p>
+    <div id="groups"></div>
+  </section>
+  <section id="quiz" hidden>
     <header><span id="counter"></span><span id="tally"></span></header>
     <div class="bar"><i id="fill"></i></div>
     <div class="stage"><div class="slider" id="slider">
       <span class="stamp" id="knew">Got it</span><span class="stamp" id="missed">Missed</span>
       <div class="card" id="card" tabindex="0">
         <div class="face"><b class="badge"></b><div class="text" id="word"></div><p class="hint">Tap to reveal</p></div>
-        <div class="face back"><b class="badge"></b><div class="text"><p id="meaning"></p><p id="example"></p></div><p class="hint">Tap to go back</p></div>
+        <div class="face back"><b class="badge"></b><div class="text"><p id="meaning"></p><p id="synonyms"></p><p id="example"></p></div><p class="hint">Tap to go back</p></div>
       </div>
     </div></div>
     <div class="controls">
@@ -142,7 +172,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
       <button class="round judge" id="right" aria-label="Correct">&#10003;</button>
       <button class="round" id="next" aria-label="Next">&#8250;</button>
     </div>
-    <button class="text-btn" id="finish">Finish</button>
+    <div class="links"><button class="text-btn" id="home">All groups</button><button class="text-btn" id="finish">Finish</button></div>
     <p class="keys">Space to flip · ← → to browse · C correct · X incorrect · or drag the card</p>
   </section>
   <section id="results" hidden>
@@ -156,14 +186,18 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
     <div class="actions">
       <button class="pill primary" id="retry">Retry missed</button>
       <button class="pill" id="restart">Restart</button>
+      <button class="pill" id="back">Groups</button>
     </div>
   </section>
 </main>
 <script>
 const ALL = __CARDS__;
+const CONFUSING = __CONFUSING__;
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cards, marks, i, busy = false;
+const SIZE = 30;
+let deck = ALL;                             // the group being studied
 
 function start(list) {
   cards = [...list];
@@ -172,7 +206,7 @@ function start(list) {
     [cards[k], cards[r]] = [cards[r], cards[k]];
   }
   marks = cards.map(() => null); i = 0; busy = false;
-  $('results').hidden = true; $('quiz').hidden = false;
+  $('menu').hidden = true; $('results').hidden = true; $('quiz').hidden = false;
   render();
 }
 
@@ -185,6 +219,8 @@ function render() {
   card.style.transition = '';
   $('word').textContent = cards[i][0];
   $('meaning').textContent = cards[i][1];
+  $('synonyms').textContent = cards[i][3] ? `Synonyms: ${cards[i][3]}` : '';
+  $('synonyms').hidden = !cards[i][3];
   $('example').textContent = cards[i][2];
   $('example').hidden = !cards[i][2];
   $('counter').textContent = `${i + 1} of ${cards.length}`;
@@ -247,7 +283,7 @@ function results() {
   const missed = cards.filter((_, k) => marks[k] !== true);
   $('review').replaceChildren(...missed.map(([w, m], k) => {
     const li = document.createElement('li'), meaning = document.createElement('span');
-    li.textContent = w; meaning.textContent = m; li.append(meaning);
+    li.textContent = w.replace('\n', ' '); meaning.textContent = m; li.append(meaning);
     li.style.animationDelay = `${.3 + Math.min(k, 8) * .07}s`;
     return li;
   }));
@@ -308,7 +344,34 @@ $('next').onclick = () => move(1);
 $('right').onclick = () => mark(true);
 $('wrong').onclick = () => mark(false);
 $('finish').onclick = () => { if (active()) results(); };
-$('restart').onclick = () => start(ALL);
+$('restart').onclick = () => start(deck);
+
+// Groups follow the order of words.csv, so adding words never reshuffles earlier groups.
+function tile(name, list, detail) {
+  const button = document.createElement('button'), small = document.createElement('span');
+  button.className = 'group';
+  button.textContent = name;
+  small.textContent = `${list.length} ${list === CONFUSING ? 'pairs' : 'words'}${detail}`;
+  button.append(small);
+  button.onclick = () => { deck = list; start(deck); };
+  $('groups').append(button);
+  button.style.animationDelay = `${Math.min($('groups').children.length, 10) * .05}s`;
+  return button;
+}
+function menu() {
+  if (busy) return;
+  $('quiz').hidden = true; $('results').hidden = true; $('menu').hidden = false;
+  $('total').textContent = `${ALL.length} words · pick a group`;
+  $('groups').replaceChildren();
+  for (let k = 0; k < ALL.length; k += SIZE) {
+    const list = ALL.slice(k, k + SIZE);
+    tile(`Group ${k / SIZE + 1}`, list, ` · ${list[0][0]} …`);
+  }
+  if (CONFUSING.length) tile('Confusing words', CONFUSING, ' · similar, but different');
+  tile('All words', ALL, '').classList.add('all');
+}
+$('home').onclick = menu;
+$('back').onclick = menu;
 
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || $('quiz').hidden || from !== null) return;
@@ -320,7 +383,7 @@ addEventListener('keydown', e => {
   else if (k === 'x') mark(false);
 });
 
-start(ALL);
+menu();
 </script>
 </body>
 </html>
@@ -340,14 +403,17 @@ def main():
 
     # Escaping "<" stops a word such as "</script>" from breaking the page.
     data = json.dumps(cards).replace("<", "\\u003c")
+    confusing = json.dumps(load_confusing()).replace("<", "\\u003c")
+    page = PAGE.replace("__CONFUSING__", confusing).replace("__CARDS__", data)
+
     if export:                                   # a static page you can host anywhere
         target = Path(__file__).resolve().with_name("index.html")
-        target.write_text(PAGE.replace("__CARDS__", data), encoding="utf-8")
+        target.write_text(page, encoding="utf-8")
         print(f"Saved {target}")
         return
 
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
-        f.write(PAGE.replace("__CARDS__", data))
+        f.write(page)
     url = Path(f.name).as_uri()
     webbrowser.open(url)
     print(f"Flashcards ready. If your browser did not open, paste this into it:\n{url}")

@@ -1,43 +1,146 @@
+
 word,meaning,synonyms,example
-Ephemeral,Lasting for a very short time,"transient, transitory, evanescent","The beauty of the cherry blossoms is ephemeral, lasting barely a week."
-Candid,Truthful and straightforward,,"She gave me candid feedback, even though it was hard to hear."
-Meticulous,"Very careful, attentive to detail","scrupulous, punctilious",He kept meticulous notes on every experiment.
-Benevolent,Kind and well meaning,beneficent,A benevolent donor paid for the students' books.
-Lucid,Clear and easy to understand,"pellucid, limpid",Her lucid explanation made the theory easy to follow.
-disputatious,Fond of arguing; likely to disagree a lot,contentious,The disputatious neighbour argued over every small rule.
-apologia,A formal written or spoken defence of one's beliefs or actions,,His memoir is an apologia for the choices he made in office.
-polemic,"A strong verbal or written attack on a person, opinion or policy",diatribe,The essay was a fierce polemic against censorship.
-permissive,Allowing great freedom; tolerant of behaviour others might forbid,,Permissive parents let the children stay up as late as they liked.
-avant-garde,"New, experimental and unconventional, especially in the arts",,The gallery is known for avant-garde art that baffles some visitors.
-discursive,Rambling from one topic to another; digressive,,The lecture was so discursive that we lost track of the main point.
-querulous,Habitually complaining in a whining or irritable way,petulant,The querulous customer complained about everything from the chairs to the tea.
-voluble,Talking fluently and at great length,"garrulous, loquacious","Usually quiet, he became voluble when the talk turned to cricket."
-sullen,"Silently gloomy, resentful or bad-tempered","morose, glum",The boy sat in sullen silence after losing the game.
-penury,Extreme poverty,,The artist spent his final years in penury.
-truce,A temporary agreement to stop fighting or arguing,,The siblings called a truce until dinner was over.
-surmise,To guess or conclude without firm evidence,,"From the dark windows, I could only surmise that they had left."
-persuasive,Able to win someone over through reasoning or appeal,cogent,Her persuasive argument convinced the team to change the plan.
-compelling,So strong or fascinating that it is hard to resist or ignore,arresting,The film tells such a compelling story that no one looked away.
-farces,"Comedies built on absurd, exaggerated situations; also ridiculous shams",,The playwright is famous for farces full of mistaken identities and slamming doors.
-impervious,Not able to be penetrated or affected,,He seemed impervious to criticism and carried on as before.
-unblemished,"Without any flaw, mark or stain; spotless","immaculate, pristine",She retired with an unblemished record.
-caprice,"A sudden, unpredictable change of mind or mood; a whim",,The trip was cancelled on a caprice of the manager.
-somber,"Dark, gloomy or very serious",lugubrious,The mood turned somber when the news arrived.
-missionaries,"People sent to spread a religion, often in a foreign country",,The missionaries built a school next to their church.
-ethnographers,Researchers who study and describe particular cultures through close observation,,Ethnographers lived in the village for a year to study its customs.
-anthropologists,"Scholars who study human beings, their societies, cultures and origins",,Anthropologists examined how the society's marriage traditions had changed.
-wearisome,Causing tiredness or boredom; tedious,"tedious, irksome",Filling in the same form again and again is wearisome.
-frenzy,"A state of wild, uncontrolled excitement or activity",,The announcement of the sale sent shoppers into a frenzy.
-egalitarian,Believing that all people are equal and deserve equal rights and opportunities,,The company has an egalitarian culture where interns can question directors.
-cohesion,The quality of sticking together and forming a united whole,,Regular practice improved the team's cohesion.
-facile,Too simple or superficial; achieved with little effort or thought,glib,Blaming the problem on laziness is a facile explanation.
-supranational,Having power or influence that goes beyond national boundaries,,The European Union is a supranational body with powers over member states.
-absolved,"Declared free from blame, guilt or obligation","exonerated, exculpated",The inquiry absolved the pilot of any blame.
-seditious,Encouraging people to rebel against a government or authority,,The government banned the pamphlet as seditious.
-prolific,"Producing a great amount of work, offspring or results",fecund,"A prolific writer, she published three novels in two years."
-genial,"Friendly, cheerful and warm",cordial,Our genial host made every guest feel at home.
-unflagging,Tireless; never weakening (indefatigable),indefatigable,"Thanks to her unflagging effort, the project finished on time."
-libelous,Damaging someone's reputation with a false written or published statement (slander is spoken),,The newspaper apologised for printing a libelous claim about the mayor.
-ruinous,"Causing great harm, destruction or financial ruin",,The war proved ruinous for the country's economy.
-ineptitude,Lack of skill or ability; incompetence,,The delay was caused by sheer ineptitude in the planning office.
-susceptible,Easily influenced or harmed by something,,Tired people are more susceptible to colds.
+Ephemeral,Lasting for a very short time; transient,"transient, transitory, evanescent","The beauty of the cherry blossoms is ephemeral, lasting barely a week."
+Candid,Truthful frank and straightforward,"frank, forthright, ingenuous","She gave me candid feedback, even though it was hard to hear."
+Meticulous,Extremely careful and precise; attentive to every detail,"scrupulous, punctilious","He kept meticulous notes on every experiment."
+Benevolent,Kind generous and well-intentioned,"beneficent, munificent","A benevolent donor paid for the students' books."
+Lucid,Clear and easily understood; mentally clear,"pellucid, perspicuous, limpid","Her lucid explanation made the theory easy to follow."
+disputatious,Argumentative; inclined to dispute or disagree,"contentious, quarrelsome","The disputatious neighbour argued over every small rule."
+apologia,A formal written or spoken defence or justification of one's beliefs or actions,"vindication, justification","His memoir is an apologia for the choices he made in office."
+polemic,A forceful verbal or written attack on an opinion belief or policy,"diatribe, invective, tirade","The essay was a fierce polemic against censorship."
+permissive,Allowing considerable freedom; lenient or tolerant,"indulgent, lenient, liberal","Permissive parents let the children stay up as late as they liked."
+avant-garde,Innovative experimental and unconventional especially in art or culture,"innovative, unconventional, cutting-edge","The gallery is known for avant-garde art that baffles some visitors."
+discursive,Digressing from one topic to another; lacking a focused structure,"digressive, rambling, meandering","The lecture was so discursive that we lost track of the main point."
+querulous,Habitually complaining; whining or irritable,"peevish, captious, petulant","The querulous customer complained about everything from the chairs to the tea."
+voluble,Fluent and talkative; speaking readily and at length,"garrulous, loquacious","Usually quiet, he became voluble when the talk turned to cricket."
+sullen,Gloomy resentful and silently bad-tempered,"morose, glum, dour","The boy sat in sullen silence after losing the game."
+penury,Extreme poverty; destitution,"indigence, destitution, privation","The artist spent his final years in penury."
+truce,A temporary agreement to stop fighting or arguing,"armistice, cessation","The siblings called a truce until dinner was over."
+surmise,To infer or guess something without conclusive evidence,"conjecture, infer, speculate","From the dark windows, I could only surmise that they had left."
+persuasive,Able to convince or influence through reasoning or appeal,"cogent, convincing","Her persuasive argument convinced the team to change the plan."
+compelling,Powerfully convincing or captivating; demanding attention,"convincing, cogent, arresting","The film tells such a compelling story that no one looked away."
+farces,Absurd exaggerated comedies; also ridiculous or distorted imitations of something,"travesties, burlesques","The playwright is famous for farces full of mistaken identities and slamming doors."
+impervious,Incapable of being penetrated affected or influenced,"impenetrable, invulnerable, immune","He seemed impervious to criticism and carried on as before."
+unblemished,Flawless; free from defects marks or wrongdoing,"immaculate, pristine, impeccable","She retired with an unblemished record."
+caprice,A sudden unpredictable change of mind or mood; a whim,"whim, vagary, fickleness","The trip was cancelled on a caprice of the manager."
+somber,Gloomy dark or serious in mood or appearance,"doleful, lugubrious, dour","The mood turned somber when the news arrived."
+missionaries,People sent to spread religious beliefs or convert others,"evangelists, proselytizers","The missionaries built a school next to their church."
+ethnographers,Researchers who study and document particular cultures through observation and fieldwork,"anthropologists, cultural researchers","Ethnographers lived in the village for a year to study its customs."
+anthropologists,Scholars who study human beings their cultures societies and development,"ethnologists, ethnographers","Anthropologists examined how the society's marriage traditions had changed."
+wearisome,Causing fatigue boredom or irritation; tedious,"tedious, irksome, tiresome","Filling in the same form again and again is wearisome."
+frenzy,A state of wild uncontrolled excitement activity or agitation,"furor, hysteria, tumult","The announcement of the sale sent shoppers into a frenzy."
+egalitarian,Believing in the equality of all people and equal rights and opportunities,"equalitarian, democratic","The company has an egalitarian culture where interns can question directors."
+cohesion,The state of being united or forming a connected whole,"unity, solidarity, coherence","Regular practice improved the team's cohesion."
+facile,Superficially simple or convincing; lacking depth or careful thought,"glib, superficial, simplistic","Blaming the problem on laziness is a facile explanation."
+supranational,Extending beyond national boundaries; having authority or influence over multiple nations,"transnational, international","The European Union is a supranational body with powers over member states."
+absolved,Declared free from blame guilt or responsibility,"exonerated, exculpated, acquitted","The inquiry absolved the pilot of any blame."
+seditious,Inciting resistance or rebellion against established government or authority,"subversive, incendiary, insurgent","The government banned the pamphlet as seditious."
+prolific,Producing a large amount of work offspring or results,"fecund, productive, prolific","A prolific writer, she published three novels in two years."
+genial,Friendly cheerful and pleasant,"cordial, affable, amiable","Our genial host made every guest feel at home."
+unflagging,Not weakening or diminishing; tireless and persistent,"indefatigable, relentless, unwavering","Thanks to her unflagging effort, the project finished on time."
+libelous,Containing a false published statement that damages someone's reputation,"defamatory, calumnious, slanderous","The newspaper apologised for printing a libelous claim about the mayor."
+ruinous,Causing severe damage destruction or financial loss,"disastrous, devastating, calamitous","The war proved ruinous for the country's economy."
+ineptitude,Lack of skill or ability; incompetence,"incompetence, ineffectualness","The delay was caused by sheer ineptitude in the planning office."
+susceptible,Easily influenced affected or harmed by something,"vulnerable, impressionable, prone","Tired people are more susceptible to colds."
+peddle,To sell goods often by travelling from place to place; to promote or spread an idea,"purvey, vend, hawk","Vendors peddle trinkets outside the station."
+upend,To turn upside down; to overturn or radically disrupt,"overturn, subvert, destabilize","The new law could upend the entire industry."
+steward,To manage supervise or look after something responsibly,"administer, oversee, manage","We must steward the forest for future generations."
+husband,To use or manage resources carefully and economically,"conserve, economize, husband","The hikers had to husband their water."
+counterfactual,Contrary to actual facts or events; relating to what would have happened under different circumstances,"hypothetical, conjectural, speculative","Historians debate counterfactual questions such as what if the war had never begun."
+trite,Overused and lacking originality or freshness; clichéd,"hackneyed, banal, platitudinous","The speech was full of trite phrases about teamwork."
+seasoned,Experienced and skilled through long practice,"veteran, adept, practiced","A seasoned pilot stayed calm during the storm."
+torpid,Sluggish inactive or lacking energy,"sluggish, lethargic, inert","The heat left everyone torpid after lunch."
+lithe,Gracefully flexible and agile especially in bodily movement,"supple, limber, lissome","The lithe dancer bent with ease."
+paean,An enthusiastic expression or song of praise,"eulogy, encomium, accolade","The article was a paean to small-town life."
+tribute,An expression or act of admiration respect or recognition,"homage, accolade, commendation","The concert was a tribute to the late singer."
+flagging,Becoming weaker or losing strength energy or enthusiasm,"waning, ebbing, declining","A cup of tea revived her flagging spirits."
+hale,Healthy strong and physically vigorous,"robust, vigorous, sturdy","At eighty, he was still hale and walked every morning."
+lissome,Gracefully flexible supple and agile,"lithe, supple, limber","The lissome gymnast crossed the beam lightly."
+paucity,A scarcity or insufficient quantity of something,"dearth, scarcity, insufficiency","A paucity of data made the study inconclusive."
+anomaly,Something that deviates from what is normal or expected,"aberration, anomaly, irregularity","The warm day in January was an anomaly."
+medley,A mixture or assortment of different things,"assortment, mélange, mixture","The band played a medley of old songs."
+mélange,A varied mixture or combination of different elements,"medley, assortment, amalgam","The city is a mélange of cultures."
+dearth,A lack or scarcity of something,"paucity, scarcity, deficiency","A dearth of teachers forced classes to merge."
+rarity,Something uncommon or seldom encountered,"rarity, anomaly, oddity","Snow is a rarity in this town."
+bald,Blunt undisguised or unembellished; without concealment,"blatant, bare, explicit","He stated the bald truth: the money was gone."
+priggish,Excessively concerned with propriety and morality in a self-righteous manner,"sanctimonious, smug, self-righteous","His priggish remarks about their jokes annoyed everyone."
+impious,Lacking reverence or respect for religion or sacred things,"irreverent, profane, sacrilegious","The villagers considered the joke impious."
+pragmatic,Dealing with matters practically rather than theoretically; concerned with practical results,"practical, utilitarian, realistic","She took a pragmatic approach and fixed the worst bug first."
+partisan,Strongly biased in favour of a particular party group or cause,"biased, factional, sectarian","The debate became bitterly partisan."
+prejudiced,Holding an unfair preconceived opinion without sufficient knowledge or reason,"biased, bigoted, discriminatory","A prejudiced judge cannot give a fair hearing."
+puckish,Playfully mischievous or impish,"impish, roguish, mischievous","With a puckish grin, he hid her glasses."
+wry,Dryly or ironically humorous; expressing humour through irony,"sardonic, ironic, caustic","She gave a wry smile when the rain began on her day off."
+dated,Old-fashioned or no longer fashionable; out of date,"obsolete, antiquated, anachronistic","The film's special effects now look dated."
+puritanical,Excessively strict about morality especially regarding pleasure and personal conduct,"prudish, austere, ascetic","His puritanical father banned music at home."
+exemplary,Serving as an excellent model; worthy of imitation,"paradigmatic, commendable, model","Her exemplary conduct earned an award."
+insidious,Gradually and stealthily harmful often without being noticed,"pernicious, stealthy, subtle","Stress can have an insidious effect on health."
+pessimistic,Tending to expect negative outcomes or the worst possible results,"fatalistic, bleak, defeatist","He was pessimistic about the team's chances."
+flabbergasted,Extremely astonished or bewildered,"astounded, dumbfounded, stupefied","I was flabbergasted when I won the prize."
+bedazzled,Overwhelmed or captivated by brilliance beauty or splendour,"dazzled, captivated, bewildered","Tourists stood bedazzled by the lights."
+aggravated,Made worse or more severe; also irritated or annoyed,"exacerbated, worsened, intensified","Running aggravated his knee injury."
+dispose of,To get rid of discard or eliminate something,"jettison, discard, relinquish","Please dispose of old batteries safely."
+disposed to,Inclined or naturally willing to do or believe something,"inclined, prone, predisposed","She was disposed to believe his story."
+revivification,The act of restoring something to life strength or vitality,"resuscitation, revival, rejuvenation","The festival led to the revivification of the old market."
+rejuvenation,The process of making something young fresh or vigorous again,"renewal, revitalization, restoration","The park's rejuvenation brought families back."
+mutation,A change in the form nature or genetic structure of something,"alteration, transformation, modification","A single mutation made the virus spread faster."
+triage,The process of sorting and prioritizing people or tasks according to urgency or importance,"prioritization, classification, sorting","Nurses perform triage in the emergency room."
+sycophantically,In an excessively flattering and servile manner to gain favour,"obsequiously, servilely, fawningly","He laughed sycophantically at every joke his boss made."
+inadvertently,Unintentionally or accidentally; without deliberate intention,"unwittingly, unintentionally, inadvertently","I inadvertently deleted the file."
+dismaying,Causing distress disappointment or discouragement,"disconcerting, disheartening, disquieting","The results were dismaying for the whole team."
+gauche,Lacking social grace; awkward tactless or socially inappropriate,"tactless, maladroit, inelegant","It would be gauche to ask about her salary."
+uncouth,Lacking refinement manners or good taste; crude and boorish,"boorish, crude, uncivilized","His uncouth behaviour at dinner shocked the guests."
+moderate,To make or become less extreme intense or severe; to restrain or temper,"temper, mitigate, attenuate","He agreed to moderate his demands."
+abridge,To shorten a text or speech while retaining its essential meaning,"condense, curtail, truncate","The editor had to abridge the novel."
+denigrate,To unfairly criticise belittle or damage someone's reputation,"disparage, malign, vilify","Do not denigrate other people's efforts."
+adulate,To praise or admire excessively; to idolize,"idolize, flatter, lionize","Fans adulate the young actor."
+inconsequential,Unimportant or insignificant; having little or no effect,"trivial, trifling, negligible","The error was small and inconsequential."
+nuanced,Characterized by subtle distinctions or shades of meaning,"subtle, delicate, refined","She gave a nuanced answer to a difficult question."
+notwithstanding,Despite or in spite of something; nevertheless,"albeit, regardless of, in spite of","Notwithstanding the rain, the match continued."
+perils,Serious dangers risks or threats,"hazards, dangers, vicissitudes","The sailors faced the perils of the open sea."
+blemish,A flaw mark or defect that detracts from perfection or reputation,"flaw, defect, imperfection","The scandal was a blemish on his career."
+exaltation,A state of intense joy or elation; also elevation in rank or status,"elation, euphoria, elevation","They felt exaltation on reaching the summit."
+voyage,A long journey especially by sea or through space,"odyssey, expedition, journey","The voyage to the island took three weeks."
+bane,A source or cause of great distress harm or misery,"scourge, affliction, torment","Mosquitoes are the bane of summer evenings."
+abridged,Shortened by removing less essential content while retaining the main substance,"condensed, truncated, abbreviated","I read the abridged edition of the epic."
+annotated,Provided with explanatory notes or comments,"glossed, elucidated, explicated","The annotated edition explains every old term."
+complementary,Completing or enhancing one another; combining harmoniously,"supplementary, reciprocal, corresponding","Their complementary skills made a strong team."
+complimentary,Expressing praise or admiration; also provided free of charge,"laudatory, flattering, gratis","The hotel offered complimentary breakfast."
+lascivious,Showing excessive or offensive sexual desire; lustful,"lecherous, libidinous, licentious","The lascivious remark drew a formal complaint."
+alien,Unfamiliar strange or foreign; also belonging to another country or origin,"foreign, extraneous, unfamiliar","City life felt alien to him."
+preternatural,Beyond what is normal or expected in nature; seemingly supernatural,"supernatural, extraordinary, uncanny","She stayed calm with preternatural ease."
+indemnify,To compensate for financial loss or protect against liability or damage,"reimburse, recompense, compensate","The policy will indemnify the owner against fire damage."
+anecdotal,Based on personal accounts or individual experiences rather than systematic evidence,"testimonial, empirical, experiential","The evidence for the remedy is only anecdotal."
+actuarial,Relating to statistical calculations used to assess financial risks especially in insurance,"statistical, probabilistic","Actuarial tables help set insurance premiums."
+quotidian,Ordinary commonplace or occurring every day,"mundane, commonplace, prosaic","He found poetry in quotidian chores."
+musings,Thoughtful reflections or contemplative thoughts,"ruminations, ponderings, reflections","Her blog records her musings on books."
+acerbic,Sharp bitter or harshly critical in tone or expression,"caustic, mordant, vitriolic","The critic is known for acerbic reviews."
+progeny,Children offspring or descendants,"offspring, descendants, posterity","The old man was surrounded by his progeny."
+lackadaisical,Lacking enthusiasm energy or effort; apathetic and listless,"listless, apathetic, indolent","His lackadaisical attitude worried the coach."
+vicissitude,A change or fluctuation in circumstances especially an unwelcome or difficult one,"fluctuation, reversal, adversity","Their friendship survived every vicissitude of life."
+serendipity,The occurrence of fortunate or valuable discoveries by chance,"fortuity, happenstance, fluke","Meeting my mentor was pure serendipity."
+akimbo,With hands on hips and elbows turned outward,"arms akimbo, hands on hips","She stood with arms akimbo, waiting for an explanation."
+obtuse,Slow to understand; lacking intelligence or perceptiveness; insensitive,"dull-witted, dense, imperceptive","He was too obtuse to notice her discomfort."
+askance,With suspicion distrust or disapproval,"skeptically, suspiciously, dubiously","They looked askance at the stranger's offer."
+proponent,A person who supports or advocates an idea proposal or cause,"advocate, exponent, champion","She is a proponent of free education."
+lackey,A servile follower who unquestioningly obeys or serves another,"minion, sycophant, flunky","The minister was surrounded by lackeys."
+improvident,Failing to plan for the future; careless or wasteful with resources,"imprudent, shortsighted, profligate","His improvident spending left him with no savings."
+dissolute,Characterized by immoral behaviour or lack of self-restraint especially regarding pleasure,"debauched, profligate, licentious","He regretted his dissolute youth."
+impecunious,Having little or no money; poor,"penurious, indigent, destitute","The impecunious student lived on bread and tea."
+inimical,Hostile harmful or unfavourable to something,"antagonistic, adverse, hostile","The climate is inimical to most crops."
+pallid,Unnaturally pale; lacking colour vitality or liveliness,"wan, ashen, pallorous","His face looked pallid after the illness."
+emblematic,Serving as a symbol or representative of something,"symbolic, representative, indicative","The dove is emblematic of peace."
+grandiloquent,Using pompous extravagant or overly elaborate language,"bombastic, pompous, pretentious","The grandiloquent speech said very little."
+posit,To put forward or assume an idea as a basis for reasoning or argument,"postulate, hypothesize, propound","Scientists posit that the lake was once a sea."
+enshrine,To preserve or establish something as important or sacred,"embody, encapsulate, immortalize","The rights are enshrined in the constitution."
+panned,Severely criticised or condemned,"lambasted, castigated, excoriated","Critics panned the film."
+warily,Cautiously or suspiciously; with careful vigilance,"circumspectly, guardedly, cautiously","The cat warily approached the bowl."
+insouciance,A casual unconcern or lack of anxiety about something,"nonchalance, unconcern, indifference","He faced the deadline with surprising insouciance."
+insensibly,Gradually or imperceptibly; also without sensation or awareness,"imperceptibly, imperceivably","Day passed insensibly into night."
+listlessly,Without energy enthusiasm or interest; apathetically,"languidly, lethargically, apathetically","She listlessly turned the pages."
+attentively,With careful concentration or close attention,"heedfully, observantly, vigilantly","The class listened attentively."
+homily,A moral or religious sermon or lecture offering advice or instruction,"sermon, admonition, moralizing","Dad delivered a homily on saving money."
+coda,A concluding section or passage that brings something to an end,"epilogue, finale, culmination","The dinner was a fitting coda to the trip."
+catharsis,The release or purification of strong emotions,"purgation, purification, emotional release","Writing the letter gave her a sense of catharsis."
+prologue,An introductory section or opening part of a literary work or event,"preface, preamble, exordium","The prologue sets the scene for the story."
+mystify,To confuse or bewilder someone; to make something difficult to understand,"perplex, confound, bemuse","The magician's tricks mystify children."
+transcendence,The state of going beyond ordinary limits or conventional experience,"superiority, elevation, surpassing","She found a sense of transcendence in music."
