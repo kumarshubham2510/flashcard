@@ -67,6 +67,19 @@ def load_confusing():
     return cards
 
 
+def load_signals():
+    """Read signals.csv (optional) into two mixed sets of support/contrast/both cards."""
+    path = Path(__file__).resolve().with_name("signals.csv")
+    cards = []
+    if path.exists():
+        with path.open(newline="", encoding="utf-8-sig") as f:
+            cards = [(row["term"], row["type"], row["example"], "") for row in csv.DictReader(f)
+                     if row["type"] in ("Support", "Contrast", "Both")]
+    # Dealing each type out alternately gives both sets the same mix.
+    cards.sort(key=lambda card: card[1])
+    return [(f"Set {n + 1}", cards[n::2]) for n in range(2) if cards[n::2]]
+
+
 PAGE = r"""<!doctype html>
 <html lang="en">
 <head>
@@ -143,7 +156,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 @media (hover:none){.keys{display:none}}
 #menu h1{margin-bottom:6px}
 #total{color:var(--mute);margin-bottom:24px}
-#groups{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .group{background:var(--card);border-radius:20px;padding:20px;text-align:left;font-size:18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.07);animation:rise .5s both}
 .group span{display:block;color:var(--mute);font-size:13px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .group.all{grid-column:1/-1;background:var(--blue);color:#fff;text-align:center}
@@ -152,12 +165,16 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-g
 /* phones: let columns shrink to the screen and never scroll sideways */
 html,body{overflow-x:hidden}
 body{grid-template-columns:minmax(0,520px);justify-content:center}
-#groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .group{min-width:0}
 .group span{white-space:normal;overflow-wrap:anywhere}
 @media (max-width:420px){body{padding:20px 16px}.group{padding:16px}.controls{gap:12px}}
 .logo{display:block;margin:0 auto 16px;filter:drop-shadow(0 10px 18px rgba(79,70,229,.3));animation:pop .7s cubic-bezier(.34,1.6,.5,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.6) rotate(-10deg)}}
+h2{font-size:21px;letter-spacing:-.02em;margin:34px 0 14px}
+#example{white-space:pre-line}
+#meaning.answer{font-size:40px;font-weight:600;letter-spacing:-.03em}
+#meaning.support{color:var(--blue)}#meaning.contrast{color:#e8590c}#meaning.both{color:#9b3fd0}
 </style>
 </head>
 <body>
@@ -166,7 +183,9 @@ body{grid-template-columns:minmax(0,520px);justify-content:center}
     <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMGE4NGZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWY1MmRlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB4PSIyNyIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjkiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDQ3IDQ2KSIvPgogIDxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjQyIiBoZWlnaHQ9IjU1IiByeD0iOSIgZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJyb3RhdGUoNyA1MiA1MCkiLz4KICA8cGF0aCBkPSJNNDEgNjIgNTIgMzYgNjMgNjJNNDUuNTAwIDUzaDEzIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ZjQ2ZTUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiB0cmFuc2Zvcm09InJvdGF0ZSg3IDUyIDUwKSIvPgo8L3N2Zz4=" alt="" width="84" height="84">
     <h1>Flashcards</h1>
     <p id="total"></p>
-    <div id="groups"></div>
+    <div id="groups" class="grid"></div>
+    <h2 id="signal-title">Support &amp; contrast</h2>
+    <div id="signals" class="grid"></div>
   </section>
   <section id="quiz" hidden>
     <header><span id="counter"></span><span id="tally"></span></header>
@@ -204,6 +223,7 @@ body{grid-template-columns:minmax(0,520px);justify-content:center}
 </main>
 <script>
 const ALL = __CARDS__;
+const SIGNALS = __SIGNALS__;
 const CONFUSING = __CONFUSING__;
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -231,6 +251,7 @@ function render() {
   card.style.transition = '';
   $('word').textContent = cards[i][0];
   $('meaning').textContent = cards[i][1];
+  $('meaning').className = ['Support', 'Contrast', 'Both'].includes(cards[i][1]) ? `answer ${cards[i][1].toLowerCase()}` : '';
   $('synonyms').textContent = cards[i][3] ? `Synonyms: ${cards[i][3]}` : '';
   $('synonyms').hidden = !cards[i][3];
   $('example').textContent = cards[i][2];
@@ -359,15 +380,15 @@ $('finish').onclick = () => { if (active()) results(); };
 $('restart').onclick = () => start(deck);
 
 // Groups follow the order of words.csv, so adding words never reshuffles earlier groups.
-function tile(name, list, detail) {
+function tile(name, list, detail, parent = $('groups'), unit = 'words') {
   const button = document.createElement('button'), small = document.createElement('span');
   button.className = 'group';
   button.textContent = name;
-  small.textContent = `${list.length} ${list === CONFUSING ? 'pairs' : 'words'}${detail}`;
+  small.textContent = `${list.length} ${list === CONFUSING ? 'pairs' : unit}${detail}`;
   button.append(small);
   button.onclick = () => { deck = list; start(deck); };
-  $('groups').append(button);
-  button.style.animationDelay = `${Math.min($('groups').children.length, 10) * .05}s`;
+  parent.append(button);
+  button.style.animationDelay = `${Math.min(parent.children.length, 10) * .05}s`;
   return button;
 }
 function menu() {
@@ -381,6 +402,10 @@ function menu() {
   }
   if (CONFUSING.length) tile('Confusing words', CONFUSING, '');
   tile('All words', ALL, '').classList.add('all');
+  $('signals').replaceChildren();
+  $('signal-title').hidden = !SIGNALS.length;
+  for (const [name, list] of SIGNALS) tile(name, list, '', $('signals'), 'cards');
+  scrollTo(0, 0);
 }
 $('home').onclick = menu;
 $('back').onclick = menu;
@@ -416,7 +441,8 @@ def main():
     # Escaping "<" stops a word such as "</script>" from breaking the page.
     data = json.dumps(cards).replace("<", "\\u003c")
     confusing = json.dumps(load_confusing()).replace("<", "\\u003c")
-    page = PAGE.replace("__CONFUSING__", confusing).replace("__CARDS__", data)
+    signals = json.dumps(load_signals()).replace("<", "\\u003c")
+    page = PAGE.replace("__SIGNALS__", signals).replace("__CONFUSING__", confusing).replace("__CARDS__", data)
 
     if export:                                   # a static page you can host anywhere
         target = Path(__file__).resolve().with_name("index.html")

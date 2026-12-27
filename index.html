@@ -416,7 +416,7 @@
         color: var(--mute);
         margin-bottom: 24px;
       }
-      #groups {
+      .grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 14px;
@@ -464,7 +464,7 @@
         grid-template-columns: minmax(0, 520px);
         justify-content: center;
       }
-      #groups {
+      .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .group {
@@ -497,6 +497,28 @@
           transform: scale(0.6) rotate(-10deg);
         }
       }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.02em;
+        margin: 34px 0 14px;
+      }
+      #example {
+        white-space: pre-line;
+      }
+      #meaning.answer {
+        font-size: 40px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      #meaning.support {
+        color: var(--blue);
+      }
+      #meaning.contrast {
+        color: #e8590c;
+      }
+      #meaning.both {
+        color: #9b3fd0;
+      }
     </style>
   </head>
   <body>
@@ -511,7 +533,9 @@
         />
         <h1>Flashcards</h1>
         <p id="total"></p>
-        <div id="groups"></div>
+        <div id="groups" class="grid"></div>
+        <h2 id="signal-title">Support &amp; contrast</h2>
+        <div id="signals" class="grid"></div>
       </section>
       <section id="quiz" hidden>
         <header><span id="counter"></span><span id="tally"></span></header>
@@ -1437,6 +1461,733 @@
           "",
         ],
       ];
+      const SIGNALS = [
+        [
+          "Set 1",
+          [
+            [
+              "or",
+              "Both",
+              "Support: He is a polyglot, or a speaker of many languages.\nContrast: Apologise, or lose a friend.",
+              "",
+            ],
+            [
+              "of course",
+              "Both",
+              "Support: He trains daily, so of course he is fit.\nContrast: Of course the plan has merit, but it is too costly.",
+              "",
+            ],
+            ["despite", "Contrast", "Despite the rain, the crowd stayed.", ""],
+            [
+              "yet",
+              "Contrast",
+              "She studied little, yet she topped the class.",
+              "",
+            ],
+            [
+              "although",
+              "Contrast",
+              "Although he apologised, she stayed angry.",
+              "",
+            ],
+            [
+              "rather",
+              "Contrast",
+              "He was not angry; rather, he was hurt.",
+              "",
+            ],
+            ["unlike", "Contrast", "Unlike his brother, he is quiet.", ""],
+            [
+              "even though",
+              "Contrast",
+              "He ate again even though he was full.",
+              "",
+            ],
+            ["even in", "Contrast", "Even in defeat, she smiled.", ""],
+            ["than", "Contrast", "The sequel is weaker than the original.", ""],
+            ["whatever", "Contrast", "Whatever his faults, he is honest.", ""],
+            ["without", "Contrast", "He left without saying goodbye.", ""],
+            [
+              "nevertheless",
+              "Contrast",
+              "The risk was high; nevertheless, they went.",
+              "",
+            ],
+            [
+              "otherwise",
+              "Contrast",
+              "Leave now; otherwise, you will miss the train.",
+              "",
+            ],
+            [
+              "on the other hand",
+              "Contrast",
+              "The job pays well; on the other hand, the hours are long.",
+              "",
+            ],
+            [
+              "taken a turn",
+              "Contrast",
+              "The friendly talk has taken a turn and become a quarrel.",
+              "",
+            ],
+            ["rather than", "Contrast", "He walked rather than drive.", ""],
+            [
+              "far from",
+              "Contrast",
+              "Far from helping, his advice made things worse.",
+              "",
+            ],
+            [
+              "could have",
+              "Contrast",
+              "She could have won, but she withdrew.",
+              "",
+            ],
+            [
+              "might have",
+              "Contrast",
+              "The plan might have worked with more time.",
+              "",
+            ],
+            [
+              "on the contrary",
+              "Contrast",
+              "He is not lazy; on the contrary, he works late.",
+              "",
+            ],
+            [
+              "transform",
+              "Contrast",
+              "The paint transformed the gloomy room.",
+              "",
+            ],
+            [
+              "to be sure",
+              "Contrast",
+              "To be sure, the plan is bold, but it is risky.",
+              "",
+            ],
+            [
+              "I do concede",
+              "Contrast",
+              "I do concede the cost; still, the benefits are greater.",
+              "",
+            ],
+            [
+              "no matter",
+              "Contrast",
+              "No matter how hard he tried, the door stayed shut.",
+              "",
+            ],
+            ["fight", "Contrast", "Doctors fight the spread of disease.", ""],
+            [
+              "oscillate",
+              "Contrast",
+              "His mood would oscillate between joy and gloom.",
+              "",
+            ],
+            [
+              "paradox / paradoxically",
+              "Contrast",
+              "Paradoxically, more choice can leave us less satisfied.",
+              "",
+            ],
+            [
+              "puzzling",
+              "Contrast",
+              "It is puzzling that the best player was dropped.",
+              "",
+            ],
+            [
+              "fortunately",
+              "Contrast",
+              "The car overturned; fortunately, no one was hurt.",
+              "",
+            ],
+            [
+              "opposition",
+              "Contrast",
+              "The proposal met strong opposition.",
+              "",
+            ],
+            ["wish", "Contrast", "I wish the exam were easier.", ""],
+            [
+              "odd / oddly",
+              "Contrast",
+              "Oddly, the noisy child sat quietly.",
+              "",
+            ],
+            [
+              "force",
+              "Contrast",
+              "The shortage may force a change of plan.",
+              "",
+            ],
+            [
+              "counterintuitive",
+              "Contrast",
+              "It is counterintuitive, but slowing down can save time.",
+              "",
+            ],
+            [
+              "admittedly",
+              "Contrast",
+              "Admittedly the food was good, but the service was poor.",
+              "",
+            ],
+            [
+              "typically",
+              "Contrast",
+              "Typically dry, the region flooded this year.",
+              "",
+            ],
+            [
+              "in reality / real",
+              "Contrast",
+              "He looks confident; in reality, he is nervous.",
+              "",
+            ],
+            [
+              "distract from",
+              "Contrast",
+              "The ads distract from the article.",
+              "",
+            ],
+            [
+              "that",
+              "Support",
+              "The evidence was so strong that the jury agreed quickly.",
+              "",
+            ],
+            [
+              "by",
+              "Support",
+              "She improved her score by practising daily.",
+              "",
+            ],
+            ["also", "Support", "The device is light; it is also durable.", ""],
+            [
+              "likewise",
+              "Support",
+              "The first trial failed; likewise, the second showed no benefit.",
+              "",
+            ],
+            [
+              "for",
+              "Support",
+              "He stayed indoors, for the heat was unbearable.",
+              "",
+            ],
+            [
+              "because",
+              "Support",
+              "The match was cancelled because it rained.",
+              "",
+            ],
+            [
+              "through",
+              "Support",
+              "Through patient study, he mastered the language.",
+              "",
+            ],
+            [
+              "which",
+              "Support",
+              "The drug caused drowsiness, which made driving unsafe.",
+              "",
+            ],
+            ["with", "Support", "With costs rising, many shops closed.", ""],
+            [
+              "therefore",
+              "Support",
+              "The data were flawed; therefore, the study was withdrawn.",
+              "",
+            ],
+            [
+              "then",
+              "Support",
+              "If the theory is right, then the value should rise.",
+              "",
+            ],
+            ["in", "Support", "His kindness was evident in every gesture.", ""],
+            [
+              "like (similarity)",
+              "Support",
+              "Like her mother, she is a gifted singer.",
+              "",
+            ],
+            ["after", "Support", "After the reforms, exports grew.", ""],
+            [
+              "where",
+              "Support",
+              "It is a field where precision is essential.",
+              "",
+            ],
+            [
+              "to be words (is, was, are)",
+              "Support",
+              "The critic's review was harsh: every line was an attack.",
+              "",
+            ],
+            [
+              "in addition",
+              "Support",
+              "In addition to teaching, he writes books.",
+              "",
+            ],
+            [
+              "the more (adjective) ... the more",
+              "Support",
+              "The more curious the child, the more she learns.",
+              "",
+            ],
+            ["as well as", "Support", "He speaks Hindi as well as Tamil.", ""],
+            [
+              "if only",
+              "Support",
+              "If only for the view, the climb is worthwhile.",
+              "",
+            ],
+            [
+              "resulting from",
+              "Support",
+              "Delays resulting from fog upset travellers.",
+              "",
+            ],
+            [
+              "just as",
+              "Support",
+              "Just as exercise builds muscle, reading builds vocabulary.",
+              "",
+            ],
+            [
+              "no choice but to",
+              "Support",
+              "With no fuel left, we had no choice but to walk.",
+              "",
+            ],
+            [
+              "leads to / led to",
+              "Support",
+              "Poor sleep leads to poor focus.",
+              "",
+            ],
+            [
+              "such as",
+              "Support",
+              "Metals such as copper conduct electricity.",
+              "",
+            ],
+            [
+              "have a tendency toward",
+              "Support",
+              "Cautious investors have a tendency toward safe bonds.",
+              "",
+            ],
+            [
+              "period ( . )",
+              "Support",
+              "The room was silent. Nobody dared to speak.",
+              "",
+            ],
+            ["colon ( : )", "Support", "She had one goal: to win.", ""],
+            [
+              "em dash",
+              "Support",
+              "The verdict was unanimous\u2014every juror agreed.",
+              "",
+            ],
+            ["make / made", "Support", "The heat made everyone sluggish.", ""],
+            ["to", "Support", "He spoke softly to calm the child.", ""],
+            [
+              "show / showing",
+              "Support",
+              "The results show that the method works.",
+              "",
+            ],
+            [
+              "suggest",
+              "Support",
+              "The footprints suggest that someone was here.",
+              "",
+            ],
+            [
+              "poses",
+              "Support",
+              "Rising seas pose a threat to coastal towns.",
+              "",
+            ],
+          ],
+        ],
+        [
+          "Set 2",
+          [
+            [
+              "in fact",
+              "Both",
+              "Support: She is skilled; in fact, she is the best here.\nContrast: He claimed to be busy; in fact, he was asleep.",
+              "",
+            ],
+            ["but", "Contrast", "He is rich but unhappy.", ""],
+            [
+              "though",
+              "Contrast",
+              "Though small, the team achieved a great deal.",
+              "",
+            ],
+            ["unless", "Contrast", "We will lose unless we act now.", ""],
+            [
+              "however",
+              "Contrast",
+              "The plan sounds good; however, it is costly.",
+              "",
+            ],
+            [
+              "instead",
+              "Contrast",
+              "She did not complain; instead, she helped.",
+              "",
+            ],
+            ["even with", "Contrast", "Even with a map, we got lost.", ""],
+            ["even as", "Contrast", "Profits fell even as sales rose.", ""],
+            ["even if", "Contrast", "I will go even if it snows.", ""],
+            ["even when", "Contrast", "He stays calm even when provoked.", ""],
+            [
+              "regardless (of)",
+              "Contrast",
+              "Everyone may enter, regardless of age.",
+              "",
+            ],
+            [
+              "notwithstanding",
+              "Contrast",
+              "Notwithstanding the criticism, the law passed.",
+              "",
+            ],
+            [
+              "while",
+              "Contrast",
+              "While the first study praised the drug, the second found harm.",
+              "",
+            ],
+            [
+              "stark contrast",
+              "Contrast",
+              "Her calm was in stark contrast to his panic.",
+              "",
+            ],
+            [
+              "for all the",
+              "Contrast",
+              "For all the hype, the film was dull.",
+              "",
+            ],
+            [
+              "by contrast",
+              "Contrast",
+              "The north is wet; by contrast, the south is dry.",
+              "",
+            ],
+            [
+              "only to",
+              "Contrast",
+              "She rushed to the station, only to find it closed.",
+              "",
+            ],
+            [
+              "in spite of",
+              "Contrast",
+              "In spite of his age, he runs daily.",
+              "",
+            ],
+            [
+              "would have",
+              "Contrast",
+              "I would have called, but my phone died.",
+              "",
+            ],
+            [
+              "force to",
+              "Contrast",
+              "The storm forced them to cancel the picnic.",
+              "",
+            ],
+            [
+              "turn into",
+              "Contrast",
+              "A small leak can turn into a flood.",
+              "",
+            ],
+            [
+              "sharp contrast",
+              "Contrast",
+              "The bright mural stood in sharp contrast to the grey wall.",
+              "",
+            ],
+            [
+              "I do admit",
+              "Contrast",
+              "I do admit he was rude, but he had a reason.",
+              "",
+            ],
+            [
+              "I do acknowledge",
+              "Contrast",
+              "I do acknowledge the flaws, yet the book is moving.",
+              "",
+            ],
+            ["belie", "Contrast", "Her calm face belied her fear.", ""],
+            ["balance", "Contrast", "He must balance ambition with rest.", ""],
+            [
+              "ironic / ironically",
+              "Contrast",
+              "Ironically, the fire station burned down.",
+              "",
+            ],
+            [
+              "remarkable / remarkably",
+              "Contrast",
+              "She was remarkably cheerful for someone so ill.",
+              "",
+            ],
+            [
+              "surprise / surprisingly",
+              "Contrast",
+              "Surprisingly, the cheapest model lasted longest.",
+              "",
+            ],
+            [
+              "supposed",
+              "Contrast",
+              "The supposed expert could not answer.",
+              "",
+            ],
+            [
+              "versus",
+              "Contrast",
+              "The debate is privacy versus security.",
+              "",
+            ],
+            [
+              "hope",
+              "Contrast",
+              "We hope for rain, though the sky is clear.",
+              "",
+            ],
+            [
+              "pendulum",
+              "Contrast",
+              "The pendulum of opinion has swung back.",
+              "",
+            ],
+            [
+              "counter",
+              "Contrast",
+              "She offered data to counter his claim.",
+              "",
+            ],
+            [
+              "curious",
+              "Contrast",
+              "It is curious that a chef should dislike eating.",
+              "",
+            ],
+            [
+              "unexpectedly",
+              "Contrast",
+              "The quiet student unexpectedly led the protest.",
+              "",
+            ],
+            ["prevent", "Contrast", "The vaccine can prevent infection.", ""],
+            [
+              "on the flipside",
+              "Contrast",
+              "Remote work is flexible; on the flipside, it can be lonely.",
+              "",
+            ],
+            [
+              "since",
+              "Support",
+              "Since the roads were flooded, the school closed.",
+              "",
+            ],
+            ["as", "Support", "As funds ran out, the project stopped.", ""],
+            ["and", "Support", "The plan is cheap and practical.", ""],
+            [
+              "moreover",
+              "Support",
+              "The hotel was dirty; moreover, the staff were rude.",
+              "",
+            ],
+            [
+              "equally",
+              "Support",
+              "Speed matters; equally important is accuracy.",
+              "",
+            ],
+            ["when", "Support", "Morale rises when people feel heard.", ""],
+            ["thus", "Support", "Demand fell; thus, prices dropped.", ""],
+            [
+              "if",
+              "Support",
+              "If you revise daily, you will remember more.",
+              "",
+            ],
+            [
+              "given",
+              "Support",
+              "Given her experience, the choice was obvious.",
+              "",
+            ],
+            [
+              "whereby",
+              "Support",
+              "They set up a system whereby members share tools.",
+              "",
+            ],
+            [
+              "indeed",
+              "Support",
+              "The task was hard; indeed, no one finished it.",
+              "",
+            ],
+            [
+              "who",
+              "Support",
+              "The scientist, who had spent years on it, was thrilled.",
+              "",
+            ],
+            ["so", "Support", "It was late, so we left.", ""],
+            [
+              "like (examples)",
+              "Support",
+              "Fruits like mangoes and papayas grow here.",
+              "",
+            ],
+            [
+              "whose",
+              "Support",
+              "The author, whose novels sell widely, is very shy.",
+              "",
+            ],
+            [
+              "seems",
+              "Support",
+              "He seems tired, yawning every few minutes.",
+              "",
+            ],
+            [
+              "not only ... but also",
+              "Support",
+              "She is not only talented but also disciplined.",
+              "",
+            ],
+            [
+              "for this reason",
+              "Support",
+              "The soil is poor; for this reason, few crops grow.",
+              "",
+            ],
+            [
+              "serves to",
+              "Support",
+              "The graph serves to confirm the trend.",
+              "",
+            ],
+            [
+              "so ... that",
+              "Support",
+              "The film was so dull that I slept.",
+              "",
+            ],
+            [
+              "only by",
+              "Support",
+              "Only by working together can we finish.",
+              "",
+            ],
+            [
+              "in order to",
+              "Support",
+              "She saved money in order to study abroad.",
+              "",
+            ],
+            [
+              "seem like",
+              "Support",
+              "They seem like experts, quoting every study.",
+              "",
+            ],
+            [
+              "only with",
+              "Support",
+              "Only with practice does fluency come.",
+              "",
+            ],
+            [
+              "from this",
+              "Support",
+              "From this we can infer that the plan worked.",
+              "",
+            ],
+            [
+              "in light of",
+              "Support",
+              "In light of new evidence, the case was reopened.",
+              "",
+            ],
+            [
+              "tends to",
+              "Support",
+              "A shy person, he tends to avoid crowds.",
+              "",
+            ],
+            [
+              "semicolon ( ; )",
+              "Support",
+              "He is frugal; he rarely buys anything new.",
+              "",
+            ],
+            [
+              "comma ( , )",
+              "Support",
+              "The man, a miser, counted every coin.",
+              "",
+            ],
+            [
+              "parentheses ( )",
+              "Support",
+              "The blue whale (the largest animal alive) eats tiny krill.",
+              "",
+            ],
+            [
+              "have / has",
+              "Support",
+              "The proposal has several strengths, making it attractive.",
+              "",
+            ],
+            [
+              "unfortunately",
+              "Support",
+              "The crop failed; unfortunately, the reserves were also empty.",
+              "",
+            ],
+            [
+              "demonstrate / demonstrating",
+              "Support",
+              "Her replies demonstrate deep knowledge.",
+              "",
+            ],
+            [
+              "render / has rendered",
+              "Support",
+              "The new tool has rendered the old one useless.",
+              "",
+            ],
+          ],
+        ],
+      ];
       const CONFUSING = [
         [
           "Facile\nvs Lucid",
@@ -1586,6 +2337,11 @@
         card.style.transition = "";
         $("word").textContent = cards[i][0];
         $("meaning").textContent = cards[i][1];
+        $("meaning").className = ["Support", "Contrast", "Both"].includes(
+          cards[i][1],
+        )
+          ? `answer ${cards[i][1].toLowerCase()}`
+          : "";
         $("synonyms").textContent = cards[i][3]
           ? `Synonyms: ${cards[i][3]}`
           : "";
@@ -1769,19 +2525,19 @@
       $("restart").onclick = () => start(deck);
 
       // Groups follow the order of words.csv, so adding words never reshuffles earlier groups.
-      function tile(name, list, detail) {
+      function tile(name, list, detail, parent = $("groups"), unit = "words") {
         const button = document.createElement("button"),
           small = document.createElement("span");
         button.className = "group";
         button.textContent = name;
-        small.textContent = `${list.length} ${list === CONFUSING ? "pairs" : "words"}${detail}`;
+        small.textContent = `${list.length} ${list === CONFUSING ? "pairs" : unit}${detail}`;
         button.append(small);
         button.onclick = () => {
           deck = list;
           start(deck);
         };
-        $("groups").append(button);
-        button.style.animationDelay = `${Math.min($("groups").children.length, 10) * 0.05}s`;
+        parent.append(button);
+        button.style.animationDelay = `${Math.min(parent.children.length, 10) * 0.05}s`;
         return button;
       }
       function menu() {
@@ -1797,6 +2553,11 @@
         }
         if (CONFUSING.length) tile("Confusing words", CONFUSING, "");
         tile("All words", ALL, "").classList.add("all");
+        $("signals").replaceChildren();
+        $("signal-title").hidden = !SIGNALS.length;
+        for (const [name, list] of SIGNALS)
+          tile(name, list, "", $("signals"), "cards");
+        scrollTo(0, 0);
       }
       $("home").onclick = menu;
       $("back").onclick = menu;

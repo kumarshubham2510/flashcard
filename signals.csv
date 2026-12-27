@@ -1,0 +1,186 @@
+group,term,type,how,example
+Support words,since,Support,Gives a reason,"Since the roads were flooded, the school closed."
+Support words,that,Support,Links an idea to the detail that completes it,The evidence was so strong that the jury agreed quickly.
+Support words,as,Support,Gives a reason or a matching idea,"As funds ran out, the project stopped."
+Support words,by,Support,Shows how something happens,She improved her score by practising daily.
+Support words,and,Support,Adds a similar idea,The plan is cheap and practical.
+Support words,also,Support,Adds another point,The device is light; it is also durable.
+Support words,moreover,Support,Adds a stronger point,"The hotel was dirty; moreover, the staff were rude."
+Support words,likewise,Support,Says the same applies,"The first trial failed; likewise, the second showed no benefit."
+Support words,equally,Support,Adds a point of the same weight; can also refer back,Speed matters; equally important is accuracy.
+Support words,for,Support,Gives a reason,"He stayed indoors, for the heat was unbearable."
+Support words,when,Support,Ties a result to a condition or time,Morale rises when people feel heard.
+Support words,because,Support,Gives a cause,The match was cancelled because it rained.
+Support words,thus,Support,Introduces a result,"Demand fell; thus, prices dropped."
+Support words,through,Support,Shows the means,"Through patient study, he mastered the language."
+Support words,if,Support,Sets a condition,"If you revise daily, you will remember more."
+Support words,which,Support,Adds detail about what came before,"The drug caused drowsiness, which made driving unsafe."
+Support words,given,Support,Gives the basis for a conclusion,"Given her experience, the choice was obvious."
+Support words,with,Support,Adds a supporting circumstance,"With costs rising, many shops closed."
+Support words,whereby,Support,Explains the method or rule,They set up a system whereby members share tools.
+Support words,therefore,Support,Introduces a conclusion,"The data were flawed; therefore, the study was withdrawn."
+Support words,indeed,Support,Confirms and strengthens,"The task was hard; indeed, no one finished it."
+Support words,then,Support,Shows what follows,"If the theory is right, then the value should rise."
+Support words,who,Support,Adds detail about a person,"The scientist, who had spent years on it, was thrilled."
+Support words,in,Support,Links an idea to where or how it shows,His kindness was evident in every gesture.
+Support words,so,Support,Introduces a result,"It was late, so we left."
+Support words,like (similarity),Support,Compares similar things,"Like her mother, she is a gifted singer."
+Support words,like (examples),Support,Introduces examples,Fruits like mangoes and papayas grow here.
+Support words,after,Support,"Shows sequence, often cause","After the reforms, exports grew."
+Support words,whose,Support,Adds detail about ownership,"The author, whose novels sell widely, is very shy."
+Support words,where,Support,Adds detail about a place or situation,It is a field where precision is essential.
+Support words,seems,Support,Signals an impression; watch for a later contrast,"He seems tired, yawning every few minutes."
+Support words,"to be words (is, was, are)",Support,"Equates or describes, so both sides match",The critic's review was harsh: every line was an attack.
+Support phrases,not only ... but also,Support,"Adds a second, stronger point, despite the word 'but'",She is not only talented but also disciplined.
+Support phrases,in addition,Support,Adds another point,"In addition to teaching, he writes books."
+Support phrases,for this reason,Support,Points to a cause,"The soil is poor; for this reason, few crops grow."
+Support phrases,the more (adjective) ... the more,Support,Two things change together,"The more curious the child, the more she learns."
+Support phrases,serves to,Support,States a purpose or effect,The graph serves to confirm the trend.
+Support phrases,as well as,Support,Adds another item,He speaks Hindi as well as Tamil.
+Support phrases,so ... that,Support,Shows degree and result,The film was so dull that I slept.
+Support phrases,if only,Support,States the single condition or a wish,"If only for the view, the climb is worthwhile."
+Support phrases,only by,Support,Gives the one way,Only by working together can we finish.
+Support phrases,resulting from,Support,Points to the cause,Delays resulting from fog upset travellers.
+Support phrases,in order to,Support,States a purpose,She saved money in order to study abroad.
+Support phrases,just as,Support,Draws a parallel,"Just as exercise builds muscle, reading builds vocabulary."
+Support phrases,seem like,Support,Signals an impression; watch for a later contrast,"They seem like experts, quoting every study."
+Support phrases,no choice but to,Support,Shows a forced result,"With no fuel left, we had no choice but to walk."
+Support phrases,only with,Support,Gives the one requirement,Only with practice does fluency come.
+Support phrases,leads to / led to,Support,Shows cause and result,Poor sleep leads to poor focus.
+Support phrases,from this,Support,Draws a conclusion from what came before,From this we can infer that the plan worked.
+Support phrases,such as,Support,Introduces examples,Metals such as copper conduct electricity.
+Support phrases,in light of,Support,Gives the basis for a decision,"In light of new evidence, the case was reopened."
+Support phrases,have a tendency toward,Support,Describes a usual pattern,Cautious investors have a tendency toward safe bonds.
+Support phrases,tends to,Support,Describes a usual pattern,"A shy person, he tends to avoid crowds."
+Punctuation and subtle support,period ( . ),Support,"With no signal word, the next sentence usually continues the idea",The room was silent. Nobody dared to speak.
+Punctuation and subtle support,semicolon ( ; ),Support,Joins closely related ideas; a word like 'however' can turn it,He is frugal; he rarely buys anything new.
+Punctuation and subtle support,colon ( : ),Support,Introduces an explanation or example,She had one goal: to win.
+Punctuation and subtle support,"comma ( , )",Support,Can add a description that restates the idea,"The man, a miser, counted every coin."
+Punctuation and subtle support,em dash,Support,Sets off an explanation or restatement,The verdict was unanimous—every juror agreed.
+Punctuation and subtle support,parentheses ( ),Support,Adds a clarifying detail,The blue whale (the largest animal alive) eats tiny krill.
+Punctuation and subtle support,make / made,Support,Shows that one thing causes another,The heat made everyone sluggish.
+Punctuation and subtle support,have / has,Support,Attributes a quality,"The proposal has several strengths, making it attractive."
+Punctuation and subtle support,to,Support,Shows purpose,He spoke softly to calm the child.
+Punctuation and subtle support,unfortunately,Support,Confirms a negative direction,"The crop failed; unfortunately, the reserves were also empty."
+Punctuation and subtle support,show / showing,Support,Presents evidence,The results show that the method works.
+Punctuation and subtle support,demonstrate / demonstrating,Support,Presents proof,Her replies demonstrate deep knowledge.
+Punctuation and subtle support,suggest,Support,Points to a conclusion,The footprints suggest that someone was here.
+Punctuation and subtle support,render / has rendered,Support,Means 'has made',The new tool has rendered the old one useless.
+Punctuation and subtle support,poses,Support,"Presents, usually a problem",Rising seas pose a threat to coastal towns.
+Contrast words,but,Contrast,Reverses direction,He is rich but unhappy.
+Contrast words,despite,Contrast,Sets aside an obstacle,"Despite the rain, the crowd stayed."
+Contrast words,though,Contrast,Concedes before reversing,"Though small, the team achieved a great deal."
+Contrast words,yet,Contrast,Introduces the unexpected,"She studied little, yet she topped the class."
+Contrast words,unless,Contrast,Gives the exception,We will lose unless we act now.
+Contrast words,although,Contrast,Concedes before reversing,"Although he apologised, she stayed angry."
+Contrast words,however,Contrast,Reverses direction,"The plan sounds good; however, it is costly."
+Contrast words,rather,Contrast,Replaces one idea with another,"He was not angry; rather, he was hurt."
+Contrast words,instead,Contrast,Gives the alternative that happened,"She did not complain; instead, she helped."
+Contrast words,unlike,Contrast,Marks a difference,"Unlike his brother, he is quiet."
+Contrast words,even with,Contrast,Sets aside something that should have helped or hindered,"Even with a map, we got lost."
+Contrast words,even though,Contrast,Stresses a surprising contrast,He ate again even though he was full.
+Contrast words,even as,Contrast,Two opposing things at once,Profits fell even as sales rose.
+Contrast words,even in,Contrast,Holds in an unlikely setting,"Even in defeat, she smiled."
+Contrast words,even if,Contrast,The result will not change,I will go even if it snows.
+Contrast words,than,Contrast,Compares unequal things,The sequel is weaker than the original.
+Contrast words,even when,Contrast,Holds in an unlikely situation,He stays calm even when provoked.
+Contrast words,whatever,Contrast,Makes the result independent of something,"Whatever his faults, he is honest."
+Contrast words,regardless (of),Contrast,Ignores a factor,"Everyone may enter, regardless of age."
+Contrast words,without,Contrast,Removes something expected,He left without saying goodbye.
+Contrast words,notwithstanding,Contrast,Despite,"Notwithstanding the criticism, the law passed."
+Contrast words,nevertheless,Contrast,Continues in spite of the previous point,"The risk was high; nevertheless, they went."
+Contrast words,while,Contrast,Often sets two ideas against each other,"While the first study praised the drug, the second found harm."
+Contrast words,otherwise,Contrast,"Gives what happens if not, or the opposite case","Leave now; otherwise, you will miss the train."
+Contrast phrases,stark contrast,Contrast,Announces a strong difference,Her calm was in stark contrast to his panic.
+Contrast phrases,on the other hand,Contrast,Gives the opposing side,"The job pays well; on the other hand, the hours are long."
+Contrast phrases,for all the,Contrast,Despite all of,"For all the hype, the film was dull."
+Contrast phrases,taken a turn,Contrast,Marks a change of direction,The friendly talk has taken a turn and become a quarrel.
+Contrast phrases,by contrast,Contrast,Sets two cases apart,"The north is wet; by contrast, the south is dry."
+Contrast phrases,rather than,Contrast,Chooses one over the other,He walked rather than drive.
+Contrast phrases,only to,Contrast,An effort ends in the unexpected,"She rushed to the station, only to find it closed."
+Contrast phrases,far from,Contrast,The opposite is true,"Far from helping, his advice made things worse."
+Contrast phrases,in spite of,Contrast,Despite,"In spite of his age, he runs daily."
+Contrast phrases,could have,Contrast,What was possible did not happen,"She could have won, but she withdrew."
+Contrast phrases,would have,Contrast,Contrasts an imagined case with reality,"I would have called, but my phone died."
+Contrast phrases,might have,Contrast,A possibility that did not happen,The plan might have worked with more time.
+Contrast phrases,force to,Contrast,Makes someone go against their wishes,The storm forced them to cancel the picnic.
+Contrast phrases,on the contrary,Contrast,The opposite is true,"He is not lazy; on the contrary, he works late."
+Contrast phrases,turn into,Contrast,Marks a change,A small leak can turn into a flood.
+Contrast phrases,transform,Contrast,Marks a complete change,The paint transformed the gloomy room.
+Contrast phrases,sharp contrast,Contrast,Announces a clear difference,The bright mural stood in sharp contrast to the grey wall.
+Contrast phrases,to be sure,Contrast,Concedes a point before arguing against it,"To be sure, the plan is bold, but it is risky."
+Contrast phrases,I do admit,Contrast,Concedes before reversing,"I do admit he was rude, but he had a reason."
+Contrast phrases,I do concede,Contrast,Concedes before reversing,"I do concede the cost; still, the benefits are greater."
+Contrast phrases,I do acknowledge,Contrast,Concedes before reversing,"I do acknowledge the flaws, yet the book is moving."
+Contrast phrases,no matter,Contrast,The result will not change,"No matter how hard he tried, the door stayed shut."
+Subtle contrast,belie,Contrast,Gives a false impression of,Her calm face belied her fear.
+Subtle contrast,fight,Contrast,Works against something,Doctors fight the spread of disease.
+Subtle contrast,balance,Contrast,Weighs one thing against an opposing one,He must balance ambition with rest.
+Subtle contrast,oscillate,Contrast,Swings between opposites,His mood would oscillate between joy and gloom.
+Subtle contrast,ironic / ironically,Contrast,The outcome is the opposite of what you expect,"Ironically, the fire station burned down."
+Subtle contrast,paradox / paradoxically,Contrast,Two ideas that seem to clash,"Paradoxically, more choice can leave us less satisfied."
+Subtle contrast,remarkable / remarkably,Contrast,Beyond what was expected,She was remarkably cheerful for someone so ill.
+Subtle contrast,puzzling,Contrast,Does not fit expectations,It is puzzling that the best player was dropped.
+Subtle contrast,surprise / surprisingly,Contrast,Against expectations,"Surprisingly, the cheapest model lasted longest."
+Subtle contrast,fortunately,Contrast,Turns away from a bad outcome,"The car overturned; fortunately, no one was hurt."
+Subtle contrast,supposed,Contrast,Casts doubt on a claim,The supposed expert could not answer.
+Subtle contrast,opposition,Contrast,Stands against,The proposal met strong opposition.
+Subtle contrast,versus,Contrast,Sets two sides against each other,The debate is privacy versus security.
+Subtle contrast,wish,Contrast,Reality differs from the desire,I wish the exam were easier.
+Subtle contrast,hope,Contrast,The wanted outcome is not yet real,"We hope for rain, though the sky is clear."
+Subtle contrast,odd / oddly,Contrast,Not what you would expect,"Oddly, the noisy child sat quietly."
+Subtle contrast,pendulum,Contrast,A swing to the other side,The pendulum of opinion has swung back.
+Subtle contrast,force,Contrast,Something acts against resistance,The shortage may force a change of plan.
+Subtle contrast,counter,Contrast,Argues or acts against,She offered data to counter his claim.
+Subtle contrast,counterintuitive,Contrast,Against common sense,"It is counterintuitive, but slowing down can save time."
+Subtle contrast,curious,Contrast,Strange given the context,It is curious that a chef should dislike eating.
+Subtle contrast,admittedly,Contrast,Concedes before reversing,"Admittedly the food was good, but the service was poor."
+Subtle contrast,unexpectedly,Contrast,Against expectations,The quiet student unexpectedly led the protest.
+Subtle contrast,typically,Contrast,Often sets up an exception,"Typically dry, the region flooded this year."
+Subtle contrast,prevent,Contrast,Stops something from happening,The vaccine can prevent infection.
+Subtle contrast,in reality / real,Contrast,Contrasts truth with appearance,"He looks confident; in reality, he is nervous."
+Subtle contrast,on the flipside,Contrast,Gives the other side,"Remote work is flexible; on the flipside, it can be lonely."
+Subtle contrast,distract from,Contrast,Pulls attention away,The ads distract from the article.
+Extreme and no words,even,Extreme,Pushes the point further,He did not even say hello.
+Extreme and no words,eventually,Extreme,Stresses the final outcome,Eventually the empire collapsed.
+Extreme and no words,at worst,Extreme,The most negative case,"At worst, we will lose an hour."
+Extreme and no words,ultimately,Extreme,The final or most basic point,"Ultimately, the choice is yours."
+Extreme and no words,especially,Extreme,Singles out the strongest case,"The hikes are hard, especially in summer."
+Extreme and no words,downright,Extreme,Completely; strengthens a judgement,His reply was downright rude.
+Extreme and no words,at most,Extreme,The upper limit,The job will take two days at most.
+Extreme and no words,in the end,Extreme,The final result,"In the end, honesty won."
+Extreme and no words,stand out / stood out,Extreme,Marks something as far above the rest,One essay stood out from the hundreds.
+Extreme and no words,indeed almost,Extreme,Raises the claim close to its limit,"The silence was deep, indeed almost total."
+Extreme and no words,let alone,Extreme,Rules out something even harder,"He cannot boil water, let alone cook dinner."
+Extreme and no words,anything but,Negative,Means 'not at all',The exam was anything but easy.
+Extreme and no words,little,Negative,Means 'not much',There is little evidence for the claim.
+Extreme and no words,few,Negative,Means 'not many',Few people understood the lecture.
+Extreme and no words,everything but,Negative,Means all except that one thing,He is everything but modest.
+Extreme and no words,rarely,Negative,Means 'almost never',She rarely loses her temper.
+Extreme and no words,less,Negative,Lowers the degree,He was less enthusiastic than before.
+Extreme and no words,yet to,Negative,Has not happened,The results have yet to arrive.
+Extreme and no words,hardly ever,Negative,Almost never,We hardly ever eat out.
+Extreme and no words,scarcely,Negative,Barely; almost not,There was scarcely any water left.
+Extreme and no words,hardly,Negative,Almost not,I could hardly hear him.
+"Both, neutral and reference",or,Both,Can restate (support) or give an opposite (contrast),"Support: He is a polyglot, or a speaker of many languages.
+Contrast: Apologise, or lose a friend."
+"Both, neutral and reference",in fact,Both,Can strengthen (support) or correct (contrast),"Support: She is skilled; in fact, she is the best here.
+Contrast: He claimed to be busy; in fact, he was asleep."
+"Both, neutral and reference",of course,Both,Can confirm (support) or concede before a turn (contrast),"Support: He trains daily, so of course he is fit.
+Contrast: Of course the plan has merit, but it is too costly."
+"Both, neutral and reference",nothing but,No change,Means 'only'; does not change the logic,He eats nothing but rice.
+"Both, neutral and reference",a few,No change,Means 'some'; does not flip the meaning as 'few' does,A few students stayed behind.
+"Both, neutral and reference",little more than,No change,Means 'only about'; keeps the logic,The report is little more than a summary.
+"Both, neutral and reference",this,Refers back,Points back to an idea just mentioned,Prices doubled. This angered buyers.
+"Both, neutral and reference",these,Refers back,Points back to several things,He lied and cheated; these acts ruined him.
+"Both, neutral and reference",that (pointing back),Refers back,Points back to an earlier idea,She quit. That surprised everyone.
+"Both, neutral and reference",his / her,Refers back,Points back to a person,Ravi lost his keys.
+"Both, neutral and reference",its,Refers back,Points back to a thing,The firm raised its prices.
+"Both, neutral and reference",those,Refers back,Points back to a group,Those who practise improve.
+"Both, neutral and reference",their,Refers back,Points back to people or things,The players defended their title.
+"Both, neutral and reference",equal,Refers back,Says two things match,Two parts of flour need an equal amount of water.
+"Both, neutral and reference",aforementioned,Refers back,Named earlier,The aforementioned rule applies to all.
+"Both, neutral and reference",similar,Refers back,Links to a matching idea,"The first test failed, and a similar problem hit the second."
+"Both, neutral and reference",similarly,Refers back,Says the same applies,"Plants need light; similarly, people need sunshine."
+"Both, neutral and reference",such,Refers back,Sometimes points back to a kind just described,Fraud is rising; such crimes are hard to trace.
+"Both, neutral and reference",the,Refers back,Sometimes points back to something already named,A dog barked. The dog was hungry.
