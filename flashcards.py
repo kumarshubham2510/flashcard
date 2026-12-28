@@ -12,40 +12,41 @@ import webbrowser
 from pathlib import Path
 
 def load_cards(path):
-    """Return a list of (word, meaning, example, synonyms) tuples. The last two may be empty."""
+    """Return a list of (word, meaning, example, synonyms, mnemonic) tuples. The last three may be empty."""
     path = Path(path)
     suffix = path.suffix.lower()
 
     if suffix == ".json":
         data = json.loads(path.read_text(encoding="utf-8-sig"))
         if isinstance(data, dict):                  # {"word": "meaning"}
-            rows = [(word, meaning, None, None) for word, meaning in data.items()]
+            rows = [(word, meaning, None, None, None) for word, meaning in data.items()]
         elif isinstance(data, list):                # [{"word":..., "meaning":..., "example":...}]
             rows = []
             for item in data:
                 if not isinstance(item, dict):
                     raise ValueError("Each list item must be an object with 'word' and 'meaning'.")
                 item = {k.lower(): v for k, v in item.items()}
-                rows.append((item.get("word"), item.get("meaning"), item.get("example"), item.get("synonyms")))
+                rows.append((item.get("word"), item.get("meaning"), item.get("example"), item.get("synonyms"), item.get("mnemonic")))
         else:
             raise ValueError("JSON must be an object or a list.")
     elif suffix == ".csv":
         with path.open(newline="", encoding="utf-8-sig") as f:
             lines = [r for r in csv.reader(f) if any(c.strip() for c in r)]
-        columns = [0, 1, 2, 3]                      # word, meaning, example, synonyms
+        columns = [0, 1, 2, 3, 4]                   # word, meaning, example, synonyms, mnemonic
         if lines:
             header = [c.strip().lower() for c in lines[0]]
             if "word" in header and "meaning" in header:
                 columns = [header.index("word"), header.index("meaning"),
                            header.index("example") if "example" in header else None,
-                           header.index("synonyms") if "synonyms" in header else None]
+                           header.index("synonyms") if "synonyms" in header else None,
+                           header.index("mnemonic") if "mnemonic" in header else None]
                 lines = lines[1:]
         rows = [[r[i] if i is not None and i < len(r) else None for i in columns]
                 for r in lines]
     else:
         raise ValueError("Please choose a .csv or .json file.")
 
-    rows = [[w, m, e, ", ".join(y) if isinstance(y, list) else y] for w, m, e, y in rows]
+    rows = [[w, m, e, ", ".join(y) if isinstance(y, list) else y, n] for w, m, e, y, n in rows]
     cards = [tuple(str(v or "").strip() for v in row) for row in rows]
     cards = [c for c in cards if c[0] and c[1]]
     if not cards:
@@ -175,6 +176,10 @@ h2{font-size:21px;letter-spacing:-.02em;margin:34px 0 14px}
 #example{white-space:pre-line}
 #meaning.answer{font-size:40px;font-weight:600;letter-spacing:-.03em}
 #meaning.support{color:var(--blue)}#meaning.contrast{color:#e8590c}#meaning.both{color:#9b3fd0}
+#mnemonic{margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(255,184,0,.14);font-size:15px;line-height:1.5;text-align:left}
+.stage{height:clamp(420px,68vh,520px)}
+.face{padding:22px 24px}
+.face .text{max-height:calc(100% - 26px)}
 </style>
 </head>
 <body>
@@ -194,7 +199,7 @@ h2{font-size:21px;letter-spacing:-.02em;margin:34px 0 14px}
       <span class="stamp" id="knew">Got it</span><span class="stamp" id="missed">Missed</span>
       <div class="card" id="card" tabindex="0">
         <div class="face"><b class="badge"></b><div class="text" id="word"></div><p class="hint">Tap to reveal</p></div>
-        <div class="face back"><b class="badge"></b><div class="text"><p id="meaning"></p><p id="synonyms"></p><p id="example"></p></div><p class="hint">Tap to go back</p></div>
+        <div class="face back"><b class="badge"></b><div class="text"><p id="meaning"></p><p id="synonyms"></p><p id="example"></p><p id="mnemonic"></p></div><p class="hint">Tap to go back</p></div>
       </div>
     </div></div>
     <div class="controls">
@@ -256,6 +261,9 @@ function render() {
   $('synonyms').hidden = !cards[i][3];
   $('example').textContent = cards[i][2];
   $('example').hidden = !cards[i][2];
+  $('mnemonic').textContent = cards[i][4] ? `💡 ${cards[i][4]}` : '';
+  $('mnemonic').hidden = !cards[i][4];
+  document.querySelectorAll('.text').forEach(t => t.scrollTop = 0);
   $('counter').textContent = `${i + 1} of ${cards.length}`;
   const right = marks.filter(m => m === true).length;
   const wrong = marks.filter(m => m === false).length;
