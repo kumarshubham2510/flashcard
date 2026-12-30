@@ -12,41 +12,43 @@ import webbrowser
 from pathlib import Path
 
 def load_cards(path):
-    """Return a list of (word, meaning, example, synonyms, mnemonic) tuples. The last three may be empty."""
+    """Return a list of (word, meaning, example, synonyms, mnemonic, frequency) tuples.
+    The last four may be empty."""
     path = Path(path)
     suffix = path.suffix.lower()
 
     if suffix == ".json":
         data = json.loads(path.read_text(encoding="utf-8-sig"))
         if isinstance(data, dict):                  # {"word": "meaning"}
-            rows = [(word, meaning, None, None, None) for word, meaning in data.items()]
+            rows = [(word, meaning, None, None, None, None) for word, meaning in data.items()]
         elif isinstance(data, list):                # [{"word":..., "meaning":..., "example":...}]
             rows = []
             for item in data:
                 if not isinstance(item, dict):
                     raise ValueError("Each list item must be an object with 'word' and 'meaning'.")
                 item = {k.lower(): v for k, v in item.items()}
-                rows.append((item.get("word"), item.get("meaning"), item.get("example"), item.get("synonyms"), item.get("mnemonic")))
+                rows.append((item.get("word"), item.get("meaning"), item.get("example"), item.get("synonyms"), item.get("mnemonic"), item.get("gre_frequency")))
         else:
             raise ValueError("JSON must be an object or a list.")
     elif suffix == ".csv":
         with path.open(newline="", encoding="utf-8-sig") as f:
             lines = [r for r in csv.reader(f) if any(c.strip() for c in r)]
-        columns = [0, 1, 2, 3, 4]                   # word, meaning, example, synonyms, mnemonic
+        columns = [0, 1, 2, 3, 4, 5]                # word, meaning, example, synonyms, mnemonic, frequency
         if lines:
             header = [c.strip().lower() for c in lines[0]]
             if "word" in header and "meaning" in header:
                 columns = [header.index("word"), header.index("meaning"),
                            header.index("example") if "example" in header else None,
                            header.index("synonyms") if "synonyms" in header else None,
-                           header.index("mnemonic") if "mnemonic" in header else None]
+                           header.index("mnemonic") if "mnemonic" in header else None,
+                           header.index("gre_frequency") if "gre_frequency" in header else None]
                 lines = lines[1:]
         rows = [[r[i] if i is not None and i < len(r) else None for i in columns]
                 for r in lines]
     else:
         raise ValueError("Please choose a .csv or .json file.")
 
-    rows = [[w, m, e, ", ".join(y) if isinstance(y, list) else y, n] for w, m, e, y, n in rows]
+    rows = [[w, m, e, ", ".join(y) if isinstance(y, list) else y, n, q] for w, m, e, y, n, q in rows]
     cards = [tuple(str(v or "").strip() for v in row) for row in rows]
     cards = [c for c in cards if c[0] and c[1]]
     if not cards:
@@ -180,13 +182,16 @@ h2{font-size:21px;letter-spacing:-.02em;margin:34px 0 14px}
 .stage{height:clamp(420px,68vh,520px)}
 .face{padding:22px 24px}
 .face .text{max-height:calc(100% - 26px)}
+.group.level{grid-column:1/-1}
+#up{margin:0 0 14px}
 </style>
 </head>
 <body>
 <main>
   <section id="menu">
     <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMGE4NGZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWY1MmRlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB4PSIyNyIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjkiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii40NSIgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDQ3IDQ2KSIvPgogIDxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjQyIiBoZWlnaHQ9IjU1IiByeD0iOSIgZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJyb3RhdGUoNyA1MiA1MCkiLz4KICA8cGF0aCBkPSJNNDEgNjIgNTIgMzYgNjMgNjJNNDUuNTAwIDUzaDEzIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ZjQ2ZTUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiB0cmFuc2Zvcm09InJvdGF0ZSg3IDUyIDUwKSIvPgo8L3N2Zz4=" alt="" width="84" height="84">
-    <h1>Flashcards</h1>
+    <button class="text-btn" id="up" hidden>&#8249; Home</button>
+    <h1 id="heading">Flashcards</h1>
     <p id="total"></p>
     <div id="groups" class="grid"></div>
     <h2 id="signal-title">Support &amp; contrast</h2>
@@ -235,6 +240,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cards, marks, i, busy = false;
 const SIZE = 30;
 let deck = ALL;                             // the group being studied
+let level = null;                           // High, Medium or Low; null is the home screen
+const LEVELS = ['High', 'Medium', 'Low'];
+const inLevel = name => ALL.filter(c => (c[5] || '').toLowerCase() === name.toLowerCase());
 
 function start(list) {
   cards = [...list];
@@ -399,24 +407,48 @@ function tile(name, list, detail, parent = $('groups'), unit = 'words') {
   button.style.animationDelay = `${Math.min(parent.children.length, 10) * .05}s`;
   return button;
 }
+function groups(list) {
+  for (let k = 0; k < list.length; k += SIZE) tile(`Group ${k / SIZE + 1}`, list.slice(k, k + SIZE), '');
+}
 function menu() {
   if (busy) return;
   $('quiz').hidden = true; $('results').hidden = true; $('menu').hidden = false;
-  $('total').textContent = `${ALL.length} words · pick a group`;
   $('groups').replaceChildren();
-  for (let k = 0; k < ALL.length; k += SIZE) {
-    const list = ALL.slice(k, k + SIZE);
-    tile(`Group ${k / SIZE + 1}`, list, '');
-  }
-  if (CONFUSING.length) tile('Confusing words', CONFUSING, '');
-  tile('All words', ALL, '').classList.add('all');
   $('signals').replaceChildren();
-  $('signal-title').hidden = !SIGNALS.length;
-  for (const [name, list] of SIGNALS) tile(name, list, '', $('signals'), 'cards');
+  const home = level === null;
+  $('up').hidden = home;
+  $('heading').textContent = home ? 'Flashcards' : `${level} frequency`;
+  document.querySelector('.logo').hidden = !home;
+  $('signal-title').hidden = !home || !SIGNALS.length;
+
+  if (!home) {
+    const list = inLevel(level);
+    $('total').textContent = `${list.length} words · pick a group`;
+    groups(list);
+    tile(`All ${level.toLowerCase()}`, list, '').classList.add('all');
+  } else {
+    $('total').textContent = `${ALL.length} words · pick a level`;
+    for (const name of LEVELS) {
+      const list = inLevel(name);
+      if (!list.length) continue;
+      const count = Math.ceil(list.length / SIZE);
+      const button = tile(`${name} frequency`, list, ` · ${count} group${count > 1 ? 's' : ''}`);
+      button.classList.add('level');
+      button.onclick = () => { level = name; menu(); };
+    }
+    // Words with no level (or no level column at all) must still be reachable.
+    const rest = ALL.filter(c => !LEVELS.some(n => n.toLowerCase() === (c[5] || '').toLowerCase()));
+    if (rest.length === ALL.length) groups(rest);
+    else if (rest.length) tile('No level', rest, '').classList.add('level');
+    if (CONFUSING.length) tile('Confusing words', CONFUSING, '').classList.add('level');
+    tile('All words', ALL, '').classList.add('all');
+    for (const [name, list] of SIGNALS) tile(name, list, '', $('signals'), 'cards');
+  }
   scrollTo(0, 0);
 }
-$('home').onclick = menu;
-$('back').onclick = menu;
+$('home').onclick = () => menu();
+$('back').onclick = () => menu();
+$('up').onclick = () => { level = null; menu(); };
 
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || $('quiz').hidden || from !== null) return;

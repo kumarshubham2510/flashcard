@@ -1,301 +1,383 @@
-word,meaning,synonyms,example,mnemonic
-Ephemeral,Lasting for a very short time,"transient, transitory, evanescent","The beauty of the cherry blossoms is ephemeral, lasting barely a week.","Mayfly ki life ek din ki movie jaisi: aaj hai, kal gayab. Ephemeral = pal bhar ka."
-Candid,Truthful and straightforward,,"She gave me candid feedback, even though it was hard to hear.","CAN-DID: camera ne jo dekha wahi dikhaya. No filter, no acting, bas sach."
-Meticulous,"Very careful, attentive to detail","scrupulous, punctilious","He kept meticulous notes on every experiment.","METER-METER check! Har millimetre naapne wala insaan. Ek bhi detail miss nahi."
-Benevolent,Kind and well meaning,beneficent,"A benevolent donor paid for the students' books.","BENEFIT for everyone: jo sabka bhala chahe, woh benevolent."
-Lucid,Clear and easy to understand,"pellucid, limpid","Her lucid explanation made the theory easy to follow.","LU-CID: light ON, confusion GONE. Sab kuch crystal clear."
-disputatious,Fond of arguing; likely to disagree a lot,contentious,"The disputatious neighbour argued over every small rule.","DISPUTE ka addiction! Har baat pe behas karne wala."
-apologia,"A formal written or spoken defence of one's beliefs or actions",,"His memoir is an apologia for the choices he made in office.","APOLOGIA ≠ APOLOGY. Sorry nahi, balki 'main sahi tha, meri baat suno!' wali safai."
-polemic,"A strong verbal or written attack on a person, opinion or policy",diatribe,"The essay was a fierce polemic against censorship.","POLE + MIC: pole pe mic laga ke public mein kisi par verbal attack."
-permissive,"Allowing great freedom; tolerant of behaviour others might forbid",,"Permissive parents let the children stay up as late as they liked.","PERMIT machine: har request pe green signal. 'Haan beta, jo mann kare karo!'"
-avant-garde,"New, experimental and unconventional, especially in the arts",,"The gallery is known for avant-garde art that baffles some visitors.","AVANT = ADVANCE. Artist kal ke trends aaj hi bana raha hai."
-discursive,Rambling from one topic to another; digressive,,"The lecture was so discursive that we lost track of the main point.","DISCOURSE + DIVERSION: politics se shuru, pani puri pe khatam."
-querulous,Habitually complaining in a whining or irritable way,petulant,"The querulous customer complained about everything from the chairs to the tea.","QUERY + COMPLAINT unlimited: AC thanda kyun? Chai garam kyun? Chair tedhi kyun?"
-voluble,Talking fluently and at great length,"garrulous, loquacious","Usually quiet, he became voluble when the talk turned to cricket.","VOLUME = 100. Mouth ka mute button kharab: bolta hi jaata hai."
-sullen,"Silently gloomy, resentful or bad-tempered","morose, glum","The boy sat in sullen silence after losing the game.","SULK + SILENT = SULLEN. Muh phula ke chup-chaap baitha hua."
-penury,Extreme poverty,,"The artist spent his final years in penury.","PENNY-URY: bank balance mein sirf ek penny bachi. Extreme poverty."
-truce,A temporary agreement to stop fighting or arguing,,"The siblings called a truce until dinner was over.","TRUE STOP! Do enemies temporarily weapons neeche rakh dete hain."
-surmise,To guess or conclude without firm evidence,,"From the dark windows, I could only surmise that they had left.","SIR, MY GUESS! Proof nahi hai, bas andaza laga raha hoon."
-persuasive,Able to win someone over through reasoning or appeal,cogent,"Her persuasive argument convinced the team to change the plan.","PERSUADE = SWAY. Tumhari baat meri soch ko apni taraf kheench leti hai."
-compelling,So strong or fascinating that it is hard to resist or ignore,arresting,"The film tells such a compelling story that no one looked away.","COMPEL = can't repel! Itni zabardast cheez ki nazar hata hi nahi sakte."
-farces,"Comedies built on absurd, exaggerated situations; also ridiculous shams",,"The playwright is famous for farces full of mistaken identities and slamming doors.","FARZI + CIRCUS: fake identities, ridiculous confusion aur poora hungama."
-impervious,Not able to be penetrated or affected,,"He seemed impervious to criticism and carried on as before.","Imagine a superhero shield: rain, bullets aur criticism sab bounce back. Nothing gets through."
-unblemished,"Without any flaw, mark or stain; spotless","immaculate, pristine","She retired with an unblemished record.","UN + BLEMISH: white shirt pe zero stains. Ek bhi daag nahi."
-caprice,"A sudden, unpredictable change of mind or mood; a whim",,"The trip was cancelled on a caprice of the manager.","CAPRICE = unpredictable CEO: 9 AM Goa chalo, 9:05 AM plan cancel! Achanak mood change."
-somber,"Dark, gloomy or very serious",lugubrious,"The mood turned somber when the news arrived.","Imagine the entire world turning grey: no colours, no joy. Somber mood."
-missionaries,"People sent to spread a religion, often in a foreign country",,"The missionaries built a school next to their church.","MISSION + ARIES: log ek mission pe nikle hain apna religion spread karne."
-ethnographers,"Researchers who study and describe particular cultures through close observation",,"Ethnographers lived in the village for a year to study its customs.","ETHNO = CULTURE + GRAPH = RECORD. Culture detectives jo logon ki lifestyle document karte hain."
-anthropologists,"Scholars who study human beings, their societies, cultures and origins",,"Anthropologists examined how the society's marriage traditions had changed.","ANTHRO = HUMAN. Human beings aur unki societies hi inka research subject hain."
-wearisome,Causing tiredness or boredom; tedious,"tedious, irksome","Filling in the same form again and again is wearisome.","WEARY + SOME: aisa kaam jo tumhe weary bana de. Another 3-hour meeting!"
-frenzy,"A state of wild, uncontrolled excitement or activity",,"The announcement of the sale sent shoppers into a frenzy.","FRIENDS + CRAZY: Black Friday sale lagi aur sab paagal ho gaye. Wild excitement!"
-egalitarian,Believing that all people are equal and deserve equal rights and opportunities,,"The company has an egalitarian culture where interns can question directors.","EQUAL-itarian: CEO aur intern dono ko same respect, same rights. Koi VIP nahi."
-cohesion,The quality of sticking together and forming a united whole,,"Regular practice improved the team's cohesion.","COHESION = COHESIVE TEAM. Imagine Fevicol se chipke 11 football players: ek team, ek unit."
-facile,Too simple or superficial; achieved with little effort or thought,glib,"Blaming the problem on laziness is a facile explanation.","FA-SILLY: itna oversimplified jawab ki silly lage. Bina depth ke explanation."
-supranational,Having power or influence that goes beyond national boundaries,,"The European Union is a supranational body with powers over member states.","SUPRA = ABOVE. Imagine ek authority jo multiple nations ke upar rules bana sakti hai."
-absolved,"Declared free from blame, guilt or obligation","exonerated, exculpated","The inquiry absolved the pilot of any blame.","ABSOLVED = ABSOLUTE CLEAN CHIT! Judge bolta hai: tum par koi ilzaam nahi."
-seditious,Encouraging people to rebel against a government or authority,,"The government banned the pamphlet as seditious.","SEDITION = SARKAR ke against rebellion. Imagine a speaker shouting: 'Government ke khilaf uth khade ho!'"
-prolific,"Producing a great amount of work, offspring or results",fecund,"A prolific writer, she published three novels in two years.","PRO + LIFIC = PRODUCTION MACHINE! Ek writer jo har mahine nayi book nikaale."
-genial,"Friendly, cheerful and warm",cordial,"Our genial host made every guest feel at home.","GENIE-IAL: Genie smile ke saath bolta hai, 'Boliye mere aaka!' Friendly aur welcoming."
-unflagging,Tireless; never weakening (indefatigable),indefatigable,"Thanks to her unflagging effort, the project finished on time.","UN + FLAGGING: jiska energy flag kabhi neeche na gire. Hamesha full energy!"
-libelous,Damaging someone's reputation with a false written or published statement (slander is spoken),,"The newspaper apologised for printing a libelous claim about the mayor.","LIBEL mein L = LIKHIT. Slander mein S = SPOKEN. Newspaper mein jhootha ilzaam = libel."
-ruinous,"Causing great harm, destruction or financial ruin",,"The war proved ruinous for the country's economy.","RUIN-ous: imagine ek decision se poori company RUIN ho gayi."
-ineptitude,Lack of skill or ability; incompetence,,"The delay was caused by sheer ineptitude in the planning office.","IN + APT: jo kaam ke liye bilkul apt nahi. Imagine chef jo Maggi bhi jala de!"
-susceptible,Easily influenced or harmed by something,,"Tired people are more susceptible to colds.","SUSCEPTIBLE = EASILY ACCEPTABLE TO HARM. Body ka security guard weak: virus easily enters."
-peddle,"To sell goods, especially by going from place to place",,"Vendors peddle trinkets outside the station.","PEDAL maarte hue PEDDLER gali-gali samaan bech raha hai."
-upend,To turn upside down; to disrupt completely,,"The new law could upend the entire industry.","UP + END: table ka bottom upar aur top neeche. Sab kuch ulta-pulta!"
-steward,To manage or look after something responsibly,,"We must steward the forest for future generations.","FLIGHT STEWARD: cabin ka caretaker, har cheez responsibly manage karta hai."
-husband,To use something carefully and economically,,"The hikers had to husband their water.","HUSBAND = household budget manager! Paani aur paisa dono soch-samajh ke kharch karo."
-counterfactual,"Relating to what has not happened or is not the case; a ""what if""",,"Historians debate counterfactual questions such as what if the war had never begun.","COUNTER + FACT: actual fact ke opposite imagine karo. 'Agar us din bunk nahi kiya hota toh...'"
-trite,Overused and lacking freshness; clichéd,hackneyed,"The speech was full of trite phrases about teamwork.","TRY IT AGAIN! Wahi ghisi-piti joke hazaarvi baar. Bilkul fresh nahi."
-seasoned,Experienced; skilled through long practice,,"A seasoned pilot stayed calm during the storm.","SEASONED FOOD mein masalon ka experience, seasoned professional mein saalon ka experience!"
-torpid,"Inactive, sluggish or lacking energy","sluggish, lethargic","The heat left everyone torpid after lunch.","TOR-PAD: lunch ke baad bed pe pad jao. Body bilkul inactive, energy zero."
-lithe,"Flexible, graceful and agile, especially of the body",,"The lithe dancer bent with ease.","LITHE = LIGHT BODY. Imagine gymnast ka body rubber jaisa flexible aur graceful."
-paean,An enthusiastic expression of praise,,"The article was a paean to small-town life.","PAEAN = PRAISE-SONG. Imagine stadium mein kisi hero ke liye nonstop taarif aur cheering."
-tribute,Something done or said to show admiration or respect,,"The concert was a tribute to the late singer.","TRIBUTE = THREE SALUTES! Kisi ko respect dene ke liye teen baar salute."
-flagging,Becoming weaker or tired; losing energy,,"A cup of tea revived her flagging spirits.","FLAG jab hawa band hone par latak jaaye: energy aur enthusiasm dono down."
-hale,"Healthy, strong and physically fit",robust,"At eighty, he was still hale and walked every morning.","HALE AND HEARTY: 80 saal ke dadaji bhi roz jogging karte hain. Fit as a fiddle!"
-lissome,"Flexible, graceful and agile",,"The lissome gymnast crossed the beam lightly.","LISSOME = LASSI-SMOOTH! Imagine gymnast ka body lassi ki tarah fluid aur flexible."
-paucity,A scarcity or insufficient amount,dearth,"A paucity of data made the study inconclusive.","PAUCITY = POCKET EMPTY! Data ke liye poora research kiya, par pocket mein sirf 2 observations. Bahut kami."
-anomaly,Something unusual that departs from what is normal,,"The warm day in January was an anomaly.","A + NORMAL? NO! Jo normal pattern se bilkul alag ho, woh anomaly."
-medley,A mixture or assortment of different things,hodgepodge,The band played a medley of old songs.,"Medley ~ ""mila de"": gaano ko mila ke ek mashup."
-mélange,A varied mixture or combination,hodgepodge,"The city is a mélange of cultures.","MÉLANGE = MELA + MIX! Imagine ek mela jahan har culture, language aur food sab ek jagah mixed hain."
-dearth,A lack or scarcity of something,,"A dearth of teachers forced classes to merge.","DEARTH = DEATH OF SUPPLY! Supply khatam, shelves empty. Bhaari kami."
-rarity,Something uncommon or seldom found,,"Snow is a rarity in this town.","RARE + ITY: Imagine a rare Pokémon jo 10,000 attempts ke baad dikhe."
-bald,"Plain, blunt and undisguised",,"He stated the bald truth: the money was gone.","BALD TRUTH: ganje sar ki tarah sachchai bhi bilkul uncovered. Koi covering, koi sugarcoating nahi."
-priggish,Self-righteously concerned with proper behaviour and morality,,"His priggish remarks about their jokes annoyed everyone.","PRIG = PRIM MONITOR! Har kisi ko lecture: 'Seedhe baitho, tameez se bolo, ye galat hai!'"
-impious,Lacking respect for religion or sacred things,irreverent,"The villagers considered the joke impious.","IM + PIOUS: bilkul pious nahi. Imagine mandir mein sacred rituals ka mazaak udaana."
-pragmatic,Dealing with things practically rather than by theory,,"She took a pragmatic approach and fixed the worst bug first.","PRAGMATIC = PRACTICAL MAGIC! Theory aur lectures chhodo, jo kaam kare woh solution."
-partisan,Strongly and often blindly supporting one side,partial,"The debate became bitterly partisan.","PARTY-SAN: apni party ka blind fan. Galti bhi kare toh bolega meri party right hai!"
-prejudiced,Holding an unfair opinion formed without reason or knowledge,partial,"A prejudiced judge cannot give a fair hearing.","PRE + JUDGE: milne se pehle hi judgement pass. Pehle se opinion bana liya."
-puckish,Playfully mischievous,,"With a puckish grin, he hid her glasses.","PUCK = NAUGHTY ELF! Imagine chhota shararti elf jo sabke saath harmless pranks karta hai."
-wry,"Dryly humorous, often with irony",,"She gave a wry smile when the rain began on her day off.","WRY = AWKWARD + DRY SMILE. Chhutti ke din baarish: 'Wah, kya perfect timing hai!'"
-dated,Old-fashioned; out of date,,"The film's special effects now look dated.","DATE PURANI, STYLE PURANA! Imagine Nokia 3310 ko latest smartphone bolna."
-puritanical,"Very strict in morals, especially about pleasure",,"His puritanical father banned music at home.","PURE-ITANICAL: sab kuch pure chahiye! No parties, no music, no fun. Pleasure pe complete ban."
-exemplary,Serving as a model; deserving imitation,paradigmatic,"Her exemplary conduct earned an award.","EXAMPLE-WORTHY! Aisa behaviour jise dekhkar sab bolein: 'Mujhe bhi aisa banna hai!'"
-insidious,Causing harm gradually and stealthily,,"Stress can have an insidious effect on health.","IN-SIDE-IOUS: andar hi andar chupke se damage. Imagine termite jo furniture ko dheere-dheere khokhla kar de."
-pessimistic,Tending to expect the worst,,"He was pessimistic about the team's chances.","PESSI-MIST: har situation mein negativity ka fog. 'Paper toh pakka kharab jayega!'"
-flabbergasted,Extremely surprised; astonished,,"I was flabbergasted when I won the prize.","FLABBER + GASP! Shock itna ki muh khula reh gaya aur awaaz bhi nahi nikli."
-bedazzled,Greatly impressed or confused by brilliance,,"Tourists stood bedazzled by the lights.","BE + DAZZLED: Diwali ki chakachaundh mein aankhen aisi chaundhiya gayi ki kuch samajh hi nahi aa raha."
-aggravated,"Made worse; also, annoyed","exacerbated, exasperated","Running aggravated his knee injury.","AGGRAVATED = AAG + GHEE! Aag mein ghee daala, problem aur badi; irritation bhi badh gayi."
-dispose of,To get rid of,jettison,"Please dispose of old batteries safely.","DISPOSE = DUSTBIN! Purani cheez uthao aur dustbin mein dispose of kar do."
-disposed to,Inclined or willing to,inclined,"She was disposed to believe his story.","DISPOSED = MIND POSITIONED! Dil aur dimaag us taraf positioned hain, karne ka mann hai."
-revivification,The act of bringing back to life or vigour,,"The festival led to the revivification of the old market.","RE + VIVI (LIFE): Imagine Sanjeevani booti se dead body mein dobara jaan aa gayi."
-rejuvenation,The act of making something young or fresh again,,"The park's rejuvenation brought families back.","RE + JUVENILE: dobara young banana. Imagine 60-year-old uncle spa ke baad 20 saal ke lag rahe hain."
-mutation,"A change in form or nature, especially in genes",,"A single mutation made the virus spread faster.","MUTANT NINJA TURTLES! DNA mutate hua aur turtles ka form hi badal gaya."
-triage,Sorting people or tasks by urgency,,"Nurses perform triage in the emergency room.","TRIAGE = TRY + AGE? Emergency mein pehle decide karo kisko immediate help chahiye. Priority sorting!"
-sycophantically,In a flattering way meant to gain favour,,"He laughed sycophantically at every joke his boss made.","PSYCHO-FAN! Boss joke sunaye: 'Wah sir, kya comedy hai!' Chamchagiri to gain favour."
-inadvertently,Unintentionally; by accident,,"I inadvertently deleted the file.","INADVERTENTLY = WITHOUT INTENDING! Imagine mouse click galti se ho gaya aur poori file delete. Accidentally!"
-dismaying,Causing distress or disappointment,,"The results were dismaying for the whole team.","DIS-MAY: May mein result aaya aur marks dekhkar dil baith gaya. Disappointing news!"
-gauche,Lacking social grace; awkward or tactless,,"It would be gauche to ask about her salary.","GAUCHE = AWKWARD LEFT TURN! Imagine shaadi mein kisi se milte hi poochna: 'Salary kitni hai?' Socially embarrassing!"
-uncouth,Lacking refinement or manners,boorish,"His uncouth behaviour at dinner shocked the guests.","UN + COOTH: imagine someone eating biryani with bare hands, burping loudly and talking with their mouth full. Zero manners!"
-moderate,To make or become less extreme or intense,"temper, mitigate","He agreed to moderate his demands.","MODERATOR MODE ON! Garam debate mein moderator aata hai aur dono sides ka gussa thanda karta hai."
-abridge,To shorten something while keeping its essence,,"The editor had to abridge the novel.","A BRIDGE = SHORTCUT! Lamba raasta chhodkar bridge se chhota raasta. Book ka shorter version."
-denigrate,To unfairly criticise or belittle,,"Do not denigrate other people's efforts.","DENIGRATE = DEGRADE + NEGATIVE! Imagine kisi ki reputation pe kaali ink phenk kar uski image kharab karna."
-adulate,To praise or admire excessively,,"Fans adulate the young actor.","ADULATE = IDOL + OVERSIZE PRAISE! Imagine fans actor ke pair chhoo rahe hain aur har baat pe 'Aap Bhagwan ho!' bol rahe hain."
-inconsequential,Not important; insignificant,"trivial, trifling","The error was small and inconsequential.","IN + CONSEQUENCE = NO CONSEQUENCE! Aisi galti jiska koi real impact hi nahi. Chalta hai!"
-nuanced,Showing subtle differences or shades of meaning,,"She gave a nuanced answer to a difficult question.","NEW-ANS: har answer mein ek naya subtle shade. Black-and-white nahi, beech ke 50 shades bhi!"
-notwithstanding,Despite; in spite of,,"Notwithstanding the rain, the match continued.","NOT + WITHSTANDING: rain saamne khadi thi, phir bhi match nahi ruka. Despite the rain!"
-perils,Serious dangers or risks,,"The sailors faced the perils of the open sea.","PERILS = PERILOUS PATH! Imagine ek ship ke saamne sharks, storms aur dangerous waves. Har taraf khatra."
-blemish,A flaw or mark that spoils something,,"The scandal was a blemish on his career.","BLEMISH = BLACK MARK! Imagine spotless white shirt par ek bada ink stain. Ek daag poori image kharab."
-exaltation,"A feeling of great joy; also, the act of raising in rank or praise",,"They felt exaltation on reaching the summit.","EXALT = ELEVATE! Imagine mountain ki peak par pahunchkar khushi mein saatve aasman pe udna."
-voyage,"A long journey, especially by sea or in space",,"The voyage to the island took three weeks.","VOYAGE = VERY LONG JOURNEY! Imagine spaceship Earth se Mars tak ja raha hai. Safar khatam hone ka naam nahi leta."
-bane,A cause of great distress or harm,,"Mosquitoes are the bane of summer evenings.","BANE = BATMAN'S VILLAIN! Jaise Bane Batman ki life hell bana deta hai, waise mosquitoes summer evenings barbaad kar dete hain."
-abridged,Shortened by removing content,,"I read the abridged edition of the epic.","A BRIDGE = SHORTCUT! Original 1000-page novel ka bridge bana kar 200 pages mein short version."
-annotated,Provided with explanatory notes,,"The annotated edition explains every old term.","A + NOTE = ANNOTATED! Imagine book ke har difficult word ke side mein sticky notes aur explanations."
-complementary,Completing or going well with each other,,"Their complementary skills made a strong team.","COMPL-E-MENT: E = COMPLETE! Dono skills milkar ek doosre ko complete karte hain."
-complimentary,"Expressing praise; also, given free of charge",,"The hotel offered complimentary breakfast.","COMPL-I-MENT: I = I LIKE YOU! Tareef bhi aur hotel mein FREE breakfast bhi."
-lascivious,Showing strong or offensive sexual desire; lustful,,"The lascivious remark drew a formal complaint.","LASS + EYE: imagine someone giving an inappropriate lustful stare. Lustful, not merely admiring."
-alien,Unfamiliar and strange,,"City life felt alien to him.","ALIEN FROM SPACE! Imagine an extraterrestrial landing in a village: sab kuch strange aur unfamiliar."
-preternatural,Beyond what is normal or natural,,"She stayed calm with preternatural ease.","PRETER = BEYOND! Imagine someone staying unbelievably calm during an earthquake. Beyond normal human ability."
-indemnify,To compensate or protect against loss,,"The policy will indemnify the owner against fire damage.","INDEMNIFY = DAMAGE? WE PAY! Insurance company bolti hai: fire se loss hua? Hum bharpai karenge."
-anecdotal,Based on personal accounts rather than systematic evidence,,"The evidence for the remedy is only anecdotal.","ANECDOTE = KISSA! 'Mere chacha ne ye dawa li aur theek ho gaye.' Personal story, scientific data nahi."
-actuarial,Relating to the statistics used to calculate insurance risks,,"Actuarial tables help set insurance premiums.","ACTUARY = ACTUAL RISK CALCULATOR! LIC wala numbers dekhkar calculate karta hai ki insurance ka risk kitna hai."
-quotidian,Ordinary or everyday,mundane,"He found poetry in quotidian chores.","QUOTA-DIN: har din ka fixed quota. Roz wahi dal-chawal, office aur routine."
-musings,Reflective thoughts,,"Her blog records her musings on books.","MUSE = THINK! Imagine balcony mein chai lekar baitha banda life aur books ke baare mein gehri soch mein dooba hai."
-acerbic,"Sharp, bitter or sarcastic","caustic, mordant","The critic is known for acerbic reviews.","ACERBIC = ACIDIC! Imagine kisi ki zubaan se acid nikal raha hai. Har sentence ek teekha sarcastic taana."
-progeny,Children or descendants,,"The old man was surrounded by his progeny.","PRO + GENES = NEXT GENERATION! Tumhare genes jin bachchon mein aage badhte hain, wahi progeny."
-lackadaisical,Lacking enthusiasm or effort,languid,"His lackadaisical attitude worried the coach.","LACK-A-DAISY = LACK OF ENERGY! Alarm baj raha hai, exam hai, lekin banda bolta hai: 'Kal kar lenge.'"
-vicissitude,"A change of circumstances, often an unwelcome one",,"Their friendship survived every vicissitude of life.","VICE-VERSA LIFE! Aaj raja, kal rank; aaj success, kal struggle. Zindagi ke unpredictable ups and downs."
-serendipity,Finding something good by chance,,"Meeting my mentor was pure serendipity.","SERENDIPITY = SURPRISE + GOOD LUCK! Imagine purani jeans mein achanak ₹500 ka note mil jaana."
-akimbo,With hands on hips and elbows turned outward,,"She stood with arms akimbo, waiting for an explanation.","AKIMBO = MUMMY MODE! Dono haath kamar pe, elbows bahar: 'Kahan the ab tak?'"
-obtuse,Slow to understand or insensitive,,"He was too obtuse to notice her discomfort.","OBTUSE ANGLE = 120°! Itna blunt dimaag ki obvious baat bhi samajh nahi aati."
-askance,"With suspicion or disapproval (as in ""look askance at"")",,"They looked askance at the stranger's offer.","ASKANCE = SIDE-EYE! Imagine koi suspicious offer de aur tum seedhi nazar ke bajaye tirchi nazar se dekho: 'Pakka?'"
-proponent,Someone who supports an idea,advocate,"She is a proponent of free education.","PRO = FOR! Jo kisi idea ke PRO side mein khada ho, woh uska supporter."
-lackey,A servile follower,,"The minister was surrounded by lackeys.","LACKEY = LACKEY-FOLLOWER! Boss ke peeche har jagah: 'Ji sir, bilkul sir!' Chamcha."
-improvident,Not planning for the future,,"His improvident spending left him with no savings.","IM + PROVIDE: future ke liye kuch provide hi nahi kiya. Salary aayi aur 5 tareekh tak khatam!"
-dissolute,Morally unrestrained,libertine,"He regretted his dissolute youth.","DISSOLUTE = DISSOLVED MORALS! Imagine saare principles party aur pleasures mein dissolve ho gaye."
-impecunious,Having little or no money,penurious,"The impecunious student lived on bread and tea.","IM + PECUNIARY (money): money hi nahi! Imagine wallet khola aur andar sirf hawa. Kadka!"
-inimical,Hostile or harmful,antagonistic,"The climate is inimical to most crops.","INIMICAL = ENEMY-LIKE! Imagine enemy environment jo crops ko grow hi nahi hone deta."
-pallid,Unnaturally pale; lacking colour or liveliness,,"His face looked pallid after the illness.","PALLID = PALE FACE! Imagine horror movie dekhkar chehra bilkul safed pad gaya."
-emblematic,Representative or symbolic,,"The dove is emblematic of peace.","EMBLEM = LOGO! Kabootar peace ka symbol hai; woh peace ko represent karta hai."
-grandiloquent,Pompous or elaborate in speech,bombastic,"The grandiloquent speech said very little.","GRAND + ELOQUENT! Ek chhoti si baat ko itne grand words mein bolna ki speech khatam hi na ho."
-posit,To put forward an idea as a basis for argument,,"Scientists posit that the lake was once a sea.","POSIT = POSITION AN IDEA! Table par idea rakhkar bolo: 'Maan lo ki...'"
-enshrine,To preserve or protect something as important,,"The rights are enshrined in the constitution.","EN + SHRINE! Kisi precious cheez ko mandir ke shrine mein rakhkar sacred aur protected bana do."
-panned,Criticised severely,lambasted,"Critics panned the film.","PAN IT! Critics ne movie ko frying pan mein daal kar buri tarah roast kar diya."
-warily,Cautiously or suspiciously,,"The cat warily approached the bowl.","WARILY = BEWARE! Cat bowl ke paas phoonk-phoonk ke kadam rakhti hai, kahin trap na ho."
-insouciance,Casual lack of concern,,"He faced the deadline with surprising insouciance.","IN-SOU-CHILL! Exam kal hai, syllabus zero, lekin banda chill kar raha hai. No concern!"
-insensibly,"So gradually as not to be noticed; also, without feeling",,"Day passed insensibly into night.","INVISIBLE CHANGE! Itna dheere transition hua ki pata hi nahi chala kab din se raat ho gayi."
-listlessly,Without energy or enthusiasm,,"She listlessly turned the pages.","LIST-LESS! To-do list saamne hai, lekin ek bhi task karne ka enthusiasm nahi."
-attentively,With careful attention,,"The class listened attentively.","ATTENTION MODE ON! Kaan khade, aankhen board pe, poora focus."
-homily,A moral or religious lecture,,"Dad delivered a homily on saving money.","HOME-ILY! Ghar par papa ka moral lecture: 'Humare zamane mein paise ki value samjho!'"
-coda,A concluding part,,"The dinner was a fitting coda to the trip.","CODA = CLOSING ACT! Movie ke end ka final musical piece. Kahani ka aakhri hissa."
-catharsis,Release of strong emotions,,"Writing the letter gave her a sense of catharsis.","CAT-HARSIS! Imagine dil mein jama saara emotional bojh rokar bahar nikal gaya. Ab halka feel ho raha hai."
-prologue,An introduction or opening part,,"The prologue sets the scene for the story.","PRO = BEFORE + LOGUE = SPEECH! Main story shuru hone se pehle wali introduction."
-mystify,To puzzle or bewilder completely,,"The magician's tricks mystify children.","MYSTERY MODE! Magician trick dikhaye aur sab bolein: 'Yeh kaise hua?!'"
-transcendence,The state of going beyond ordinary limits,,"She found a sense of transcendence in music.","TRANS = ACROSS + ASCEND = RISE! Normal limits ko paar karke extraordinary level tak pahunchna."
-pronounced,Very noticeable; marked,,"He walks with a pronounced limp.","PRONOUNCE IT LOUD! Jo feature itna noticeable ho ki sabki nazar usi par jaaye."
-vicinity,The area near a place,,There is no hospital in the vicinity.,"Vicinity = VIP ke aas-paas ka area; VIP jahan, uske nearby."
-kinship,"Family relationship, or a feeling of closeness",,She felt a kinship with other writers.,"Kin = apne log; kinship = apno ke saath connection."
-ingenious,Clever and inventive,,He built an ingenious trap for mosquitoes.,"Ingenious = genius idea! Machhar pakadne ka bhi brilliant invention."
-emancipation,The act of setting free from control or slavery,,The emancipation of the serfs changed the country.,"E-MAN-cipation: man ko chains se free karna."
-exogamy,Marriage outside one's own social group or clan,,"The village practised exogamy, so brides came from elsewhere.","EXO = EXIT, group se exit karke bahar shaadi."
-endogamy,Marriage within one's own social group or community,,Endogamy kept property within the community.,"ENDO = ANDAR; apni community ke andar shaadi."
-consanguinity,Relationship by blood,,The law bars marriage within close consanguinity.,"Sanguine sounds like sanguis (Latin: blood); consanguinity = same blood relation."
-forbade,Past tense of forbid: ordered not to,,Her father forbade her to go out late.,"FOR-BAD: bade bole, 'Yeh karna BAD hai!' — mana kar diya."
-grandiosity,Exaggerated grandness or self-importance,,His grandiosity showed in every speech.,"Grand + ego: khud ko GRAND samajhne ka oversized ego."
-multifacetedness,The quality of having many sides or aspects,,The multifacetedness of the problem rules out a quick fix.,"Multi + facets: diamond ke multiple faces, ek problem ke kai pehlu."
-amateurism,"Doing something without professional skill; also, the practice of being unpaid in it",,The errors exposed the amateurism of the organisers.,"Amateur = shauqiya player; amateurism = abhi professional level nahi."
-eminence,"High rank, fame or distinction",,She rose to eminence as a surgeon.,"Eminence = Eminem-level fame; highly distinguished."
-derail,To throw off course,,A single leak could derail the talks.,"Train rail se utar gayi = plan bhi track se utar gaya."
-authoritarian,Demanding strict obedience and limiting freedom,,The authoritarian manager allowed no questions.,"Authority ka overdose: 'Jo bola, wahi karo!'"
-isolationist,Favouring staying out of other countries' affairs,,The isolationist leader refused to join the alliance.,"Isolation = alag rehna; isolationist country doosron ke matters se door."
-spurred,Encouraged or pushed into action,,The award spurred him to work harder.,"Spur = horse rider ka heel-prodding tool; horse ko aage push karta hai."
-ancillary,Providing support; supplementary,auxiliary,The port created many ancillary jobs.,"Ancillary = auxiliary support; main kaam ke saath extra help."
-ruse,A clever trick to deceive,,The call was a ruse to get him out of the house.,"Ruse = use a trick; kisi ko bewakoof banane ki chaal."
-revered,Deeply respected,,The revered teacher was greeted by all.,"Revered = itni izzat ki sab unhe respect se yaad karein."
-trepidation,Nervous fear about what may happen,,She opened the result with trepidation.,"Trepidation = trip se pehle tension; kya hoga, kya nahi?"
-teeming,Full of; swarming,,The market was teeming with shoppers.,"Teeming = market mein itni bheed ki log hi log."
-kindred,Related; similar in nature,,He found a kindred spirit in his neighbour.,"Kin + related: kindred spirit = apne jaisi soch wala insaan."
-compatriots,People from the same country,,He cheered for his compatriots at the games.,"Com = together + patriot = same country ke fellow citizens."
-novel,New and original,,She proposed a novel solution.,"Novel idea = bilkul naya idea; novel mein bhi nayi kahani hoti hai."
-evenhanded,Fair and unbiased,equitable,The referee was evenhanded with both teams.,"Dono hands equal treatment dein = fair, kisi ka favour nahi."
-putative,Generally considered or assumed to be,,The putative heir never appeared.,"Putative = people put it as true; maana hua, lekin confirmed zaroori nahi."
-irrefutable,Impossible to disprove,,The video was irrefutable proof.,"Ir = not + refute = disprove; jise koi disprove na kar sake."
-irreconcilable,Impossible to bring into agreement,,The partners had irreconcilable differences.,"Ir = impossible + reconcile = patch-up; patch-up hi impossible."
-go-between,An intermediary who helps two sides communicate,,She acted as a go-between for the two families.,"Go-between = dono sides ke beech jaakar message le jaane wala."
-overseer,A person who supervises work,,The overseer checked every station.,"Over + see: upar se sab dekhne wala, supervisor."
-subterfuge,Deception used to achieve a goal,chicanery,He got the files by subterfuge.,"Subterfuge = secret jugaad; chhupi hui chaal se kaam nikalna."
-etymologies,The origins and histories of words,,The book traces the etymologies of common words.,"Etymology = word ki janam-kundli; shabd kahan se aaya aur kaise bana."
-sobriety,The state of being sober or serious,,"The crisis called for sobriety, not drama.","Sober + ity: na nasha, na natak; serious rehna."
-lackluster,Lacking energy or brilliance,,The team gave a lackluster performance.,"Lack + luster: chamak hi gayab; dull performance."
-mirthful,Full of laughter and happiness,jocund,The wedding was a mirthful occasion.,"Mirthful = mirth (laughter) se full; hansi-khushi ka mahaul."
-fictitious,Imaginary; not real,,He gave a fictitious address.,"Fiction se bana = imaginary, asli nahi."
-impoverished,Made very poor,penurious,The drought left the region impoverished.,"Impoverished = poverty mein dhakel diya; paisa khatam."
-mercantilist,Supporting a policy of boosting exports and limiting imports to build wealth,,Mercantilist rulers taxed foreign goods heavily.,"Merchant mindset: desh ko dukaan samjho — export zyada, import kam."
-effusive,Expressing emotion enthusiastically,,She was effusive in her thanks.,"Emotions ka tap khul gaya: praise aur feelings openly overflow karna."
-pacific,Calm and peaceful,placid,The dog had a pacific nature.,"Pacific sounds like peaceful: shaant aur calm."
-fetid,Having a very unpleasant smell,,A fetid odour rose from the drain.,"Feet + ID: bina dhule socks ki badboo se pehchaan ho jaaye."
-wizened,Wrinkled and dried up with age,,A wizened old man sat by the door.,"Wizened wizard: purana wizard, jhurriyon wala chehra."
-arid,"Very dry, as land or climate",,Little grows in this arid region.,"Arid = dry area; desert jahan paani ki kami ho."
-comical,Funny or amusing,droll,His comical hat made everyone smile.,"Comic padh ke hansi aaye = comical."
-farcical,Absurdly ridiculous,,The trial was farcical.,"Farzi + comical: itna ridiculous drama ki serious lena mushkil."
-labile,Easily changing; unstable,mercurial,His labile moods worried the family.,"Labhi? Mood abhi happy, agle hi pal angry — unstable."
-chronicling,Recording events in order,,She is chronicling the history of her town.,"Chrono = time; events ko time ke order mein record karna."
-ignominious,Shameful; disgraceful,,The team suffered an ignominious defeat.,"Ignominious defeat = aisi haar ki izzat aur naam dono mitti mein."
-defiled,Made dirty or impure,,The river was defiled by waste.,"Defiled = dirty-filed; kisi clean cheez ko ganda ya impure kar dena."
-simpatico,Sharing similar feelings or outlook; likeable,congenial,We became friends because we were simpatico.,"Same vibe, same feelings = simpatico; apni wavelength match."
-shrewd,Clever and perceptive in judgement,"astute, perspicacious","A shrewd trader, she bought when prices fell.","Shrewd trader = market ko pehle hi read karne wala; tez judgement."
-inured to,Accustomed to something unpleasant,,Nurses become inured to long shifts.,"Inured = itna endure kiya ki ab aadat ho gayi."
-maudlin,Tearfully or excessively sentimental,mawkish,He grew maudlin over his school photos.,"Maudlin = maa ki yaad mein over-emotional, aansuon ki baarish."
-fractured,Broken or split into parts,,The party fractured over the issue.,"Fracture = bone tootna; fractured = broken into pieces."
-syncopated,Having the usual rhythm or accent shifted,,The band played a syncopated beat.,"Sync se off-beat: expected rhythm ki jagah shifted accents."
-agglomerated,Collected into a mass,,The dust agglomerated into small lumps.,"Agglomerated = alag-alag particles chipak kar ek bada lump ban gaye."
-amortized,Paid off or spread gradually over time,,The machine's cost is amortized over five years.,"EMI mein cost ko months/years mein divide karke dheere-dheere pay karna."
-hardy,Strong; able to endure hard conditions,robust,Hardy plants survive the winter.,"Hard + y: hard conditions mein bhi tikne wala, sakht jaan."
-trying,Difficult and testing one's patience,,It has been a trying week.,"Trying week = a week that keeps trying your patience."
-indifference,Lack of interest or concern,apathy,He met the news with indifference.,"In-difference: koi difference hi nahi padta; no concern."
-inform,To shape or influence the character of something,,Her travels inform her art.,"In + form: experiences andar se art ko shape deti hain."
-consanguineous,Related by blood,,The study looked at consanguineous marriages.,"Con + sanguine (blood): same blood wale relatives."
-unbeknownst,Without someone's knowledge,,"Unbeknownst to him, a party was planned.","Un + be + known: usko pata hi nahi tha."
-erroneously,Incorrectly; by mistake,,He was erroneously listed as absent.,"Erroneously = error se; galti se."
-deftly,Skilfully and quickly,adroitly,She deftly tied the knot.,"Deft = deft hands; magician ki tarah quickly and skilfully kaam karna."
-coltish,"Playful and energetic, often a little awkward",,The coltish pups raced around.,"Colt = young horse; coltish pups ki tarah uchhal-kood karna."
-tremulous,Trembling from fear or nervousness,,He spoke in a tremulous voice.,"Tremor = vibration; tremulous voice mein darr se trembling."
-beguiled,"Charmed, sometimes in order to deceive",,The tourists were beguiled by his stories.,"Guile = trickery; sweet stories se charm karke phansa lena."
-sentries,Guards who keep watch,,Sentries stood at the gate all night.,"Sentry = gate pe khada santri, raat bhar watch duty."
-sycophants,People who flatter to gain favour,,The boss was surrounded by sycophants.,"Psycho fans: boss ke har joke pe haste aur har baat pe haan bolte chamche."
-bigot,A person intolerant of those who differ,,The bigot would not hear any other view.,"Bigot = 'My view is the BIG one!' Doosron ki opinions ke liye zero tolerance."
-homage,Public respect or honour,,The film pays homage to old comedies.,"Homage = honour; kisi legend ko public tribute dena."
-succinct,Brief and clearly expressed,"terse, pithy",Keep your answer succinct.,"Suck out the extra words; sirf essential baat chhodo."
-manic,Wildly excited and energetic,frenetic,The office had a manic pace before launch.,"Mania mode ON: nonstop energy, no pause button."
-shirked,Avoided a duty,,He shirked his share of the chores.,"Shirked = kaam se sirak gaya; duty se bach nikla."
-sycophantic,Flattering to gain favour,obsequious,His sycophantic praise fooled no one.,"Psycho-fan behaviour: boss ki har baat pe makkhan lagana."
-sundry,Various; miscellaneous,,The box held sundry tools.,"Sunday bazaar: har type ka mixed samaan."
-vitriolic,Bitterly harsh and hurtful,"acrimonious, caustic",The review was a vitriolic attack.,"Vitriol = acid; vitriolic words = zubaan se acid attack."
-nebulous,Vague and unclear,amorphous,His plans remain nebulous.,"Nebula = space ka dhundhla cloud; idea bhi clear nahi."
-headlong,"In a rushed, reckless way",,They rushed headlong into the deal.,"Head first, brakes missing: bina soche-samjhe kood jaana."
-partisanship,"Strong, often blind support for one side",,Partisanship stalled the bill.,"Party + ship: apni party ki naav ko hi support, chahe galat ho."
-precedent,An earlier event that guides later ones,,The ruling set a precedent.,"Precede = come before; precedent = pehle ka example jo future guide kare."
-antecedent,Something that came before,,War was an antecedent of the famine.,"Ante = before; antecedent = jo pehle hua."
-preeminent,Surpassing all others,,She is the preeminent scholar in the field.,"Preeminent = eminent scholars mein bhi number one."
-beholden to,Owing something to; indebted,,I don't want to be beholden to anyone.,"Beholden = kisi ke ehsaan ke neeche; unka karzdaar."
-rambling,Long and wandering without focus,desultory,He gave a rambling speech.,"Ram kahani: baat shuru kahin se, khatam kahin aur — endless and unfocused."
-diffuse,Spread out; wordy and unclear,"prolix, verbose",His diffuse essay lost the reader.,"Diffuse = dhoop ki tarah har taraf spread; writing mein point bhi bikhra hua."
-coherent,Logical and consistent,,She gave a coherent account.,"Co-here: saare ideas ek saath connected; baat makes sense."
-nettles,Irritates or annoys,,It nettles him to be interrupted.,"Nettle plant chubhti hai; waise hi interruption irritate karta hai."
-exposition,A detailed explanation,,The book opens with an exposition of the theory.,"Expose the whole idea: detail mein kholkar samjhana."
-objurgation,A harsh scolding,censure,The coach's objurgation left the team silent.,"Objurgation = objection nahi, full-volume daant!"
-contemptuous,Showing scorn or disrespect,,He gave a contemptuous laugh.,"Contempt = 'Tu kya cheez hai?' wali disrespectful nazar."
-portentous,"Warning of something important or bad; also, pompously serious",ominous,Portentous clouds gathered.,"Portent = warning sign; clouds dekhkar lagta hai kuch bura hone wala hai."
-antiquity,The ancient past; great age,,The coins date from antiquity.,"Antique + ity: ancient zamane ki cheez."
-simultaneity,The quality of happening at the same time,,The simultaneity of the two events was striking.,"Simultaneous = same time; simultaneity = ek saath hone ki quality."
-contemporary,"Belonging to the present, or to the same time",,He was a contemporary of the poet.,"Con + temporary: same time period mein rehne wale."
-deviously,"In a sly, dishonest way",,"He deviously altered the figures.","Devil jaisi chaal: secretly aur dishonestly kaam karna."
-vestigial,Remaining as a small trace of something once larger,,"Whales have vestigial hip bones.","Vestige = nishaan: purane part ka bacha-khucha."
-passive,Accepting without acting or resisting,,He remained passive during the debate.,"Pass-ive: sabko pass hone do, khud kuch mat karo; no action."
-orthodox,Following traditional or accepted beliefs,,She holds orthodox views.,"Orthodox = old-school rules; traditional beliefs ko follow karna."
-pioneering,Being the first to develop something,,She did pioneering work in genetics.,"Pioneer = pehla banda jo jungle mein raasta banaye; first to explore or develop."
-submissive,Ready to obey others,tractable,The dog was quiet and submissive.,"Sub-mission: apni marzi submit karke doosre ki baat maanna."
-flaccid,Soft and limp; lacking force,,The plant's leaves turned flaccid.,"Flaccid = flat balloon; soft, limp aur bina firmness ke."
-supine,Lying on the back; passively accepting,indolent,The board was supine in the face of fraud.,"Supine = sofa par peeth ke bal pada; kuch karne ki energy ya initiative nahi."
-unreceptive,Not open to new ideas,,The panel was unreceptive to change.,"Reception band: naye ideas ka signal andar hi nahi jaata."
-civil,"Polite; also, relating to citizens",,Keep the discussion civil.,"Civil behaviour = civilized behaviour; tameez se baat karo."
-bifurcated,Divided into two branches,,The road bifurcated near the temple.,"Bi = two; road fork hokar do directions mein divide ho gayi."
-palettes,Ranges of colours,,The painter favours warm palettes.,"Palette = painter ki rangon wali tray; colours ka collection."
-artifices,Clever tricks or devices used to deceive,,She saw through his artifices.,"Artificial tricks: asli cheez ko fake dikhane ki chaalaki."
-pulchritude,Physical beauty,,The poem praises her pulchritude.,"Pulchritude sounds ugly, but means beauty — word ka sound aur meaning opposite!"
-pedantry,Excessive concern with minor details and rules,,His pedantry over commas tired everyone.,"Pedant = woh teacher jo har comma aur full stop pe red pen chalaye."
-unabashed,Not embarrassed or ashamed,,She is an unabashed fan of old songs.,"Un + abashed: sharam ka switch OFF; openly express karna."
-dissipation,"Wasteful scattering; also, indulgence in pleasures",,Years of dissipation emptied his accounts.,"Dissipate = scatter; paisa parties aur pleasures mein idhar-udhar uda dena."
-remnants,Small remaining parts,,Remnants of the old wall still stand.,"Remain = jo remain kar gaya; bache hue tukde."
-guileless,Innocent and honest,"artless, ingenuous",Her guileless smile won them over.,"Guile = deception; guile-less = bina chaalbaazi ka, innocent."
-brusque,Abrupt and rather rude,,His brusque reply surprised her.,"Brush off: kisi ko jaldi aur rudely dismiss kar dena."
-metastasize,"To spread to other parts, as a disease does",,Corruption can metastasize through a system.,"Metastasis: cancer ek jagah se doosri jagah spread karta hai; corruption bhi waise fail sakta hai."
-recede,To move back or fade,,The floodwater began to recede.,"Recede = retreat; paani ka level dheere-dheere peeche hatna."
-semiotic,Relating to signs and symbols and their meaning,,The essay offers a semiotic reading of the advert.,"Semiotic = signs ka meaning; emoji aur symbols kya communicate karte hain."
-parlous,Full of danger or uncertainty,,The firm's finances are in a parlous state.,"Parlous = perilous; company ki situation dangerous hai."
-ergonomic,Designed for comfort and efficient use,,An ergonomic chair eased her back.,"Ergo = work; ergonomic chair aisi design ki jo kaam karte waqt comfort de."
-sangfroid,Calmness under pressure,equanimity,The pilot landed with great sangfroid.,"Sangfroid = French mein 'cold blood'; pressure mein bhi Captain Cool."
-vainglorious,Excessively proud of oneself,bombastic,The vainglorious actor praised himself all evening.,"Vain + glory: apni hi glory ka dhol peetna."
-fascist,"Relating to a harsh, dictatorial, ultranationalist system",,The fascist regime crushed dissent.,"Fascist = authoritarian rule; leader sabko forcefully ek line mein rakhna chahe."
-stopgap,A temporary solution,,The tape was only a stopgap.,"Stop + gap: gap ko temporarily rok do; permanent fix nahi, bas jugaad."
-modicum,A small amount,,Show a modicum of respect.,"Modicum = minimum quantity; bas thoda sa respect."
-consecration,The act of making something sacred,,Crowds came for the consecration of the temple.,"Con + sacred: kisi jagah ya cheez ko pavitra banana; pran pratishtha."
-amity,Friendly and peaceful relations,,The treaty restored amity between the states.,"Ami = friend (French); amity = dosti aur peaceful relations."
-solace,Comfort in times of sorrow,,She found solace in music.,"Solace = sorrow ka solution; dukh mein comfort milna."
-mores,The customs and moral values of a society,,The novel mocks the mores of the time.,"Mores = morals + social rules; samaj ke taur-tareeke."
-truisms,Obvious truths that need no proof,platitudes,His speech was full of truisms.,"True + ism: 'Suraj east se nikalta hai' type obvious gyaan."
-plaudits,Praise or applause,,The play won plaudits from critics.,"Plaudits = applause; performance ke baad taaliyan aur praise."
-distension,Swelling from pressure inside,,Overeating can cause distension of the stomach.,"Tension se balloon jaisa pet phool gaya = distension."
-protean,Constantly changing; variable,mercurial,He is a protean actor who suits any role.,"Proteus Greek god tha jo baar-baar form change karta tha; protean = constantly changing."
-arcadian,"Peaceful and simple, like an ideal countryside",bucolic,They dreamed of an arcadian life.,"Arcadia = imaginary peaceful countryside; gaon jaisa sukoon."
-squalid,Extremely dirty and unpleasant,,They lived in squalid conditions.,"Squalid = slum-like conditions; kachra, gandagi aur misery."
-well-heeled,Wealthy,,The club attracts well-heeled members.,"Well-heeled = expensive heels pehenne wale; rich people."
-utopia,An imagined perfect place,,No city is a utopia.,"Utopia = perfect world jo reality mein milna mushkil hai."
-tony,"Stylish, expensive and high-class",,They moved to a tony neighbourhood.,"Tony Stark lifestyle: luxury, expensive aur high-class."
-debauchery,Excessive indulgence in sensual pleasures,,The novel describes the debauchery of the court.,"Debauchery = party mode without brakes; pleasures mein hadd se zyada doobna."
-licentious,"Lacking moral restraint, especially sexually",libertine,The poet was known for his licentious life.,"License mil gaya samajh ke anything goes; no moral restraint."
-perspicacious,Having sharp insight,astute,A perspicacious reader will spot the clue.,"Per-spy-cacious: spy jaisi sharp nazar, jo hidden clues bhi pakad le."
-rustic,Relating to the countryside; simple,bucolic,We stayed in a rustic cottage.,"Rustic = rural charm; mitti, gaon aur simple countryside life."
-regressive,Returning to a less advanced state,,The policy was a regressive step.,"Reverse gear: progress ki jagah peeche jaana."
-whet,To sharpen or stimulate,,The trailer whetted my interest.,"Whet a knife on a stone = sharpen; whet interest = curiosity jagana."
-accrue,To accumulate over time,,Interest will accrue on the deposit.,"A crew of savings joins over time; interest dheere-dheere jama hota hai."
-halcyon,"Calm, happy and prosperous, usually of a past time",,She recalled the halcyon days of childhood.,"Halcyon days = childhood ke golden days; no tension, only sukoon."
-anemic,Weak and lacking vigour,,The economy showed anemic growth.,"Anemia = khoon ki kami; anemic growth = weak growth."
-leery of,Suspicious or wary of,chary,Be leery of offers that sound too good.,"Leery = 'yeh deal too good to be true?' — shak aur caution."
-seething,Filled with intense but hidden anger,,He sat there seething.,"Seething = pressure cooker andar hi andar ubal raha hai, par whistle nahi baji."
-groaning,"Heavily loaded; also, making a deep sound of pain",,The table was groaning with food.,"Itna load ki table bhi 'aaah' karke groan karne lage."
-baying,"Howling loudly, or demanding angrily",,The crowd was baying for his resignation.,"Baying = wolves ki tarah zor-zor se howl karna."
-scandalous,Shocking and causing public outrage,,The waste of funds was scandalous.,"Scandalous = aisi shocking harkat jo headlines aur public outrage ban jaaye."
-revelatory,Revealing something previously unknown,,The diary was revelatory.,"Reveal = raaz khul gaya; hidden truth saamne aa gaya."
-deadpan,"Showing no expression, especially when joking",,He told the joke in a deadpan voice.,"Dead + pan face: joke suna raha hai, par chehre par zero expression."
+gre_frequency,word,meaning,synonyms,example,mnemonic
+High,Ephemeral,Lasting for a very short time,"transient, transitory, evanescent","The beauty of the cherry blossoms is ephemeral, lasting barely a week.","Mayfly ki life ek din ki movie jaisi: aaj hai, kal gayab. Ephemeral = pal bhar ka."
+High,Candid,Truthful and straightforward,,"She gave me candid feedback, even though it was hard to hear.","CAN-DID: camera ne jo dekha wahi dikhaya. No filter, no acting, bas sach."
+High,Meticulous,"Very careful, attentive to detail","scrupulous, punctilious",He kept meticulous notes on every experiment.,METER-METER check! Har millimetre naapne wala insaan. Ek bhi detail miss nahi.
+High,Benevolent,Kind and well meaning,beneficent,A benevolent donor paid for the students' books.,"BENEFIT for everyone: jo sabka bhala chahe, woh benevolent."
+High,Lucid,Clear and easy to understand,"pellucid, limpid",Her lucid explanation made the theory easy to follow.,"LU-CID: light ON, confusion GONE. Sab kuch crystal clear."
+High,polemic,"A strong verbal or written attack on a person, opinion or policy",diatribe,The essay was a fierce polemic against censorship.,POLE + MIC: pole pe mic laga ke public mein kisi par verbal attack.
+High,discursive,Rambling from one topic to another; digressive,,The lecture was so discursive that we lost track of the main point.,"DISCOURSE + DIVERSION: politics se shuru, pani puri pe khatam."
+High,querulous,Habitually complaining in a whining or irritable way,petulant,The querulous customer complained about everything from the chairs to the tea.,QUERY + COMPLAINT unlimited: AC thanda kyun? Chai garam kyun? Chair tedhi kyun?
+High,voluble,Talking fluently and at great length,"garrulous, loquacious","Usually quiet, he became voluble when the talk turned to cricket.",VOLUME = 100. Mouth ka mute button kharab: bolta hi jaata hai.
+High,penury,Extreme poverty,,The artist spent his final years in penury.,PENNY-URY: bank balance mein sirf ek penny bachi. Extreme poverty.
+High,surmise,To guess or conclude without firm evidence,,"From the dark windows, I could only surmise that they had left.","SIR, MY GUESS! Proof nahi hai, bas andaza laga raha hoon."
+High,compelling,So strong or fascinating that it is hard to resist or ignore,arresting,The film tells such a compelling story that no one looked away.,COMPEL = can't repel! Itni zabardast cheez ki nazar hata hi nahi sakte.
+High,impervious,Not able to be penetrated or affected,,He seemed impervious to criticism and carried on as before.,"Imagine a superhero shield: rain, bullets aur criticism sab bounce back. Nothing gets through."
+High,egalitarian,Believing that all people are equal and deserve equal rights and opportunities,,The company has an egalitarian culture where interns can question directors.,"EQUAL-itarian: CEO aur intern dono ko same respect, same rights. Koi VIP nahi."
+High,cohesion,The quality of sticking together and forming a united whole,,Regular practice improved the team's cohesion.,"COHESION = COHESIVE TEAM. Imagine Fevicol se chipke 11 football players: ek team, ek unit."
+High,facile,Too simple or superficial; achieved with little effort or thought,glib,Blaming the problem on laziness is a facile explanation.,FA-SILLY: itna oversimplified jawab ki silly lage. Bina depth ke explanation.
+High,prolific,"Producing a great amount of work, offspring or results",fecund,"A prolific writer, she published three novels in two years.",PRO + LIFIC = PRODUCTION MACHINE! Ek writer jo har mahine nayi book nikaale.
+High,genial,"Friendly, cheerful and warm",cordial,Our genial host made every guest feel at home.,"GENIE-IAL: Genie smile ke saath bolta hai, 'Boliye mere aaka!' Friendly aur welcoming."
+High,susceptible,Easily influenced or harmed by something,,Tired people are more susceptible to colds.,SUSCEPTIBLE = EASILY ACCEPTABLE TO HARM. Body ka security guard weak: virus easily enters.
+High,trite,Overused and lacking freshness; clichéd,hackneyed,The speech was full of trite phrases about teamwork.,TRY IT AGAIN! Wahi ghisi-piti joke hazaarvi baar. Bilkul fresh nahi.
+High,torpid,"Inactive, sluggish or lacking energy","sluggish, lethargic",The heat left everyone torpid after lunch.,"TOR-PAD: lunch ke baad bed pe pad jao. Body bilkul inactive, energy zero."
+High,paean,An enthusiastic expression of praise,,The article was a paean to small-town life.,PAEAN = PRAISE-SONG. Imagine stadium mein kisi hero ke liye nonstop taarif aur cheering.
+High,paucity,A scarcity or insufficient amount,dearth,A paucity of data made the study inconclusive.,"PAUCITY = POCKET EMPTY! Data ke liye poora research kiya, par pocket mein sirf 2 observations. Bahut kami."
+High,anomaly,Something unusual that departs from what is normal,,The warm day in January was an anomaly.,"A + NORMAL? NO! Jo normal pattern se bilkul alag ho, woh anomaly."
+High,dearth,A lack or scarcity of something,,A dearth of teachers forced classes to merge.,"DEARTH = DEATH OF SUPPLY! Supply khatam, shelves empty. Bhaari kami."
+High,pragmatic,Dealing with things practically rather than by theory,,She took a pragmatic approach and fixed the worst bug first.,"PRAGMATIC = PRACTICAL MAGIC! Theory aur lectures chhodo, jo kaam kare woh solution."
+High,partisan,Strongly and often blindly supporting one side,partial,The debate became bitterly partisan.,PARTY-SAN: apni party ka blind fan. Galti bhi kare toh bolega meri party right hai!
+High,wry,"Dryly humorous, often with irony",,She gave a wry smile when the rain began on her day off.,"WRY = AWKWARD + DRY SMILE. Chhutti ke din baarish: 'Wah, kya perfect timing hai!'"
+High,exemplary,Serving as a model; deserving imitation,paradigmatic,Her exemplary conduct earned an award.,EXAMPLE-WORTHY! Aisa behaviour jise dekhkar sab bolein: 'Mujhe bhi aisa banna hai!'
+High,insidious,Causing harm gradually and stealthily,,Stress can have an insidious effect on health.,IN-SIDE-IOUS: andar hi andar chupke se damage. Imagine termite jo furniture ko dheere-dheere khokhla kar de.
+High,pessimistic,Tending to expect the worst,,He was pessimistic about the team's chances.,PESSI-MIST: har situation mein negativity ka fog. 'Paper toh pakka kharab jayega!'
+High,inadvertently,Unintentionally; by accident,,I inadvertently deleted the file.,INADVERTENTLY = WITHOUT INTENDING! Imagine mouse click galti se ho gaya aur poori file delete. Accidentally!
+High,gauche,Lacking social grace; awkward or tactless,,It would be gauche to ask about her salary.,GAUCHE = AWKWARD LEFT TURN! Imagine shaadi mein kisi se milte hi poochna: 'Salary kitni hai?' Socially embarrassing!
+High,uncouth,Lacking refinement or manners,boorish,His uncouth behaviour at dinner shocked the guests.,"UN + COOTH: imagine someone eating biryani with bare hands, burping loudly and talking with their mouth full. Zero manners!"
+High,moderate,To make or become less extreme or intense,"temper, mitigate",He agreed to moderate his demands.,MODERATOR MODE ON! Garam debate mein moderator aata hai aur dono sides ka gussa thanda karta hai.
+High,denigrate,To unfairly criticise or belittle,,Do not denigrate other people's efforts.,DENIGRATE = DEGRADE + NEGATIVE! Imagine kisi ki reputation pe kaali ink phenk kar uski image kharab karna.
+High,inconsequential,Not important; insignificant,"trivial, trifling",The error was small and inconsequential.,IN + CONSEQUENCE = NO CONSEQUENCE! Aisi galti jiska koi real impact hi nahi. Chalta hai!
+High,nuanced,Showing subtle differences or shades of meaning,,She gave a nuanced answer to a difficult question.,"NEW-ANS: har answer mein ek naya subtle shade. Black-and-white nahi, beech ke 50 shades bhi!"
+High,bane,A cause of great distress or harm,,Mosquitoes are the bane of summer evenings.,"BANE = BATMAN'S VILLAIN! Jaise Bane Batman ki life hell bana deta hai, waise mosquitoes summer evenings barbaad kar dete hain."
+High,quotidian,Ordinary or everyday,mundane,He found poetry in quotidian chores.,"QUOTA-DIN: har din ka fixed quota. Roz wahi dal-chawal, office aur routine."
+High,acerbic,"Sharp, bitter or sarcastic","caustic, mordant",The critic is known for acerbic reviews.,ACERBIC = ACIDIC! Imagine kisi ki zubaan se acid nikal raha hai. Har sentence ek teekha sarcastic taana.
+High,lackadaisical,Lacking enthusiasm or effort,languid,His lackadaisical attitude worried the coach.,"LACK-A-DAISY = LACK OF ENERGY! Alarm baj raha hai, exam hai, lekin banda bolta hai: 'Kal kar lenge.'"
+High,serendipity,Finding something good by chance,,Meeting my mentor was pure serendipity.,SERENDIPITY = SURPRISE + GOOD LUCK! Imagine purani jeans mein achanak ₹500 ka note mil jaana.
+High,proponent,Someone who supports an idea,advocate,She is a proponent of free education.,"PRO = FOR! Jo kisi idea ke PRO side mein khada ho, woh uska supporter."
+High,improvident,Not planning for the future,,His improvident spending left him with no savings.,IM + PROVIDE: future ke liye kuch provide hi nahi kiya. Salary aayi aur 5 tareekh tak khatam!
+High,impecunious,Having little or no money,penurious,The impecunious student lived on bread and tea.,IM + PECUNIARY (money): money hi nahi! Imagine wallet khola aur andar sirf hawa. Kadka!
+High,inimical,Hostile or harmful,antagonistic,The climate is inimical to most crops.,INIMICAL = ENEMY-LIKE! Imagine enemy environment jo crops ko grow hi nahi hone deta.
+High,grandiloquent,Pompous or elaborate in speech,bombastic,The grandiloquent speech said very little.,GRAND + ELOQUENT! Ek chhoti si baat ko itne grand words mein bolna ki speech khatam hi na ho.
+High,posit,To put forward an idea as a basis for argument,,Scientists posit that the lake was once a sea.,POSIT = POSITION AN IDEA! Table par idea rakhkar bolo: 'Maan lo ki...'
+High,insouciance,Casual lack of concern,,He faced the deadline with surprising insouciance.,"IN-SOU-CHILL! Exam kal hai, syllabus zero, lekin banda chill kar raha hai. No concern!"
+High,homily,A moral or religious lecture,,Dad delivered a homily on saving money.,HOME-ILY! Ghar par papa ka moral lecture: 'Humare zamane mein paise ki value samjho!'
+High,ingenious,Clever and inventive,,He built an ingenious trap for mosquitoes.,Ingenious = genius idea! Machhar pakadne ka bhi brilliant invention.
+High,revered,Deeply respected,,The revered teacher was greeted by all.,Revered = itni izzat ki sab unhe respect se yaad karein.
+High,trepidation,Nervous fear about what may happen,,She opened the result with trepidation.,"Trepidation = trip se pehle tension; kya hoga, kya nahi?"
+High,evenhanded,Fair and unbiased,equitable,The referee was evenhanded with both teams.,"Dono hands equal treatment dein = fair, kisi ka favour nahi."
+High,putative,Generally considered or assumed to be,,The putative heir never appeared.,"Putative = people put it as true; maana hua, lekin confirmed zaroori nahi."
+High,irrefutable,Impossible to disprove,,The video was irrefutable proof.,Ir = not + refute = disprove; jise koi disprove na kar sake.
+High,subterfuge,Deception used to achieve a goal,chicanery,He got the files by subterfuge.,Subterfuge = secret jugaad; chhupi hui chaal se kaam nikalna.
+High,lackluster,Lacking energy or brilliance,,The team gave a lackluster performance.,Lack + luster: chamak hi gayab; dull performance.
+High,effusive,Expressing emotion enthusiastically,,She was effusive in her thanks.,Emotions ka tap khul gaya: praise aur feelings openly overflow karna.
+High,arid,"Very dry, as land or climate",,Little grows in this arid region.,Arid = dry area; desert jahan paani ki kami ho.
+High,ignominious,Shameful; disgraceful,,The team suffered an ignominious defeat.,Ignominious defeat = aisi haar ki izzat aur naam dono mitti mein.
+High,shrewd,Clever and perceptive in judgement,"astute, perspicacious","A shrewd trader, she bought when prices fell.",Shrewd trader = market ko pehle hi read karne wala; tez judgement.
+High,inured to,Accustomed to something unpleasant,,Nurses become inured to long shifts.,Inured = itna endure kiya ki ab aadat ho gayi.
+High,maudlin,Tearfully or excessively sentimental,mawkish,He grew maudlin over his school photos.,"Maudlin = maa ki yaad mein over-emotional, aansuon ki baarish."
+High,indifference,Lack of interest or concern,apathy,He met the news with indifference.,In-difference: koi difference hi nahi padta; no concern.
+High,succinct,Brief and clearly expressed,"terse, pithy",Keep your answer succinct.,Suck out the extra words; sirf essential baat chhodo.
+High,shirked,Avoided a duty,,He shirked his share of the chores.,Shirked = kaam se sirak gaya; duty se bach nikla.
+High,sycophantic,Flattering to gain favour,obsequious,His sycophantic praise fooled no one.,Psycho-fan behaviour: boss ki har baat pe makkhan lagana.
+High,vitriolic,Bitterly harsh and hurtful,"acrimonious, caustic",The review was a vitriolic attack.,Vitriol = acid; vitriolic words = zubaan se acid attack.
+High,nebulous,Vague and unclear,amorphous,His plans remain nebulous.,Nebula = space ka dhundhla cloud; idea bhi clear nahi.
+High,precedent,An earlier event that guides later ones,,The ruling set a precedent.,Precede = come before; precedent = pehle ka example jo future guide kare.
+High,preeminent,Surpassing all others,,She is the preeminent scholar in the field.,Preeminent = eminent scholars mein bhi number one.
+High,rambling,Long and wandering without focus,desultory,He gave a rambling speech.,"Ram kahani: baat shuru kahin se, khatam kahin aur — endless and unfocused."
+High,diffuse,Spread out; wordy and unclear,"prolix, verbose",His diffuse essay lost the reader.,Diffuse = dhoop ki tarah har taraf spread; writing mein point bhi bikhra hua.
+High,coherent,Logical and consistent,,She gave a coherent account.,Co-here: saare ideas ek saath connected; baat makes sense.
+High,contemptuous,Showing scorn or disrespect,,He gave a contemptuous laugh.,Contempt = 'Tu kya cheez hai?' wali disrespectful nazar.
+High,orthodox,Following traditional or accepted beliefs,,She holds orthodox views.,Orthodox = old-school rules; traditional beliefs ko follow karna.
+High,pedantry,Excessive concern with minor details and rules,,His pedantry over commas tired everyone.,Pedant = woh teacher jo har comma aur full stop pe red pen chalaye.
+High,unabashed,Not embarrassed or ashamed,,She is an unabashed fan of old songs.,Un + abashed: sharam ka switch OFF; openly express karna.
+High,guileless,Innocent and honest,"artless, ingenuous",Her guileless smile won them over.,"Guile = deception; guile-less = bina chaalbaazi ka, innocent."
+High,brusque,Abrupt and rather rude,,His brusque reply surprised her.,Brush off: kisi ko jaldi aur rudely dismiss kar dena.
+High,modicum,A small amount,,Show a modicum of respect.,Modicum = minimum quantity; bas thoda sa respect.
+High,solace,Comfort in times of sorrow,,She found solace in music.,Solace = sorrow ka solution; dukh mein comfort milna.
+High,protean,Constantly changing; variable,mercurial,He is a protean actor who suits any role.,Proteus Greek god tha jo baar-baar form change karta tha; protean = constantly changing.
+High,perspicacious,Having sharp insight,astute,A perspicacious reader will spot the clue.,"Per-spy-cacious: spy jaisi sharp nazar, jo hidden clues bhi pakad le."
+High,whet,To sharpen or stimulate,,The trailer whetted my interest.,Whet a knife on a stone = sharpen; whet interest = curiosity jagana.
+High,halcyon,"Calm, happy and prosperous, usually of a past time",,She recalled the halcyon days of childhood.,"Halcyon days = childhood ke golden days; no tension, only sukoon."
+Medium,disputatious,Fond of arguing; likely to disagree a lot,contentious,The disputatious neighbour argued over every small rule.,DISPUTE ka addiction! Har baat pe behas karne wala.
+Medium,apologia,A formal written or spoken defence of one's beliefs or actions,,His memoir is an apologia for the choices he made in office.,"APOLOGIA ≠ APOLOGY. Sorry nahi, balki 'main sahi tha, meri baat suno!' wali safai."
+Medium,permissive,Allowing great freedom; tolerant of behaviour others might forbid,,Permissive parents let the children stay up as late as they liked.,"PERMIT machine: har request pe green signal. 'Haan beta, jo mann kare karo!'"
+Medium,avant-garde,"New, experimental and unconventional, especially in the arts",,The gallery is known for avant-garde art that baffles some visitors.,AVANT = ADVANCE. Artist kal ke trends aaj hi bana raha hai.
+Medium,sullen,"Silently gloomy, resentful or bad-tempered","morose, glum",The boy sat in sullen silence after losing the game.,SULK + SILENT = SULLEN. Muh phula ke chup-chaap baitha hua.
+Medium,truce,A temporary agreement to stop fighting or arguing,,The siblings called a truce until dinner was over.,TRUE STOP! Do enemies temporarily weapons neeche rakh dete hain.
+Medium,persuasive,Able to win someone over through reasoning or appeal,cogent,Her persuasive argument convinced the team to change the plan.,PERSUADE = SWAY. Tumhari baat meri soch ko apni taraf kheench leti hai.
+Medium,farces,"Comedies built on absurd, exaggerated situations; also ridiculous shams",,The playwright is famous for farces full of mistaken identities and slamming doors.,"FARZI + CIRCUS: fake identities, ridiculous confusion aur poora hungama."
+Medium,unblemished,"Without any flaw, mark or stain; spotless","immaculate, pristine",She retired with an unblemished record.,UN + BLEMISH: white shirt pe zero stains. Ek bhi daag nahi.
+Medium,caprice,"A sudden, unpredictable change of mind or mood; a whim",,The trip was cancelled on a caprice of the manager.,"CAPRICE = unpredictable CEO: 9 AM Goa chalo, 9:05 AM plan cancel! Achanak mood change."
+Medium,somber,"Dark, gloomy or very serious",lugubrious,The mood turned somber when the news arrived.,"Imagine the entire world turning grey: no colours, no joy. Somber mood."
+Medium,wearisome,Causing tiredness or boredom; tedious,"tedious, irksome",Filling in the same form again and again is wearisome.,WEARY + SOME: aisa kaam jo tumhe weary bana de. Another 3-hour meeting!
+Medium,frenzy,"A state of wild, uncontrolled excitement or activity",,The announcement of the sale sent shoppers into a frenzy.,FRIENDS + CRAZY: Black Friday sale lagi aur sab paagal ho gaye. Wild excitement!
+Medium,absolved,"Declared free from blame, guilt or obligation","exonerated, exculpated",The inquiry absolved the pilot of any blame.,ABSOLVED = ABSOLUTE CLEAN CHIT! Judge bolta hai: tum par koi ilzaam nahi.
+Medium,seditious,Encouraging people to rebel against a government or authority,,The government banned the pamphlet as seditious.,SEDITION = SARKAR ke against rebellion. Imagine a speaker shouting: 'Government ke khilaf uth khade ho!'
+Medium,unflagging,Tireless; never weakening (indefatigable),indefatigable,"Thanks to her unflagging effort, the project finished on time.",UN + FLAGGING: jiska energy flag kabhi neeche na gire. Hamesha full energy!
+Medium,ruinous,"Causing great harm, destruction or financial ruin",,The war proved ruinous for the country's economy.,RUIN-ous: imagine ek decision se poori company RUIN ho gayi.
+Medium,ineptitude,Lack of skill or ability; incompetence,,The delay was caused by sheer ineptitude in the planning office.,IN + APT: jo kaam ke liye bilkul apt nahi. Imagine chef jo Maggi bhi jala de!
+Medium,upend,To turn upside down; to disrupt completely,,The new law could upend the entire industry.,UP + END: table ka bottom upar aur top neeche. Sab kuch ulta-pulta!
+Medium,steward,To manage or look after something responsibly,,We must steward the forest for future generations.,"FLIGHT STEWARD: cabin ka caretaker, har cheez responsibly manage karta hai."
+Medium,husband,To use something carefully and economically,,The hikers had to husband their water.,HUSBAND = household budget manager! Paani aur paisa dono soch-samajh ke kharch karo.
+Medium,counterfactual,"Relating to what has not happened or is not the case; a ""what if""",,Historians debate counterfactual questions such as what if the war had never begun.,COUNTER + FACT: actual fact ke opposite imagine karo. 'Agar us din bunk nahi kiya hota toh...'
+Medium,seasoned,Experienced; skilled through long practice,,A seasoned pilot stayed calm during the storm.,"SEASONED FOOD mein masalon ka experience, seasoned professional mein saalon ka experience!"
+Medium,lithe,"Flexible, graceful and agile, especially of the body",,The lithe dancer bent with ease.,LITHE = LIGHT BODY. Imagine gymnast ka body rubber jaisa flexible aur graceful.
+Medium,flagging,Becoming weaker or tired; losing energy,,A cup of tea revived her flagging spirits.,FLAG jab hawa band hone par latak jaaye: energy aur enthusiasm dono down.
+Medium,hale,"Healthy, strong and physically fit",robust,"At eighty, he was still hale and walked every morning.",HALE AND HEARTY: 80 saal ke dadaji bhi roz jogging karte hain. Fit as a fiddle!
+Medium,lissome,"Flexible, graceful and agile",,The lissome gymnast crossed the beam lightly.,LISSOME = LASSI-SMOOTH! Imagine gymnast ka body lassi ki tarah fluid aur flexible.
+Medium,medley,A mixture or assortment of different things,hodgepodge,The band played a medley of old songs.,"Medley ~ ""mila de"": gaano ko mila ke ek mashup."
+Medium,mélange,A varied mixture or combination,hodgepodge,The city is a mélange of cultures.,"MÉLANGE = MELA + MIX! Imagine ek mela jahan har culture, language aur food sab ek jagah mixed hain."
+Medium,rarity,Something uncommon or seldom found,,Snow is a rarity in this town.,"RARE + ITY: Imagine a rare Pokémon jo 10,000 attempts ke baad dikhe."
+Medium,bald,"Plain, blunt and undisguised",,He stated the bald truth: the money was gone.,"BALD TRUTH: ganje sar ki tarah sachchai bhi bilkul uncovered. Koi covering, koi sugarcoating nahi."
+Medium,priggish,Self-righteously concerned with proper behaviour and morality,,His priggish remarks about their jokes annoyed everyone.,"PRIG = PRIM MONITOR! Har kisi ko lecture: 'Seedhe baitho, tameez se bolo, ye galat hai!'"
+Medium,impious,Lacking respect for religion or sacred things,irreverent,The villagers considered the joke impious.,IM + PIOUS: bilkul pious nahi. Imagine mandir mein sacred rituals ka mazaak udaana.
+Medium,prejudiced,Holding an unfair opinion formed without reason or knowledge,partial,A prejudiced judge cannot give a fair hearing.,PRE + JUDGE: milne se pehle hi judgement pass. Pehle se opinion bana liya.
+Medium,puckish,Playfully mischievous,,"With a puckish grin, he hid her glasses.",PUCK = NAUGHTY ELF! Imagine chhota shararti elf jo sabke saath harmless pranks karta hai.
+Medium,dated,Old-fashioned; out of date,,The film's special effects now look dated.,"DATE PURANI, STYLE PURANA! Imagine Nokia 3310 ko latest smartphone bolna."
+Medium,puritanical,"Very strict in morals, especially about pleasure",,His puritanical father banned music at home.,"PURE-ITANICAL: sab kuch pure chahiye! No parties, no music, no fun. Pleasure pe complete ban."
+Medium,aggravated,"Made worse; also, annoyed","exacerbated, exasperated",Running aggravated his knee injury.,"AGGRAVATED = AAG + GHEE! Aag mein ghee daala, problem aur badi; irritation bhi badh gayi."
+Medium,dispose of,To get rid of,jettison,Please dispose of old batteries safely.,DISPOSE = DUSTBIN! Purani cheez uthao aur dustbin mein dispose of kar do.
+Medium,disposed to,Inclined or willing to,inclined,She was disposed to believe his story.,"DISPOSED = MIND POSITIONED! Dil aur dimaag us taraf positioned hain, karne ka mann hai."
+Medium,revivification,The act of bringing back to life or vigour,,The festival led to the revivification of the old market.,RE + VIVI (LIFE): Imagine Sanjeevani booti se dead body mein dobara jaan aa gayi.
+Medium,rejuvenation,The act of making something young or fresh again,,The park's rejuvenation brought families back.,RE + JUVENILE: dobara young banana. Imagine 60-year-old uncle spa ke baad 20 saal ke lag rahe hain.
+Medium,abridge,To shorten something while keeping its essence,,The editor had to abridge the novel.,A BRIDGE = SHORTCUT! Lamba raasta chhodkar bridge se chhota raasta. Book ka shorter version.
+Medium,adulate,To praise or admire excessively,,Fans adulate the young actor.,ADULATE = IDOL + OVERSIZE PRAISE! Imagine fans actor ke pair chhoo rahe hain aur har baat pe 'Aap Bhagwan ho!' bol rahe hain.
+Medium,notwithstanding,Despite; in spite of,,"Notwithstanding the rain, the match continued.","NOT + WITHSTANDING: rain saamne khadi thi, phir bhi match nahi ruka. Despite the rain!"
+Medium,perils,Serious dangers or risks,,The sailors faced the perils of the open sea.,"PERILS = PERILOUS PATH! Imagine ek ship ke saamne sharks, storms aur dangerous waves. Har taraf khatra."
+Medium,blemish,A flaw or mark that spoils something,,The scandal was a blemish on his career.,BLEMISH = BLACK MARK! Imagine spotless white shirt par ek bada ink stain. Ek daag poori image kharab.
+Medium,exaltation,"A feeling of great joy; also, the act of raising in rank or praise",,They felt exaltation on reaching the summit.,EXALT = ELEVATE! Imagine mountain ki peak par pahunchkar khushi mein saatve aasman pe udna.
+Medium,abridged,Shortened by removing content,,I read the abridged edition of the epic.,A BRIDGE = SHORTCUT! Original 1000-page novel ka bridge bana kar 200 pages mein short version.
+Medium,complementary,Completing or going well with each other,,Their complementary skills made a strong team.,COMPL-E-MENT: E = COMPLETE! Dono skills milkar ek doosre ko complete karte hain.
+Medium,complimentary,"Expressing praise; also, given free of charge",,The hotel offered complimentary breakfast.,COMPL-I-MENT: I = I LIKE YOU! Tareef bhi aur hotel mein FREE breakfast bhi.
+Medium,lascivious,Showing strong or offensive sexual desire; lustful,,The lascivious remark drew a formal complaint.,"LASS + EYE: imagine someone giving an inappropriate lustful stare. Lustful, not merely admiring."
+Medium,preternatural,Beyond what is normal or natural,,She stayed calm with preternatural ease.,PRETER = BEYOND! Imagine someone staying unbelievably calm during an earthquake. Beyond normal human ability.
+Medium,indemnify,To compensate or protect against loss,,The policy will indemnify the owner against fire damage.,INDEMNIFY = DAMAGE? WE PAY! Insurance company bolti hai: fire se loss hua? Hum bharpai karenge.
+Medium,anecdotal,Based on personal accounts rather than systematic evidence,,The evidence for the remedy is only anecdotal.,"ANECDOTE = KISSA! 'Mere chacha ne ye dawa li aur theek ho gaye.' Personal story, scientific data nahi."
+Medium,musings,Reflective thoughts,,Her blog records her musings on books.,MUSE = THINK! Imagine balcony mein chai lekar baitha banda life aur books ke baare mein gehri soch mein dooba hai.
+Medium,progeny,Children or descendants,,The old man was surrounded by his progeny.,"PRO + GENES = NEXT GENERATION! Tumhare genes jin bachchon mein aage badhte hain, wahi progeny."
+Medium,vicissitude,"A change of circumstances, often an unwelcome one",,Their friendship survived every vicissitude of life.,"VICE-VERSA LIFE! Aaj raja, kal rank; aaj success, kal struggle. Zindagi ke unpredictable ups and downs."
+Medium,akimbo,With hands on hips and elbows turned outward,,"She stood with arms akimbo, waiting for an explanation.","AKIMBO = MUMMY MODE! Dono haath kamar pe, elbows bahar: 'Kahan the ab tak?'"
+Medium,obtuse,Slow to understand or insensitive,,He was too obtuse to notice her discomfort.,OBTUSE ANGLE = 120°! Itna blunt dimaag ki obvious baat bhi samajh nahi aati.
+Medium,askance,"With suspicion or disapproval (as in ""look askance at"")",,They looked askance at the stranger's offer.,ASKANCE = SIDE-EYE! Imagine koi suspicious offer de aur tum seedhi nazar ke bajaye tirchi nazar se dekho: 'Pakka?'
+Medium,lackey,A servile follower,,The minister was surrounded by lackeys.,"LACKEY = LACKEY-FOLLOWER! Boss ke peeche har jagah: 'Ji sir, bilkul sir!' Chamcha."
+Medium,dissolute,Morally unrestrained,libertine,He regretted his dissolute youth.,DISSOLUTE = DISSOLVED MORALS! Imagine saare principles party aur pleasures mein dissolve ho gaye.
+Medium,pallid,Unnaturally pale; lacking colour or liveliness,,His face looked pallid after the illness.,PALLID = PALE FACE! Imagine horror movie dekhkar chehra bilkul safed pad gaya.
+Medium,emblematic,Representative or symbolic,,The dove is emblematic of peace.,EMBLEM = LOGO! Kabootar peace ka symbol hai; woh peace ko represent karta hai.
+Medium,enshrine,To preserve or protect something as important,,The rights are enshrined in the constitution.,EN + SHRINE! Kisi precious cheez ko mandir ke shrine mein rakhkar sacred aur protected bana do.
+Medium,panned,Criticised severely,lambasted,Critics panned the film.,PAN IT! Critics ne movie ko frying pan mein daal kar buri tarah roast kar diya.
+Medium,warily,Cautiously or suspiciously,,The cat warily approached the bowl.,"WARILY = BEWARE! Cat bowl ke paas phoonk-phoonk ke kadam rakhti hai, kahin trap na ho."
+Medium,coda,A concluding part,,The dinner was a fitting coda to the trip.,CODA = CLOSING ACT! Movie ke end ka final musical piece. Kahani ka aakhri hissa.
+Medium,catharsis,Release of strong emotions,,Writing the letter gave her a sense of catharsis.,CAT-HARSIS! Imagine dil mein jama saara emotional bojh rokar bahar nikal gaya. Ab halka feel ho raha hai.
+Medium,prologue,An introduction or opening part,,The prologue sets the scene for the story.,PRO = BEFORE + LOGUE = SPEECH! Main story shuru hone se pehle wali introduction.
+Medium,transcendence,The state of going beyond ordinary limits,,She found a sense of transcendence in music.,TRANS = ACROSS + ASCEND = RISE! Normal limits ko paar karke extraordinary level tak pahunchna.
+Medium,pronounced,Very noticeable; marked,,He walks with a pronounced limp.,PRONOUNCE IT LOUD! Jo feature itna noticeable ho ki sabki nazar usi par jaaye.
+Medium,emancipation,The act of setting free from control or slavery,,The emancipation of the serfs changed the country.,E-MAN-cipation: man ko chains se free karna.
+Medium,grandiosity,Exaggerated grandness or self-importance,,His grandiosity showed in every speech.,Grand + ego: khud ko GRAND samajhne ka oversized ego.
+Medium,eminence,"High rank, fame or distinction",,She rose to eminence as a surgeon.,Eminence = Eminem-level fame; highly distinguished.
+Medium,derail,To throw off course,,A single leak could derail the talks.,Train rail se utar gayi = plan bhi track se utar gaya.
+Medium,authoritarian,Demanding strict obedience and limiting freedom,,The authoritarian manager allowed no questions.,"Authority ka overdose: 'Jo bola, wahi karo!'"
+Medium,spurred,Encouraged or pushed into action,,The award spurred him to work harder.,Spur = horse rider ka heel-prodding tool; horse ko aage push karta hai.
+Medium,ancillary,Providing support; supplementary,auxiliary,The port created many ancillary jobs.,Ancillary = auxiliary support; main kaam ke saath extra help.
+Medium,ruse,A clever trick to deceive,,The call was a ruse to get him out of the house.,Ruse = use a trick; kisi ko bewakoof banane ki chaal.
+Medium,teeming,Full of; swarming,,The market was teeming with shoppers.,Teeming = market mein itni bheed ki log hi log.
+Medium,kindred,Related; similar in nature,,He found a kindred spirit in his neighbour.,Kin + related: kindred spirit = apne jaisi soch wala insaan.
+Medium,novel,New and original,,She proposed a novel solution.,Novel idea = bilkul naya idea; novel mein bhi nayi kahani hoti hai.
+Medium,irreconcilable,Impossible to bring into agreement,,The partners had irreconcilable differences.,Ir = impossible + reconcile = patch-up; patch-up hi impossible.
+Medium,sobriety,The state of being sober or serious,,"The crisis called for sobriety, not drama.","Sober + ity: na nasha, na natak; serious rehna."
+Medium,mirthful,Full of laughter and happiness,jocund,The wedding was a mirthful occasion.,Mirthful = mirth (laughter) se full; hansi-khushi ka mahaul.
+Medium,fictitious,Imaginary; not real,,He gave a fictitious address.,"Fiction se bana = imaginary, asli nahi."
+Medium,impoverished,Made very poor,penurious,The drought left the region impoverished.,Impoverished = poverty mein dhakel diya; paisa khatam.
+Medium,pacific,Calm and peaceful,placid,The dog had a pacific nature.,Pacific sounds like peaceful: shaant aur calm.
+Medium,wizened,Wrinkled and dried up with age,,A wizened old man sat by the door.,"Wizened wizard: purana wizard, jhurriyon wala chehra."
+Medium,farcical,Absurdly ridiculous,,The trial was farcical.,Farzi + comical: itna ridiculous drama ki serious lena mushkil.
+Medium,labile,Easily changing; unstable,mercurial,His labile moods worried the family.,"Labhi? Mood abhi happy, agle hi pal angry — unstable."
+Medium,fractured,Broken or split into parts,,The party fractured over the issue.,Fracture = bone tootna; fractured = broken into pieces.
+Medium,hardy,Strong; able to endure hard conditions,robust,Hardy plants survive the winter.,"Hard + y: hard conditions mein bhi tikne wala, sakht jaan."
+Medium,trying,Difficult and testing one's patience,,It has been a trying week.,Trying week = a week that keeps trying your patience.
+Medium,inform,To shape or influence the character of something,,Her travels inform her art.,In + form: experiences andar se art ko shape deti hain.
+Medium,erroneously,Incorrectly; by mistake,,He was erroneously listed as absent.,Erroneously = error se; galti se.
+Medium,tremulous,Trembling from fear or nervousness,,He spoke in a tremulous voice.,Tremor = vibration; tremulous voice mein darr se trembling.
+Medium,beguiled,"Charmed, sometimes in order to deceive",,The tourists were beguiled by his stories.,Guile = trickery; sweet stories se charm karke phansa lena.
+Medium,sycophants,People who flatter to gain favour,,The boss was surrounded by sycophants.,Psycho fans: boss ke har joke pe haste aur har baat pe haan bolte chamche.
+Medium,bigot,A person intolerant of those who differ,,The bigot would not hear any other view.,Bigot = 'My view is the BIG one!' Doosron ki opinions ke liye zero tolerance.
+Medium,homage,Public respect or honour,,The film pays homage to old comedies.,Homage = honour; kisi legend ko public tribute dena.
+Medium,manic,Wildly excited and energetic,frenetic,The office had a manic pace before launch.,"Mania mode ON: nonstop energy, no pause button."
+Medium,sundry,Various; miscellaneous,,The box held sundry tools.,Sunday bazaar: har type ka mixed samaan.
+Medium,headlong,"In a rushed, reckless way",,They rushed headlong into the deal.,"Head first, brakes missing: bina soche-samjhe kood jaana."
+Medium,partisanship,"Strong, often blind support for one side",,Partisanship stalled the bill.,"Party + ship: apni party ki naav ko hi support, chahe galat ho."
+Medium,antecedent,Something that came before,,War was an antecedent of the famine.,Ante = before; antecedent = jo pehle hua.
+Medium,beholden to,Owing something to; indebted,,I don't want to be beholden to anyone.,Beholden = kisi ke ehsaan ke neeche; unka karzdaar.
+Medium,nettles,Irritates or annoys,,It nettles him to be interrupted.,Nettle plant chubhti hai; waise hi interruption irritate karta hai.
+Medium,exposition,A detailed explanation,,The book opens with an exposition of the theory.,Expose the whole idea: detail mein kholkar samjhana.
+Medium,objurgation,A harsh scolding,censure,The coach's objurgation left the team silent.,"Objurgation = objection nahi, full-volume daant!"
+Medium,portentous,"Warning of something important or bad; also, pompously serious",ominous,Portentous clouds gathered.,Portent = warning sign; clouds dekhkar lagta hai kuch bura hone wala hai.
+Medium,antiquity,The ancient past; great age,,The coins date from antiquity.,Antique + ity: ancient zamane ki cheez.
+Medium,contemporary,"Belonging to the present, or to the same time",,He was a contemporary of the poet.,Con + temporary: same time period mein rehne wale.
+Medium,deviously,"In a sly, dishonest way",,He deviously altered the figures.,Devil jaisi chaal: secretly aur dishonestly kaam karna.
+Medium,vestigial,Remaining as a small trace of something once larger,,Whales have vestigial hip bones.,Vestige = nishaan: purane part ka bacha-khucha.
+Medium,passive,Accepting without acting or resisting,,He remained passive during the debate.,"Pass-ive: sabko pass hone do, khud kuch mat karo; no action."
+Medium,pioneering,Being the first to develop something,,She did pioneering work in genetics.,Pioneer = pehla banda jo jungle mein raasta banaye; first to explore or develop.
+Medium,submissive,Ready to obey others,tractable,The dog was quiet and submissive.,Sub-mission: apni marzi submit karke doosre ki baat maanna.
+Medium,flaccid,Soft and limp; lacking force,,The plant's leaves turned flaccid.,"Flaccid = flat balloon; soft, limp aur bina firmness ke."
+Medium,supine,Lying on the back; passively accepting,indolent,The board was supine in the face of fraud.,Supine = sofa par peeth ke bal pada; kuch karne ki energy ya initiative nahi.
+Medium,civil,"Polite; also, relating to citizens",,Keep the discussion civil.,Civil behaviour = civilized behaviour; tameez se baat karo.
+Medium,artifices,Clever tricks or devices used to deceive,,She saw through his artifices.,Artificial tricks: asli cheez ko fake dikhane ki chaalaki.
+Medium,pulchritude,Physical beauty,,The poem praises her pulchritude.,"Pulchritude sounds ugly, but means beauty — word ka sound aur meaning opposite!"
+Medium,dissipation,"Wasteful scattering; also, indulgence in pleasures",,Years of dissipation emptied his accounts.,Dissipate = scatter; paisa parties aur pleasures mein idhar-udhar uda dena.
+Medium,remnants,Small remaining parts,,Remnants of the old wall still stand.,Remain = jo remain kar gaya; bache hue tukde.
+Medium,metastasize,"To spread to other parts, as a disease does",,Corruption can metastasize through a system.,Metastasis: cancer ek jagah se doosri jagah spread karta hai; corruption bhi waise fail sakta hai.
+Medium,recede,To move back or fade,,The floodwater began to recede.,Recede = retreat; paani ka level dheere-dheere peeche hatna.
+Medium,parlous,Full of danger or uncertainty,,The firm's finances are in a parlous state.,Parlous = perilous; company ki situation dangerous hai.
+Medium,sangfroid,Calmness under pressure,equanimity,The pilot landed with great sangfroid.,Sangfroid = French mein 'cold blood'; pressure mein bhi Captain Cool.
+Medium,vainglorious,Excessively proud of oneself,bombastic,The vainglorious actor praised himself all evening.,Vain + glory: apni hi glory ka dhol peetna.
+Medium,stopgap,A temporary solution,,The tape was only a stopgap.,"Stop + gap: gap ko temporarily rok do; permanent fix nahi, bas jugaad."
+Medium,amity,Friendly and peaceful relations,,The treaty restored amity between the states.,Ami = friend (French); amity = dosti aur peaceful relations.
+Medium,mores,The customs and moral values of a society,,The novel mocks the mores of the time.,Mores = morals + social rules; samaj ke taur-tareeke.
+Medium,truisms,Obvious truths that need no proof,platitudes,His speech was full of truisms.,True + ism: 'Suraj east se nikalta hai' type obvious gyaan.
+Medium,plaudits,Praise or applause,,The play won plaudits from critics.,Plaudits = applause; performance ke baad taaliyan aur praise.
+Medium,arcadian,"Peaceful and simple, like an ideal countryside",bucolic,They dreamed of an arcadian life.,Arcadia = imaginary peaceful countryside; gaon jaisa sukoon.
+Medium,squalid,Extremely dirty and unpleasant,,They lived in squalid conditions.,"Squalid = slum-like conditions; kachra, gandagi aur misery."
+Medium,debauchery,Excessive indulgence in sensual pleasures,,The novel describes the debauchery of the court.,Debauchery = party mode without brakes; pleasures mein hadd se zyada doobna.
+Medium,licentious,"Lacking moral restraint, especially sexually",libertine,The poet was known for his licentious life.,License mil gaya samajh ke anything goes; no moral restraint.
+Medium,rustic,Relating to the countryside; simple,bucolic,We stayed in a rustic cottage.,"Rustic = rural charm; mitti, gaon aur simple countryside life."
+Medium,regressive,Returning to a less advanced state,,The policy was a regressive step.,Reverse gear: progress ki jagah peeche jaana.
+Medium,accrue,To accumulate over time,,Interest will accrue on the deposit.,A crew of savings joins over time; interest dheere-dheere jama hota hai.
+Medium,anemic,Weak and lacking vigour,,The economy showed anemic growth.,Anemia = khoon ki kami; anemic growth = weak growth.
+Medium,leery of,Suspicious or wary of,chary,Be leery of offers that sound too good.,Leery = 'yeh deal too good to be true?' — shak aur caution.
+Medium,seething,Filled with intense but hidden anger,,He sat there seething.,"Seething = pressure cooker andar hi andar ubal raha hai, par whistle nahi baji."
+Medium,scandalous,Shocking and causing public outrage,,The waste of funds was scandalous.,Scandalous = aisi shocking harkat jo headlines aur public outrage ban jaaye.
+Medium,revelatory,Revealing something previously unknown,,The diary was revelatory.,Reveal = raaz khul gaya; hidden truth saamne aa gaya.
+Medium,deadpan,"Showing no expression, especially when joking",,He told the joke in a deadpan voice.,"Dead + pan face: joke suna raha hai, par chehre par zero expression."
+Low,missionaries,"People sent to spread a religion, often in a foreign country",,The missionaries built a school next to their church.,MISSION + ARIES: log ek mission pe nikle hain apna religion spread karne.
+Low,ethnographers,Researchers who study and describe particular cultures through close observation,,Ethnographers lived in the village for a year to study its customs.,ETHNO = CULTURE + GRAPH = RECORD. Culture detectives jo logon ki lifestyle document karte hain.
+Low,anthropologists,"Scholars who study human beings, their societies, cultures and origins",,Anthropologists examined how the society's marriage traditions had changed.,ANTHRO = HUMAN. Human beings aur unki societies hi inka research subject hain.
+Low,supranational,Having power or influence that goes beyond national boundaries,,The European Union is a supranational body with powers over member states.,SUPRA = ABOVE. Imagine ek authority jo multiple nations ke upar rules bana sakti hai.
+Low,libelous,Damaging someone's reputation with a false written or published statement (slander is spoken),,The newspaper apologised for printing a libelous claim about the mayor.,LIBEL mein L = LIKHIT. Slander mein S = SPOKEN. Newspaper mein jhootha ilzaam = libel.
+Low,peddle,"To sell goods, especially by going from place to place",,Vendors peddle trinkets outside the station.,PEDAL maarte hue PEDDLER gali-gali samaan bech raha hai.
+Low,tribute,Something done or said to show admiration or respect,,The concert was a tribute to the late singer.,TRIBUTE = THREE SALUTES! Kisi ko respect dene ke liye teen baar salute.
+Low,flabbergasted,Extremely surprised; astonished,,I was flabbergasted when I won the prize.,FLABBER + GASP! Shock itna ki muh khula reh gaya aur awaaz bhi nahi nikli.
+Low,bedazzled,Greatly impressed or confused by brilliance,,Tourists stood bedazzled by the lights.,BE + DAZZLED: Diwali ki chakachaundh mein aankhen aisi chaundhiya gayi ki kuch samajh hi nahi aa raha.
+Low,mutation,"A change in form or nature, especially in genes",,A single mutation made the virus spread faster.,MUTANT NINJA TURTLES! DNA mutate hua aur turtles ka form hi badal gaya.
+Low,triage,Sorting people or tasks by urgency,,Nurses perform triage in the emergency room.,TRIAGE = TRY + AGE? Emergency mein pehle decide karo kisko immediate help chahiye. Priority sorting!
+Low,sycophantically,In a flattering way meant to gain favour,,He laughed sycophantically at every joke his boss made.,"PSYCHO-FAN! Boss joke sunaye: 'Wah sir, kya comedy hai!' Chamchagiri to gain favour."
+Low,dismaying,Causing distress or disappointment,,The results were dismaying for the whole team.,DIS-MAY: May mein result aaya aur marks dekhkar dil baith gaya. Disappointing news!
+Low,voyage,"A long journey, especially by sea or in space",,The voyage to the island took three weeks.,VOYAGE = VERY LONG JOURNEY! Imagine spaceship Earth se Mars tak ja raha hai. Safar khatam hone ka naam nahi leta.
+Low,annotated,Provided with explanatory notes,,The annotated edition explains every old term.,A + NOTE = ANNOTATED! Imagine book ke har difficult word ke side mein sticky notes aur explanations.
+Low,alien,Unfamiliar and strange,,City life felt alien to him.,ALIEN FROM SPACE! Imagine an extraterrestrial landing in a village: sab kuch strange aur unfamiliar.
+Low,actuarial,Relating to the statistics used to calculate insurance risks,,Actuarial tables help set insurance premiums.,ACTUARY = ACTUAL RISK CALCULATOR! LIC wala numbers dekhkar calculate karta hai ki insurance ka risk kitna hai.
+Low,insensibly,"So gradually as not to be noticed; also, without feeling",,Day passed insensibly into night.,INVISIBLE CHANGE! Itna dheere transition hua ki pata hi nahi chala kab din se raat ho gayi.
+Low,listlessly,Without energy or enthusiasm,,She listlessly turned the pages.,"LIST-LESS! To-do list saamne hai, lekin ek bhi task karne ka enthusiasm nahi."
+Low,attentively,With careful attention,,The class listened attentively.,"ATTENTION MODE ON! Kaan khade, aankhen board pe, poora focus."
+Low,mystify,To puzzle or bewilder completely,,The magician's tricks mystify children.,MYSTERY MODE! Magician trick dikhaye aur sab bolein: 'Yeh kaise hua?!'
+Low,vicinity,The area near a place,,There is no hospital in the vicinity.,"Vicinity = VIP ke aas-paas ka area; VIP jahan, uske nearby."
+Low,kinship,"Family relationship, or a feeling of closeness",,She felt a kinship with other writers.,Kin = apne log; kinship = apno ke saath connection.
+Low,exogamy,Marriage outside one's own social group or clan,,"The village practised exogamy, so brides came from elsewhere.","EXO = EXIT, group se exit karke bahar shaadi."
+Low,endogamy,Marriage within one's own social group or community,,Endogamy kept property within the community.,ENDO = ANDAR; apni community ke andar shaadi.
+Low,consanguinity,Relationship by blood,,The law bars marriage within close consanguinity.,Sanguine sounds like sanguis (Latin: blood); consanguinity = same blood relation.
+Low,forbade,Past tense of forbid: ordered not to,,Her father forbade her to go out late.,"FOR-BAD: bade bole, 'Yeh karna BAD hai!' — mana kar diya."
+Low,multifacetedness,The quality of having many sides or aspects,,The multifacetedness of the problem rules out a quick fix.,"Multi + facets: diamond ke multiple faces, ek problem ke kai pehlu."
+Low,amateurism,"Doing something without professional skill; also, the practice of being unpaid in it",,The errors exposed the amateurism of the organisers.,Amateur = shauqiya player; amateurism = abhi professional level nahi.
+Low,isolationist,Favouring staying out of other countries' affairs,,The isolationist leader refused to join the alliance.,Isolation = alag rehna; isolationist country doosron ke matters se door.
+Low,compatriots,People from the same country,,He cheered for his compatriots at the games.,Com = together + patriot = same country ke fellow citizens.
+Low,go-between,An intermediary who helps two sides communicate,,She acted as a go-between for the two families.,Go-between = dono sides ke beech jaakar message le jaane wala.
+Low,overseer,A person who supervises work,,The overseer checked every station.,"Over + see: upar se sab dekhne wala, supervisor."
+Low,etymologies,The origins and histories of words,,The book traces the etymologies of common words.,Etymology = word ki janam-kundli; shabd kahan se aaya aur kaise bana.
+Low,mercantilist,Supporting a policy of boosting exports and limiting imports to build wealth,,Mercantilist rulers taxed foreign goods heavily.,"Merchant mindset: desh ko dukaan samjho — export zyada, import kam."
+Low,fetid,Having a very unpleasant smell,,A fetid odour rose from the drain.,Feet + ID: bina dhule socks ki badboo se pehchaan ho jaaye.
+Low,comical,Funny or amusing,droll,His comical hat made everyone smile.,Comic padh ke hansi aaye = comical.
+Low,chronicling,Recording events in order,,She is chronicling the history of her town.,Chrono = time; events ko time ke order mein record karna.
+Low,defiled,Made dirty or impure,,The river was defiled by waste.,Defiled = dirty-filed; kisi clean cheez ko ganda ya impure kar dena.
+Low,simpatico,Sharing similar feelings or outlook; likeable,congenial,We became friends because we were simpatico.,"Same vibe, same feelings = simpatico; apni wavelength match."
+Low,syncopated,Having the usual rhythm or accent shifted,,The band played a syncopated beat.,Sync se off-beat: expected rhythm ki jagah shifted accents.
+Low,agglomerated,Collected into a mass,,The dust agglomerated into small lumps.,Agglomerated = alag-alag particles chipak kar ek bada lump ban gaye.
+Low,amortized,Paid off or spread gradually over time,,The machine's cost is amortized over five years.,EMI mein cost ko months/years mein divide karke dheere-dheere pay karna.
+Low,consanguineous,Related by blood,,The study looked at consanguineous marriages.,Con + sanguine (blood): same blood wale relatives.
+Low,unbeknownst,Without someone's knowledge,,"Unbeknownst to him, a party was planned.",Un + be + known: usko pata hi nahi tha.
+Low,deftly,Skilfully and quickly,adroitly,She deftly tied the knot.,Deft = deft hands; magician ki tarah quickly and skilfully kaam karna.
+Low,coltish,"Playful and energetic, often a little awkward",,The coltish pups raced around.,Colt = young horse; coltish pups ki tarah uchhal-kood karna.
+Low,sentries,Guards who keep watch,,Sentries stood at the gate all night.,"Sentry = gate pe khada santri, raat bhar watch duty."
+Low,simultaneity,The quality of happening at the same time,,The simultaneity of the two events was striking.,Simultaneous = same time; simultaneity = ek saath hone ki quality.
+Low,unreceptive,Not open to new ideas,,The panel was unreceptive to change.,Reception band: naye ideas ka signal andar hi nahi jaata.
+Low,bifurcated,Divided into two branches,,The road bifurcated near the temple.,Bi = two; road fork hokar do directions mein divide ho gayi.
+Low,palettes,Ranges of colours,,The painter favours warm palettes.,Palette = painter ki rangon wali tray; colours ka collection.
+Low,semiotic,Relating to signs and symbols and their meaning,,The essay offers a semiotic reading of the advert.,Semiotic = signs ka meaning; emoji aur symbols kya communicate karte hain.
+Low,ergonomic,Designed for comfort and efficient use,,An ergonomic chair eased her back.,Ergo = work; ergonomic chair aisi design ki jo kaam karte waqt comfort de.
+Low,fascist,"Relating to a harsh, dictatorial, ultranationalist system",,The fascist regime crushed dissent.,Fascist = authoritarian rule; leader sabko forcefully ek line mein rakhna chahe.
+Low,consecration,The act of making something sacred,,Crowds came for the consecration of the temple.,Con + sacred: kisi jagah ya cheez ko pavitra banana; pran pratishtha.
+Low,distension,Swelling from pressure inside,,Overeating can cause distension of the stomach.,Tension se balloon jaisa pet phool gaya = distension.
+Low,well-heeled,Wealthy,,The club attracts well-heeled members.,Well-heeled = expensive heels pehenne wale; rich people.
+Low,utopia,An imagined perfect place,,No city is a utopia.,Utopia = perfect world jo reality mein milna mushkil hai.
+Low,tony,"Stylish, expensive and high-class",,They moved to a tony neighbourhood.,"Tony Stark lifestyle: luxury, expensive aur high-class."
+Low,groaning,"Heavily loaded; also, making a deep sound of pain",,The table was groaning with food.,Itna load ki table bhi 'aaah' karke groan karne lage.
+Low,baying,"Howling loudly, or demanding angrily",,The crowd was baying for his resignation.,Baying = wolves ki tarah zor-zor se howl karna.
+High,Antithetical,Directly opposed or fundamentally incompatible,"opposed, contrary, contradictory",The proposal is antithetical to the principles the organization claims to uphold.,ANTI = against; THESIS = idea. Do ideas ka face-off: dono ek saath true nahi ho sakte.
+Medium,Revile,To criticize or insult someone abusively,"vilify, berate, denounce",The columnist was reviled for making careless accusations.,REVILE = verbal rifle: words se kisi par attack karna.
+High,Corroborate,To confirm a statement or theory with supporting evidence,"confirm, substantiate, verify",The second witness corroborated her account of the incident.,"CORE + BORROW? Ek aur witness evidence BORROW karke nahi, add karke story ko confirm karta hai."
+Medium,Winsome,"Attractive or charming in a sweet, innocent way","charming, appealing, engaging",Her winsome smile quickly put the nervous guests at ease.,WIN + SOME: aisi sweet smile jo sabka dil jeet le.
+Medium,Wallowing,Indulging in or remaining immersed in an emotion or condition,"immersed, luxuriating, reveling","Rather than seeking a solution, he kept wallowing in self-pity.",WALLOW = mud mein lotna; wallowing in sadness = udaasi mein hi pade rehna.
+Medium,Mired,Stuck in a difficult situation or entangled in something,"bogged down, trapped, entangled",The project became mired in endless administrative delays.,"MIRE = keechad; gaadi keechad mein phans gayi, aage nahi badh rahi."
+Medium,Besotted,Excessively fond of or infatuated with someone or something,"infatuated, enamored, smitten",He was so besotted with the new idea that he ignored its flaws.,BESOTTED = totally swept off your feet; crush ne dimaag ka balance hila diya.
+Medium,Instigating,"Provoking or encouraging an action, especially trouble","provoking, inciting, fomenting",The manager accused the employee of instigating the dispute.,INSTIGATE = start the spark; chhoti si chingari se poora jhagda shuru.
+High,Myriad,A very large number; countless,"innumerable, countless, numerous",The archive contains a myriad of documents on the subject.,MYRIAD = myriads of stars; itne saare ki gin nahi sakte.
+High,Plethora,An excessive or abundant amount of something,"abundance, profusion, excess",The website offers a plethora of resources for test preparation.,"PLETHORA = plate bhar ke nahi, poora buffet; zaroorat se bhi zyada."
+Medium,Vindictiveness,A desire to seek revenge or cause harm in return,"vengefulness, spite, malice",Her vindictiveness made it difficult to resolve the disagreement.,VINDICTIVE = revenge ka engine; badla liye bina chain nahi.
+Medium,Unprincipled,Lacking moral standards or ethical principles,"unscrupulous, unethical, dishonest",The unprincipled broker misled clients to increase his commission.,PRINCIPLES hi nahi: fayde ke liye kuch bhi karne ko ready.
+High,Impasse,A deadlock in which no progress can be made,"deadlock, stalemate, standstill",Negotiations reached an impasse when neither side would compromise.,IM-PASS: raasta blocked; ab koi PASS nahi kar paa raha.
+High,Anodyne,Soothing or unlikely to offend; sometimes a pain-relieving medicine,"inoffensive, bland, soothing",The speech was deliberately anodyne and avoided controversial subjects.,"A-NO-DYNE: no tension, no controversy; bilkul safe aur soothing baat."
+High,Draconian,"Excessively harsh or severe, especially of laws or rules","severe, harsh, oppressive",The company introduced draconian penalties for minor violations.,DRACO the dragon: rules itne harsh ki sab darr ke maare seedhe.
+High,Stoic,Enduring pain or hardship without showing complaint,"patient, uncomplaining, impassive","Despite the setbacks, she remained stoic and focused on her work.",STOIC = stone-like calm; mushkil mein bhi expression control.
+High,Stolid,Showing little emotion or animation; not easily excited,"impassive, unemotional, phlegmatic",His stolid expression gave no hint of his disappointment.,"STOLID = stone face; khushi ya shock, chehre par kuch nahi."
+High,Culpable,Deserving blame or considered responsible for wrongdoing,"blameworthy, guilty, at fault",The investigation found the contractor culpable for the safety breach.,CULPABLE = culprit jaisa; galti ke liye blame deserve karta hai.
+High,Stipulate,To specify a condition or requirement as part of an agreement,"specify, require, prescribe",The contract stipulates that payment must be made within thirty days.,STIPULATE = terms pe stamp; agreement mein condition clearly likh do.
+High,Proscribe,To forbid or officially condemn something,"prohibit, ban, outlaw",The regulations proscribe the use of confidential data for personal purposes.,PROSCRIBE = prescribe ka opposite yaad rakho: prescribe suggests allow/direct; proscribe = ban.
+High,Chagrin,A feeling of embarrassment or distress caused by failure or disappointment,"dismay, embarrassment, mortification","To her chagrin, she realized that she had sent the email to the wrong person.","CHAGRIN = 'Oh, kya kar diya!' wali embarrassment."
+Medium,Transmute,To change something into a different form or nature,"transform, convert, metamorphose",The artist transmuted discarded materials into striking sculptures.,TRANSMUTE = transform; base metal ko gold mein badalne ka alchemist ka dream.
+Medium,Ridiculed,Mocked or made fun of,"derided, scorned, jeered at",The proposal was ridiculed before its benefits were properly considered.,RIDICULE = ridiculous bolkar mazaak udaana.
+High,Promulgated,"Officially announced or put into effect, especially a law or rule","issued, proclaimed, enacted",The new regulations were promulgated after months of consultation.,PROMULGATE = public mein rule propagate karna; officially announce kar dena.
+Medium,Can make out,"To see, hear, or understand something with difficulty","discern, perceive, decipher","Through the fog, I could just make out the outline of a building.",MAKE OUT = dhund mein aankhein narrow karke mushkil se pehchanna.
+High,Incensed over,Extremely angry about something,"enraged by, infuriated by, indignant about",Residents were incensed over the sudden increase in water charges.,INCENSE = aag/heat imagine karo; issue par itna gussa ki andar se jal rahe ho.
+High,Mortified,Extremely embarrassed or humiliated,"humiliated, abashed, chagrined",He was mortified when he discovered the mistake in his presentation.,MORTIFIED = embarrassment se zameen mein gaad diya gaya.
+High,Meager,"Small in amount, inadequate, or insufficient","scant, paltry, sparse",The researchers had to draw conclusions from meager evidence.,"MEAGER = meagre meal; plate mein bas do dane, quantity bahut kam."
+High,Acute,Very severe or intense; also sharp or perceptive,"intense, severe, keen, sharp",The shortage became acute during the winter months.,ACUTE angle sharp hota hai; acute pain bhi sharp aur intense hota hai.
+Medium,Herald,To announce or signal the arrival of something,"announce, presage, foreshadow",The first warm days heralded the arrival of spring.,HERALD = news ka messenger; aane wali cheez ki announcement.
+Medium,Staple,"A basic, essential, or regularly used item","mainstay, essential, standard",Rice is a staple food in many parts of the world.,STAPLE food = roz ka basic item jo ghar mein hamesha hota hai.
+Medium,Prevalence,The fact or condition of being widespread or common,"frequency, incidence, pervasiveness",The study examined the prevalence of sleep disorders among adults.,PREVALENCE = problem kitni widely present hai; kitne logon mein common.
+High,Cryptic,"Having a meaning that is mysterious, obscure, or difficult to understand","enigmatic, obscure, ambiguous",The author left a cryptic message that puzzled the readers.,CRYPT = hidden; cryptic message matlab secret code jaisa.
+High,Credulous,Too ready to believe things; easily deceived,"gullible, naïve, trusting",A credulous audience accepted the fabricated story as fact.,CREDULOUS = believes without checking; har forward ko sach maan lena.
+High,Sinister,"Suggesting evil, danger, or harmful intentions","menacing, ominous, threatening",There was something sinister about the stranger's unexplained visits.,SINISTER = villain wali vibe; kuch bura hone ka threatening signal.
+Medium,Seldom,Not often; rarely,"rarely, infrequently, hardly ever","Such opportunities seldom arise, so the team acted quickly.",SELDOM = seldom seen; jo bahut kam dikhe.
+Medium,Veracious,Truthful and accurate,"truthful, honest, reliable","The historian was known for careful, veracious accounts of events.",VERACIOUS = verify karke sach bolna; facts ke saath truthful.
+Medium,Luminary,A person who is influential or highly respected in a particular field,"celebrity, notable, leading figure",The conference attracted luminaries from science and technology.,LUMINARY = light dene wala star; field ka shining star.
+Medium,Scintillating,"Brilliant, lively, or sparkling; intellectually dazzling","sparkling, brilliant, dazzling",Her scintillating discussion kept the audience engaged.,SCINTILLATE = sparkle; ideas fireworks ki tarah chamak rahe hain.
+Medium,Renaissance,A revival or renewed interest in something; also a historical cultural movement,"revival, rebirth, resurgence",The city is experiencing a renaissance in independent cinema.,RENAISSANCE = rebirth; purani cheez ka comeback.
+Low,Efflorescence,A flowering or flourishing; a period of great development,"blossoming, flowering, flourishing",The poet's early work marked an efflorescence of creativity.,FLORESCENCE = flowers; creativity ka garden full bloom mein.
+Medium,Excising,"Cutting out or removing, especially surgically or from a text","removing, eliminating, extracting",The editor improved the essay by excising repetitive passages.,EXCISE = scissors se cut; unwanted part nikaal do.
+High,Assiduous,"Showing persistent care, effort, and attention","diligent, painstaking, industrious",Her assiduous preparation was evident in the quality of her research.,ASSIDUOUS = 'I do this' daily; roz consistent mehnat karna.
+High,Fleeting,Lasting for a very short time,"brief, transient, ephemeral",They caught a fleeting glimpse of the rare bird.,FLEET = fast; moment itni fast nikla ki bas ek glimpse mila.
+Low,Hortatory,"Intended to encourage, urge, or exhort","exhortative, encouraging, admonitory",The coach delivered a hortatory speech before the final match.,"HORTATORY = 'Hurry, do it!' type speech jo action ke liye urge kare."
+High,Extant,Still existing; not destroyed or lost,"existing, surviving, remaining",Few extant copies of the manuscript have survived.,EXTANT = exists now; jo abhi tak zinda/existing hai.
+Medium,Heyday,The period when someone or something is most successful or powerful,"prime, peak, zenith",The actor was a major star during the heyday of silent films.,"HEYDAY = hey, those were the days! kisi ka golden peak time."
+Medium,Recapitulates,Summarizes or restates the main points,"summarizes, reiterates, reviews",The final chapter recapitulates the book's central arguments.,RE-CAP = cap mein main points pack; end mein short recap.
+High,Defiant,Openly resisting authority or refusing to obey,"rebellious, resistant, insubordinate",The defiant student challenged the unfair rule.,DEFY = refuse; defiant banda saamne se challenge karta hai.
+Medium,Startling,Very surprising or unexpected,"astonishing, shocking, remarkable",The report revealed a startling difference between the two groups.,STARTLE = achanak dara/chaunka dena; unexpected shock.
+High,Intelligible,Able to be understood clearly,"comprehensible, understandable, lucid",The lecturer made the complex theory intelligible to beginners.,INTELLIGIBLE = intelligence se samajh aaye; clear enough to understand.
+Medium,Reverberant,Echoing or resounding; continuing to have an effect,"echoing, resonant, reverberating",The choir's voices filled the reverberant hall.,REVERB = echo effect; awaaz baar-baar laut kar aaye.
+High,Affirm,To state or declare positively; to confirm,"assert, confirm, avow",The witness affirmed that the document was authentic.,AFFIRM = firm YES; strongly confirm karna.
+Medium,Decimated,Severely reduced or destroyed,"devastated, ravaged, depleted",The storm decimated the coastal town's fishing fleet.,DECIMATE = imagine 10 mein se 9 boats gone; aajkal meaning severely destroy/reduce.
+Low,Ahistorical,Not considering or accurately representing historical context,"anachronistic, historically uninformed, contextless",The essay offered an ahistorical explanation of the conflict.,A-HISTORICAL = history ko side kar diya; context ke bina explanation.
+Medium,Temporal,Relating to time rather than eternity or space,"time-related, chronological, transient",The study focused on temporal changes in public opinion.,TEMPORARY se link: temporal = time se related.
+Medium,Reckoning,"A calculation, assessment, or moment when consequences must be faced","calculation, assessment, accounting","By her reckoning, the project would take another six weeks.",RECKON = calculate; hisaab lagana ya consequences ka saamna.
+High,Dispassionate,"Calm and impartial, not influenced by strong emotion","objective, impartial, detached",The judge gave a dispassionate assessment of the evidence.,"PASSION hata do = dispassionate; emotions side mein, facts pe focus."
+Medium,Prose,Ordinary written or spoken language without metrical structure,"ordinary writing, narrative, non-poetry","The novel's prose is clear, economical, and precise.",PROSE = poetry nahi; normal sentences mein writing.
+Medium,Provincial,Relating to a region outside the capital; narrow or unsophisticated in outlook,"regional, local, parochial, narrow-minded",His provincial outlook made him suspicious of unfamiliar customs.,PROVINCE = capital se bahar ka region; outlook narrow bhi ho sakta hai.
+High,Staunch,Firmly committed or loyal; strongly supportive,"steadfast, loyal, resolute",She remained a staunch defender of academic freedom.,STAUNCH = stand strong; pressure mein bhi loyalty nahi chhodna.
+Medium,Censorship,"The suppression or restriction of information, speech, or artistic expression","suppression, restriction, control",The newspaper protested against government censorship.,CENSOR = red pen; unwanted information ko cut ya block karna.
+Medium,Purged,"Removed unwanted people, things, or elements from a group or system","eliminated, expelled, cleansed",The organization purged outdated records from its database.,PURGE = clean-out; unwanted cheezein system se nikaal do.
+Medium,Reservations,"Doubts or misgivings about something; also, conditions or bookings depending on context","misgivings, doubts, qualms",She had reservations about accepting the offer without further details.,RESERVATIONS = mind mein reserved doubts; full YES bolne se pehle hesitation.
+High,Appropriate (verb),"To take or use something, often without permission or authority","seize, commandeer, allocate, take over",The officials were accused of appropriating public funds for private use.,APPROPRIATE = apne purpose ke liye le lena; public money ko private pocket mein shift.
+Medium,Disheveled,Untidy or disordered in appearance,"unkempt, rumpled, tousled",He arrived with disheveled hair and a wrinkled shirt.,"DISHEVELED = hair ka schedule bigad gaya; messy, untidy look."
+Low,Penetrable,"Capable of being entered, pierced, passed through, or understood","permeable, pierceable, accessible",The material is penetrable by water but resistant to larger particles.,PENETRATE = andar ghusna; penetrable = jismein entry possible ho.
+High,Inordinate,Excessive or unusually large in degree or amount,"excessive, undue, disproportionate",The proposal required an inordinate amount of time and money.,IN-ORDINATE = ordinary limit se bahar; hadd se zyada.
+Low,Disgorging,Forcefully ejecting or pouring out something,"expelling, spewing, ejecting",The damaged pipe was disgorging muddy water into the street.,DISGORGE = gorge se ulta bahar; andar ka sab kuch force se nikalna.
+High,Vitriol,"Bitter, abusive, or harsh criticism; historically, a corrosive substance","acrimony, venom, bitterness",The debate quickly descended into vitriol and personal attacks.,VITRIOL = verbal acid; aise harsh words jo jala dein.
+High,Inexorable,"Impossible to stop, prevent, or persuade; relentless","relentless, inevitable, unyielding",The inexorable advance of the deadline forced the team to prioritize.,"IN-EXORABLE = no stopping, no persuading; deadline ki train rukti nahi."
+Low,Gentrification,"The process by which an area changes as wealthier residents and businesses move in, often raising costs","urban renewal, redevelopment, neighborhood upgrading",Gentrification transformed the district but displaced many long-term residents.,"GENTRY = wealthy people; rich log aaye, area upscale hua aur rents badh gaye."
+Low,Force majeure,An extraordinary event beyond the parties' control that may excuse contractual performance,"act of God, unforeseeable event, uncontrollable circumstance","The contract allowed delays caused by force majeure, such as major natural disasters.",FORCE MAJEURE = major force; aisi uncontrollable event jo contract fulfil na hone de.
+High,Expedient,"Convenient or practical, especially in achieving a goal; sometimes ethically questionable","practical, advantageous, convenient",The committee chose an expedient solution rather than a lasting one.,"EXPEDIENT = speed and convenience; jo abhi kaam chala de, zaroori nahi best ho."
+Medium,Stagnating,Becoming inactive or failing to develop or progress,"stalling, languishing, remaining static","Without new investment, the industry risked stagnating.",STAGNANT water = ruka hua paani; stagnating progress bhi ruk gaya.
+High,Rife,"Widespread or abundant, usually something undesirable","rampant, prevalent, widespread",The report found that corruption was rife in the department.,RIFE = rife with rumours; har jagah phaila hua.
+Medium,Symbiosis,"A close relationship between different organisms or groups, often mutually beneficial","interdependence, mutualism, partnership",The partnership created a symbiosis between scientific research and industry.,SYMBIOSIS = together-life; dono ek doosre ke saath milkar benefit lete hain.
+Medium,Regression,"A return to an earlier or less developed state; also, a statistical method","reversal, decline, relapse, retrogression",The reforms were intended to prevent a regression to earlier practices.,REGRESS = reverse gear; progress se peeche jaana.
+Medium,Discordance,"A lack of agreement, harmony, or consistency","disagreement, disharmony, dissonance",The researchers noted discordance between the survey responses and observed behaviour.,DISCORD = no chord harmony; opinions ya data match nahi kar rahe.
+Medium,Smug,Too pleased with oneself in a self-satisfied way,"complacent, self-satisfied, conceited",He gave a smug smile after declaring that he had predicted the outcome.,SMUG = self-satisfied grin; khud ko hi genius samajhna.
+High,Dexterity,Skill and ease in using the hands or mind,"adroitness, skill, deftness",The surgeon's dexterity was essential during the delicate procedure.,DEXTERITY = dexterous fingers; nimble hands se precise kaam.
+Medium,Indoctrination,Teaching someone to accept beliefs uncritically,"brainwashing, conditioning, inculcation",The documentary examined the indoctrination of children by the regime.,IN-DOCTRINE = doctrine dimaag mein forcefully daalna; questions poochne ki freedom nahi.
